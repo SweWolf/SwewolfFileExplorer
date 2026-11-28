@@ -37,8 +37,14 @@ public partial class MainWindow
             return;
         }
 
-        // A "No Preview Picture" or a picture chosen earlier would hide the new one: the user has just chosen this one.
-        if (LibraryStore.GetPreviewChoice(item.FullPath) != null) SetPreviewChoice(item, null);
+        // A picture built into the file is the default, but the user has just chosen another one: it must win. So when the file has its
+        // own picture, the saved file becomes the user's choice (a choice outranks the picture inside); otherwise a "No Preview Picture" or
+        // a picture chosen earlier is cleared, and the saved file shows by itself.
+        var saved = PreviewPictureFinder.SideFiles(item.FullPath).FirstOrDefault(File.Exists);
+        if (saved != null && AudioTagReader.ReadCover(item.FullPath) != null)
+            SetPreviewChoice(item, new LibraryStore.PreviewChoice(false, saved));
+        else if (LibraryStore.GetPreviewChoice(item.FullPath) != null)
+            SetPreviewChoice(item, null);
     }
 
     private void FolderPictureScrape_Click(object sender, RoutedEventArgs e)
