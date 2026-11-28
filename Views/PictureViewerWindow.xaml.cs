@@ -47,6 +47,12 @@ public partial class PictureViewerWindow : Window
 
     private bool _fullscreen = true;
 
+    /// <summary>Set before the window is shown: it opens maximized with its title bar instead of full screen (the picker window uses this).</summary>
+    public bool StartInWindow { get; set; }
+
+    /// <summary>Start in "Normal Size" (fit the window, never enlarge past 100 %), so a small picture looks small. The numpad * and / still switch.</summary>
+    public bool StartNormalSize { get; set; }
+
     // ── Slide show ─────────────────────────────────────────────────────────
     // Set by the Explorer's Play bar: the next picture comes by itself every N seconds. The Pause key (and P, while a slide show runs) pauses
     // and resumes it; Left / Right and the other keys still work and start the count again. At the end of the list: what the Play bar says.
@@ -100,6 +106,8 @@ public partial class PictureViewerWindow : Window
         // No screensaver or sleeping screen while looking at pictures.
         SetThreadExecutionState(ES_CONTINUOUS | ES_DISPLAY_REQUIRED);
         ShowCursor();
+        if (StartInWindow && _fullscreen) ToggleFullscreen();
+        if (StartNormalSize) _normalSize = true;
         if (Slideshow != null) _playing = true;
         ShowCurrent(Slideshow != null ? $"Slide show, {Slideshow.Seconds} s per picture. The Pause key pauses." : null);
         Focus();

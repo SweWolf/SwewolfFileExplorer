@@ -291,6 +291,61 @@
                 </TextBlock>
             </StackPanel>
         </GroupBox>
+        <GroupBox Header="Album Covers" Padding="8" Margin="0,8,0,0">
+            <StackPanel>
+                <CheckBox x:Name="LookUpCoversBox" Content="Look Up Missing Album Covers on the Internet"
+                          ToolTip="On: a music file with no picture inside it and no Folder.jpg beside it gets its album cover from the internet. The artist and album names are sent to the sources below. Off: nothing is sent, and covers already kept on this computer are still used."/>
+                <TextBlock Margin="0,10,0,4" Text="Keep the Covers:"/>
+                <RadioButton x:Name="CoverInFolderRadio" GroupName="CoverPlace" Content="In the Same Folder as the Audio File" Margin="12,0,0,0"
+                             ToolTip="The cover is saved as a hidden Folder.jpg in the same folder as the audio file, only when the folder holds one album (or one song) and has no cover picture yet.&#10;If the folder cannot be written to, it is kept in your user account instead."/>
+                <RadioButton x:Name="CoverInAccountRadio" GroupName="CoverPlace" Content="In My User Account" Margin="12,4,0,0"
+                             ToolTip="The cover is kept only in this program's own folder in your user account. Nothing is written into the folders of your audio files."/>
+                <TextBlock Margin="0,10,0,4" Text="Look for the Cover of a Single:"/>
+                <ComboBox x:Name="CoverSinglesCombo" HorizontalAlignment="Left" Width="330" Margin="12,0,0,0"
+                          ToolTip="A song that was also released as a single can have a cover of its own. It is shown as the song's preview picture; the folder picture stays the album's.&#10;Never: album covers only.&#10;For Every Song: the single's cover is looked for first, the album cover is used when the song is no single.&#10;Only When the Folder Is Not One Album: the single is only looked for songs whose folder holds loose songs or several albums.">
+                    <ComboBoxItem Content="Never (Album Covers Only)"/>
+                    <ComboBoxItem Content="For Every Song"/>
+                    <ComboBoxItem Content="Only When the Folder Is Not One Album"/>
+                </ComboBox>
+                <TextBlock Margin="0,10,0,4" Text="Ask These Sources in This Order:"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ListBox x:Name="CoverSourcesList" Grid.Column="0" Width="330"
+                             ToolTip="The first source that has a close match for the artist and album is used. Discogs is skipped until you enter a token below."/>
+                    <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Top">
+                        <Button x:Name="CoverSourceUp" Content="Move Up" Width="100" Click="CoverSourceUp_Click"/>
+                        <Button x:Name="CoverSourceDown" Content="Move Down" Width="100" Margin="0,6,0,0" Click="CoverSourceDown_Click"/>
+                    </StackPanel>
+                </Grid>
+                <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" MaxWidth="520" HorizontalAlignment="Left"
+                           Text="Discogs is best for old records and singles. It needs your own free personal access token."/>
+                <Grid Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Discogs token:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <Grid Grid.Column="1">
+                        <PasswordBox x:Name="DiscogsTokenBox"
+                                     ToolTip="Your personal access token from your Discogs account. It is kept encrypted for your Windows user. Leave it empty to remove it."/>
+                        <TextBox x:Name="DiscogsTokenText" Visibility="Collapsed"
+                                 ToolTip="Your personal access token from your Discogs account. It is kept encrypted for your Windows user. Leave it empty to remove it."/>
+                    </Grid>
+                    <ToggleButton x:Name="DiscogsTokenEye" Grid.Column="2" Width="34" Margin="6,0,0,0" Padding="0"
+                                  HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                  FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Content="&#xE7B3;"
+                                  ToolTip="Show the token" Checked="DiscogsTokenEye_Changed" Unchecked="DiscogsTokenEye_Changed"/>
+                </Grid>
+                <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" MaxWidth="520" HorizontalAlignment="Left">
+                    <Hyperlink NavigateUri="https://www.discogs.com/settings/developers" RequestNavigate="DiscogsTokenLink_Navigate">Get a Free Token</Hyperlink>
+                    <Run Text=" (free Discogs account needed; choose Generate New Token)"/>
+                </TextBlock>
+            </StackPanel>
+        </GroupBox>
                 </StackPanel></ScrollViewer>
             </TabItem>
             <TabItem Header="Troubleshooting">

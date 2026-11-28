@@ -492,6 +492,16 @@ yourself, a picture inside the file, a picture file next to it (`name-poster.jpg
 Right-click the preview to **Choose Preview Picture...**, to choose **No Preview Picture**, to
 **Use Automatic Preview Picture** again, or to **Save Preview Picture As...**.
 
+For a music file, **Scrape for Pictures...** (just below **Choose Preview Picture...**) asks every online source
+(Cover Art Archive, iTunes and, with your token, Discogs) for all the pictures it has for the song's single and its
+album. A window opens at once and fills while the pictures arrive; each one shows its title, which source found it
+and its size in pixels. Click a picture and then **Use This Picture** (or double-click it); right-click a picture and choose **View in Normal Size** to see it in the picture viewer, maximized with its title bar and at normal size (a small picture looks small). To stretch it to fill the window, press the numpad `*` or right-click the picture and choose **Stretch**; press F11 for full screen. The picture is saved as a
+hidden file with the song's own name (`Song.jpg` beside `Song.mp3`); a picture that is there already is replaced
+after you say yes (the old one goes to the Recycle Bin). If **Keep the Covers** is set to **In My User Account**,
+you are asked first whether to write into the folder of the audio file anyway. Right-click the folder picture under the
+tree and choose **Scrape for Pictures...** to do the same for an album folder; the picture is saved as a hidden
+`Folder.jpg`. This only works for a folder where every music file has the same artist and album.
+
 For a picture file, right-click the preview and choose **Set as Folder Picture** to make it the picture of the folder.
 **Use Automatic Folder Picture** is there too when the folder has a choice, and takes it away.
 
@@ -938,6 +948,18 @@ Open **Tools > Settings**. The window has the tabs **General**, **Files**, **Men
   a checked item is shown (all are shown at first). Open, Cut, Copy, Paste, Delete, Rename, Properties and **More Options** are always shown.
 - **Search** tab (new in version 1.1.0): the standard list of folders to leave out of searches (see [Searching](#searching)).
 - **Scrapers** tab (new in version 1.1.0): your own free TMDB API key for **Download NFO File...**.
+  **Album Covers:** with **Look Up Missing Album Covers on the Internet** checked (the default), a music file that has no picture inside it
+  and no cover picture in its folder gets its album cover from the internet. The cover is shown as the folder picture under the tree and
+  as the preview under the list. Only the artist and album names are sent, only when the file's tags name both. A folder that already has a
+  folder picture (for example `Folder.jpg`) is never looked up. **Keep the Covers** chooses where a cover is saved: **In the Same Folder as the Audio File**
+  (the default) saves it as a hidden `Folder.jpg` in the folder, but only when everything in that folder is one album (or one song);
+  **In My User Account** writes nothing into the folders of your audio files. If that folder cannot be written to, the cover is kept in your user
+  account instead. **Look for the Cover of a Single** lets a song that was also released as a single show that single's cover as its preview
+  picture (the folder picture stays the album's; with **In the Same Folder as the Audio File** a single's cover is also saved as a hidden picture with the
+  song's own name, for example `Song.jpg` beside `Song.mp3`, unless such a picture is there already): **Never (Album Covers Only)**, **For Every Song** (the default; a song that is no single
+  gets its album cover), or **Only When the Folder Is Not One Album** (only for loose songs and mixed folders). A cover that is built into
+  the music file always comes first. You can choose the order of the sources (Cover Art Archive, iTunes, Discogs). Discogs is only used when you
+  enter your own free token. Covers found are also kept in the program's own folder in your user account, so each album is looked up once.
 - **Troubleshooting** tab: what is written to the log files (see below).
 - **When the Program Is Started Again** (General tab): what happens when you start the program while it is already running (from a shortcut, or from another SweWolf program that opens a folder or file here). **Use the Running Window** (the default) brings the running window to the front; a folder you named opens in a new tab there, a file opens in a new tab with the file selected, a picture opens in the picture viewer, and a workspace or session file opens as usual. **Start a New Window** opens another window, as older versions did. **Ask** shows the question "What do you want to do?" (Use the Running Window / Open a New Window / Cancel); it asks every time, also when you named a folder or file. If a session is on in the running window, you are always asked first (Open a New Window / Use the Running Window / Cancel), because a session records every change to the tabs; the default is Open a New Window. If you start the program with a session file (for example from a shortcut made in the Session Manager), the window that has that session on comes to the front, with no question and whatever the setting says; if no window has it, the session opens in a new window. If the running window cannot take the request at that moment (it is still starting, a dialog is open, or it does not answer), a new window opens anyway. The running window is the one with the same program file in the same place.
 - **Updates:** **Check for a New Version at Startup** (on by default). A moment after the program starts it asks GitHub whether a newer version has been released. If there is one, **Version x.y.z Available** appears at the right end of the menu bar; click it to open the release page in your web browser. Nothing is downloaded or installed, and nothing happens when you are offline. **Help > About** also tells you whether you have the latest version.

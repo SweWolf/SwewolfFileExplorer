@@ -110,6 +110,13 @@ public static class PreviewPictureFinder
         return FromNfo(path, decodeWidth);
     }
 
+    /// <summary>True when the folder holds at most one music file (a single).</summary>
+    private static bool IsOnlyMusicFile(string folder)
+    {
+        try { return Directory.EnumerateFiles(folder).Where(AudioTagReader.HasTags).Take(2).Count() <= 1; }
+        catch { return false; }
+    }
+
     public static PreviewPicture? Find(string path, int decodeWidth)
     {
         bool isDisc  = DiscImage.IsVideoDisc(path);   // a video DVD image: a picture beside it, but no picture inside it and no frame
@@ -133,6 +140,26 @@ public static class PreviewPictureFinder
 
         // 3. A picture file next to it, 3b. the poster named in the .nfo file beside it (a song's, here).
         if (!isVideo && Beside(path, decodeWidth) is { } beside) return beside;
+
+        // 3c. A song: the cover from the internet for its album (kept on this computer; if it is not yet, the lookup runs in the background and
+        //     OnlineCovers.Updated shows it later). Same album key as the folder picture, so one lookup serves both.
+        if (!isVideo && AudioTagReader.HasTags(path) && !ArchiveSupport.IsInside(path) && OnlineCovers.Enabled)
+        {
+            var folder = Path.GetDirectoryName(path);
+            // The song's own single first (Settings > Scrapers > Album Covers > Look for the Cover of a Single). While that lookup runs
+            // nothing else is shown (no album cover that then changes); a song that is no single falls back to its album's cover.
+            if (!string.IsNullOrEmpty(folder) && OnlineCovers.SingleQueryFor(path) is { } single)
+            {
+                if (OnlineCovers.CoverFor(single, folder) is { } singleCover && ThumbnailLoader.LoadBytes(singleCover, decodeWidth) is { } singlePicture)
+                    return new PreviewPicture(singlePicture, null, singleCover, false);
+                if (OnlineCovers.IsPending(single)) return null;
+            }
+
+            if (!string.IsNullOrEmpty(folder)
+                && OnlineCovers.CoverFor(OnlineCovers.QueryForFile(path), folder) is { } online
+                && ThumbnailLoader.LoadBytes(online, decodeWidth) is { } fromWeb)
+                return new PreviewPicture(fromWeb, null, online, false);
+        }
 
         // 4. A frame of the video: the thumbnail Windows makes, else (it has no codec) one made with ffmpeg at 10 % of the length.
         if (isVideo)

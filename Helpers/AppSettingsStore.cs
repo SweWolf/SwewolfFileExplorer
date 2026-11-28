@@ -155,6 +155,21 @@ public class AppSettings
     /// (Settings > Scrapers; <c>Tmdb.GetApiKey / SetApiKey</c>). Empty = "Download NFO File..." asks for it.</summary>
     public string TmdbApiKeyProtected { get; set; } = "";
 
+    /// <summary>Settings > Scrapers > Album Covers > "Look Up Missing Album Covers on the Internet" (on by default, the user's choice 2026-11-28):
+    /// music files with no picture inside and no Folder.jpg get a cover from the internet (<see cref="OnlineCovers"/>). Artist and album names leave the computer.</summary>
+    public bool LookUpOnlineCovers { get; set; } = true;
+    /// <summary>True: a cover found is also saved as a hidden Folder.jpg in the album's folder (when it can be written to); false: only kept in the user account.</summary>
+    public bool CoverInMusicFolder { get; set; } = true;
+    /// <summary>Covers of singles: 0 never (album covers only), 1 for every song, 2 only for songs whose folder is not one album. Default 1.</summary>
+    public int CoverForSingles { get; set; } = 1;
+
+    /// <summary>The order the cover sources are asked in, ids joined with ";" (<see cref="OnlineCovers.AllSources"/>): caa = Cover Art Archive, itunes, discogs.</summary>
+    public string CoverSourceOrder { get; set; } = OnlineCovers.DefaultOrder;
+
+    /// <summary>The user's own Discogs personal access token, encrypted like the TMDB key (Settings > Scrapers; <c>OnlineCovers.GetDiscogsToken / SetDiscogsToken</c>).
+    /// Empty = Discogs is never asked.</summary>
+    public string DiscogsTokenProtected { get; set; } = "";
+
     /// <summary>Settings > Troubleshooting > "Log All Internet Calls" (off by default): every call to a web service is written to
     /// internet.log (<c>LogFiles.AppendInternet</c>). Errors always go to errors.log, whatever this says.</summary>
     public bool LogInternetCalls { get; set; } = false;

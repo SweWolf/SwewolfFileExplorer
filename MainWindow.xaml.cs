@@ -195,6 +195,16 @@ public partial class MainWindow : Window
             QueueInfoUpdate();
         }));
 
+        // An album cover from the internet arrived (OnlineCovers, background): the folder picture of the tab that shows the folder, and the
+        // preview of a selected song in it, are looked for again.
+        OnlineCovers.Updated += folder => Dispatcher.BeginInvoke(new Action(() =>
+        {
+            foreach (var tab in VM.Tabs) tab.OnOnlineCoverUpdated(folder);
+            if (_mediaPreviewItem is { } shown
+                && string.Equals(System.IO.Path.GetDirectoryName(shown.FullPath)?.TrimEnd('\\', '/'), folder.TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase))
+                ShowThumbnail(shown);
+        }));
+
         // A few seconds after the window is on screen: load the media player once in the background (antivirus scan, disk cache).
         ContentRendered += (_, _) =>
         {
@@ -2015,16 +2025,6 @@ public partial class MainWindow : Window
             return;
         }
 
-        // If the user has been clicking around, a question first, in the app's own dialog (title "Open Workspace - <name>").
-        // A session always replaces the open tabs (it is the whole state, never mixed with them): OK / Cancel; not asked when a
-        // session is on already, as the open tabs are saved in it and closing them loses nothing. A workspace can also be added
-        // to the open tabs: Yes (close them first) / No (keep them and add the workspace) / Cancel.
-        bool replace = true;
-        if (!atStartup && VM.HasUserActivity && !(kind == StoreKind.Session && VM.Session.IsActive))
-        {
-            bool session = kind == StoreKind.Session;
-            var dialog = new ChoiceDialog(
-                session ? "All your current tabs will be closed.\n\nDo you want to continue?" : "Do you want to close all current tabs first?",
         // A session records every change to the tabs, so a workspace cannot be opened while one is on (it would add or close tabs in the
         // session). The menu item stays enabled so the user gets this explanation (2026-11-28, the user's decision).
         if (!atStartup && kind == StoreKind.Workspace && VM.Session.IsActive)
@@ -2035,6 +2035,16 @@ public partial class MainWindow : Window
             return;
         }
 
+        // If the user has been clicking around, a question first, in the app's own dialog (title "Open Workspace - <name>").
+        // A session always replaces the open tabs (it is the whole state, never mixed with them): OK / Cancel; not asked when a
+        // session is on already, as the open tabs are saved in it and closing them loses nothing. A workspace can also be added
+        // to the open tabs: Yes (close them first) / No (keep them and add the workspace) / Cancel.
+        bool replace = true;
+        if (!atStartup && VM.HasUserActivity && !(kind == StoreKind.Session && VM.Session.IsActive))
+        {
+            bool session = kind == StoreKind.Session;
+            var dialog = new ChoiceDialog(
+                session ? "All your current tabs will be closed.\n\nDo you want to continue?" : "Do you want to close all current tabs first?",
                 session ? new[] { "OK", "Cancel" } : new[] { "Yes", "No", "Cancel" },
                 0, session ? 1 : 2)
             {
@@ -3217,6 +3227,7 @@ public partial class MainWindow : Window
         // The preview picture of a video or music file.
         var choice = item == null ? null : LibraryStore.GetPreviewChoice(item.FullPath);
         PreviewChooseItem.Visibility = V(item != null);
+        PreviewScrapeItem.Visibility = V(item != null && !MediaPlayerLauncher.IsVideo(item.FullPath) && AudioTagReader.HasTags(item.FullPath));
         PreviewNoneItem.Visibility   = V(item != null && choice is not { None: true });
         PreviewAutoItem.Visibility   = V(item != null && choice != null);
 
@@ -3267,6 +3278,7 @@ public partial class MainWindow : Window
         var  chosen = real ? LibraryStore.GetFolderPicture(VM.CurrentPath) : null;
         FolderPicChooseItem.IsEnabled = real;
         FolderPicNoneItem.IsEnabled   = real;
+        FolderPicScrapeItem.IsEnabled = real;
         FolderPicNoneItem.Visibility  = chosen == "" ? Visibility.Collapsed : Visibility.Visible;   // already none
         FolderPicAutoItem.Visibility  = chosen != null ? Visibility.Visible : Visibility.Collapsed;   // only when there is a choice to forget
 

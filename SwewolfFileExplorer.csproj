@@ -15,6 +15,7 @@
     <SelfContained>false</SelfContained>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <StartupObject>SwewolfFileExplorer.Program</StartupObject>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.2.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>Resourses\fluent_file_explorer.ico</ApplicationIcon>

@@ -530,6 +530,8 @@
                             <ContextMenu Opened="FolderPictureMenu_Opened">
                                 <MenuItem x:Name="FolderPicChooseItem" Header="Choose Folder Picture..." Click="FolderPictureChoose_Click"
                                           ToolTip="Pick a picture file for this folder (it is remembered in the library; no file is made or changed)"/>
+                                <MenuItem x:Name="FolderPicScrapeItem" Header="Scrape for Pictures..." Click="FolderPictureScrape_Click"
+                                          ToolTip="Look for all the pictures the online sources have for this album folder and choose one"/>
                                 <MenuItem x:Name="FolderPicNoneItem" Header="No Folder Picture" Click="FolderPictureNone_Click"
                                           ToolTip="Show no picture for this folder"/>
                                 <MenuItem x:Name="FolderPicAutoItem" Header="Use Automatic Folder Picture" Click="FolderPictureAuto_Click"
@@ -1500,6 +1502,8 @@
                                 <Border.ContextMenu>
                                     <ContextMenu>
                                         <MenuItem x:Name="PreviewChooseItem" Header="Choose Preview Picture..." Click="PreviewChoose_Click"/>
+                                        <MenuItem x:Name="PreviewScrapeItem" Header="Scrape for Pictures..." Click="PreviewScrape_Click"
+                                                  ToolTip="Look for all the pictures the online sources have for this song (its single and its album) and choose one"/>
                                         <MenuItem x:Name="PreviewNoneItem"   Header="No Preview Picture"        Click="PreviewNone_Click"/>
                                         <MenuItem x:Name="PreviewAutoItem"   Header="Use Automatic Preview Picture" Click="PreviewAuto_Click"/>
                                         <Separator x:Name="PreviewSaveSeparator"/>

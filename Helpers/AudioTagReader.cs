@@ -181,7 +181,7 @@ public static class AudioTagReader
     /// TagLib's own file opening shares a file for reading only, so while it reads (a slow drive such as Google Drive can take seconds) the file
     /// cannot be renamed, moved or deleted: "being used by another process". This opens it the way a well-behaved reader does.
     /// </summary>
-    private sealed class SharedReadFile : TagLib.File.IFileAbstraction
+    internal sealed class SharedReadFile :TagLib.File.IFileAbstraction
     {
         public SharedReadFile(string path) => Name = path;
 

@@ -110,6 +110,12 @@ public partial class SettingsWindow : Window
         (current.RoundedProgressBars ? RoundedBarsBox : SquareBarsBox).IsChecked = true;
         VirusTotalKeyBox.Password          = VirusTotal.GetApiKey() ?? "";
         TmdbKeyBox.Password                = Tmdb.GetApiKey() ?? "";
+        LookUpCoversBox.IsChecked          = current.LookUpOnlineCovers;
+        CoverInFolderRadio.IsChecked       = current.CoverInMusicFolder;
+        CoverInAccountRadio.IsChecked      = !current.CoverInMusicFolder;
+        CoverSinglesCombo.SelectedIndex    = Math.Clamp(current.CoverForSingles, 0, 2);
+        FillCoverSources(current.CoverSourceOrder);
+        DiscogsTokenBox.Password           = OnlineCovers.GetDiscogsToken() ?? "";
         LogInternetBox.IsChecked           = current.LogInternetCalls;
         LogWarningsBox.IsChecked           = current.LogWarnings;
         LogSearchesBox.IsChecked           = current.LogSearches;
@@ -188,6 +194,65 @@ public partial class SettingsWindow : Window
         TmdbKeyEye.Content = show ? "" : "";   // eye with a slash / eye
         TmdbKeyEye.ToolTip = show ? "Hide the API key" : "Show the API key";
     }
+
+    private void DiscogsTokenEye_Changed(object sender, RoutedEventArgs e)
+    {
+        bool show = DiscogsTokenEye.IsChecked == true;
+        if (show)
+        {
+            DiscogsTokenText.Text = DiscogsTokenBox.Password;
+            DiscogsTokenBox.Visibility = Visibility.Collapsed;
+            DiscogsTokenText.Visibility = Visibility.Visible;
+            DiscogsTokenText.Focus();
+            DiscogsTokenText.CaretIndex = DiscogsTokenText.Text.Length;
+        }
+        else
+        {
+            DiscogsTokenBox.Password = DiscogsTokenText.Text;
+            DiscogsTokenText.Visibility = Visibility.Collapsed;
+            DiscogsTokenBox.Visibility = Visibility.Visible;
+            DiscogsTokenBox.Focus();
+        }
+        DiscogsTokenEye.Content = show ? "" : "";   // eye with a slash / eye
+        DiscogsTokenEye.ToolTip = show ? "Hide the token" : "Show the token";
+    }
+
+    private void DiscogsTokenLink_Navigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+    {
+        e.Handled = true;
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo { FileName = OnlineCovers.DiscogsTokenPage, UseShellExecute = true }); }
+        catch { }
+    }
+
+    private static string CoverSourceName(string id) => id switch
+    {
+        "caa"     => "Cover Art Archive (through MusicBrainz)",
+        "itunes"  => "iTunes (Apple)",
+        "discogs" => "Discogs (needs your own token)",
+        _         => id,
+    };
+
+    private void FillCoverSources(string order)
+    {
+        CoverSourcesList.Items.Clear();
+        foreach (var id in OnlineCovers.ParseOrder(order))
+            CoverSourcesList.Items.Add(new System.Windows.Controls.ListBoxItem { Content = CoverSourceName(id), Tag = id });
+        CoverSourcesList.SelectedIndex = 0;
+    }
+
+    private void MoveCoverSource(int step)
+    {
+        int i = CoverSourcesList.SelectedIndex, j = i + step;
+        if (i < 0 || j < 0 || j >= CoverSourcesList.Items.Count) return;
+        var item = CoverSourcesList.Items[i];
+        CoverSourcesList.Items.RemoveAt(i);
+        CoverSourcesList.Items.Insert(j, item);
+        CoverSourcesList.SelectedIndex = j;
+        CoverSourcesList.Focus();
+    }
+
+    private void CoverSourceUp_Click(object sender, RoutedEventArgs e) => MoveCoverSource(-1);
+    private void CoverSourceDown_Click(object sender, RoutedEventArgs e) => MoveCoverSource(1);
 
     /// <summary>Add Folder...: the folder picker; the chosen folder goes on a new line of the exclude list.</summary>
     private void SearchExcludedAdd_Click(object sender, RoutedEventArgs e)
@@ -286,9 +351,23 @@ public partial class SettingsWindow : Window
             return;
         }
 
+        var discogsToken = (DiscogsTokenEye.IsChecked == true ? DiscogsTokenText.Text : DiscogsTokenBox.Password).Trim();
+        if (discogsToken.Length > 0 && !OnlineCovers.IsValidTokenFormat(discogsToken))
+        {
+            MessageBox.Show(this, "A Discogs token is a text of letters and digits, at least 20 characters. Copy it again from your Discogs account, or leave the box empty.",
+                            AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
+            (DiscogsTokenEye.IsChecked == true ? (System.Windows.Controls.Control)DiscogsTokenText : DiscogsTokenBox).Focus();
+            return;
+        }
+
         var settings = AppSettingsStore.Current;
         VirusTotal.SetApiKey(key);
         Tmdb.SetApiKey(tmdbKey);
+        OnlineCovers.SetDiscogsToken(discogsToken);
+        settings.LookUpOnlineCovers = LookUpCoversBox.IsChecked == true;
+        settings.CoverInMusicFolder = CoverInFolderRadio.IsChecked == true;
+        settings.CoverForSingles = Math.Max(0, CoverSinglesCombo.SelectedIndex);
+        settings.CoverSourceOrder = string.Join(";", CoverSourcesList.Items.OfType<System.Windows.Controls.ListBoxItem>().Select(i => (string)i.Tag));
         settings.LogInternetCalls = LogInternetBox.IsChecked == true;
         settings.LogWarnings      = LogWarningsBox.IsChecked == true;
         settings.LogSearches      = LogSearchesBox.IsChecked == true;

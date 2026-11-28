@@ -802,6 +802,28 @@ preview to <strong>Choose Preview Picture…</strong>, to choose
 <strong>No Preview Picture</strong>, to <strong>Use Automatic Preview
 Picture</strong> again, or to <strong>Save Preview Picture
 As…</strong>.</p>
+<p>For a music file, <strong>Scrape for Pictures…</strong> (just below
+<strong>Choose Preview Picture…</strong>) asks every online source
+(Cover Art Archive, iTunes and, with your token, Discogs) for all the
+pictures it has for the song’s single and its album. A window opens at
+once and fills while the pictures arrive; each one shows its title,
+which source found it and its size in pixels. Click a picture and then
+<strong>Use This Picture</strong> (or double-click it); right-click a
+picture and choose <strong>View in Normal Size</strong> to see it in the
+picture viewer, maximized with its title bar and at normal size (a small
+picture looks small). To stretch it to fill the window, press the numpad
+<code>*</code> or right-click the picture and choose
+<strong>Stretch</strong>; press F11 for full screen. The picture is
+saved as a hidden file with the song’s own name (<code>Song.jpg</code>
+beside <code>Song.mp3</code>); a picture that is there already is
+replaced after you say yes (the old one goes to the Recycle Bin). If
+<strong>Keep the Covers</strong> is set to <strong>In My User
+Account</strong>, you are asked first whether to write into the folder
+of the audio file anyway. Right-click the folder picture under the tree
+and choose <strong>Scrape for Pictures…</strong> to do the same for an
+album folder; the picture is saved as a hidden <code>Folder.jpg</code>.
+This only works for a folder where every music file has the same artist
+and album.</p>
 <p>For a picture file, right-click the preview and choose <strong>Set as
 Folder Picture</strong> to make it the picture of the folder.
 <strong>Use Automatic Folder Picture</strong> is there too when the
@@ -1546,7 +1568,35 @@ first). Open, Cut, Copy, Paste, Delete, Rename, Properties and
 <li><strong>Search</strong> tab (new in version 1.1.0): the standard
 list of folders to leave out of searches (see <a href="#searching">Searching</a>).</li>
 <li><strong>Scrapers</strong> tab (new in version 1.1.0): your own free
-TMDB API key for <strong>Download NFO File…</strong>.</li>
+TMDB API key for <strong>Download NFO File…</strong>. <strong>Album
+Covers:</strong> with <strong>Look Up Missing Album Covers on the
+Internet</strong> checked (the default), a music file that has no
+picture inside it and no cover picture in its folder gets its album
+cover from the internet. The cover is shown as the folder picture under
+the tree and as the preview under the list. Only the artist and album
+names are sent, only when the file’s tags name both. A folder that
+already has a folder picture (for example <code>Folder.jpg</code>) is
+never looked up. <strong>Keep the Covers</strong> chooses where a cover
+is saved: <strong>In the Same Folder as the Audio File</strong> (the
+default) saves it as a hidden <code>Folder.jpg</code> in the folder, but
+only when everything in that folder is one album (or one song);
+<strong>In My User Account</strong> writes nothing into the folders of
+your audio files. If that folder cannot be written to, the cover is kept
+in your user account instead. <strong>Look for the Cover of a
+Single</strong> lets a song that was also released as a single show that
+single’s cover as its preview picture (the folder picture stays the
+album’s; with <strong>In the Same Folder as the Audio File</strong> a
+single’s cover is also saved as a hidden picture with the song’s own
+name, for example <code>Song.jpg</code> beside <code>Song.mp3</code>,
+unless such a picture is there already): <strong>Never (Album Covers
+Only)</strong>, <strong>For Every Song</strong> (the default; a song
+that is no single gets its album cover), or <strong>Only When the Folder
+Is Not One Album</strong> (only for loose songs and mixed folders). A
+cover that is built into the music file always comes first. You can
+choose the order of the sources (Cover Art Archive, iTunes, Discogs).
+Discogs is only used when you enter your own free token. Covers found
+are also kept in the program’s own folder in your user account, so each
+album is looked up once.</li>
 <li><strong>Troubleshooting</strong> tab: what is written to the log
 files (see below).</li>
 <li><strong>When the Program Is Started Again</strong> (General tab):

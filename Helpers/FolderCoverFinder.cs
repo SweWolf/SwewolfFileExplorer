@@ -48,6 +48,21 @@ public static class FolderCoverFinder
         }
     }
 
+    /// <summary>
+    /// True when the folder already has a folder picture: one the user chose (or "none"), or a picture with a cover-like name
+    /// (Folder.jpg, Cover.png ...; hidden files count). Online cover lookups leave such a folder alone.
+    /// </summary>
+    internal static bool HasFolderPicture(string folder)
+    {
+        try
+        {
+            if (LibraryStore.GetFolderPicture(folder) != null) return true;
+            var name = Path.GetFileName(folder.TrimEnd('\\', '/'));
+            return Directory.EnumerateFiles(folder).Any(f => ThumbnailLoader.IsImage(f) && Rank(Path.GetFileNameWithoutExtension(f), name) >= 0);
+        }
+        catch { return false; }
+    }
+
     private static FolderCover? FromFolder(string folder, int decodeWidth, CancellationToken token)
     {
         if (!Directory.Exists(folder)) return null;
@@ -88,10 +103,10 @@ public static class FolderCoverFinder
 
         // 2. The cover embedded in a music file.
         // (The tracks of an audio CD count: their cover is the album's front picture, from MusicBrainz, kept on this computer.)
-        var music = files.Where(f => AudioTagReader.HasTags(f) || AudioTagReader.IsCdTrackName(f))
+        var allMusic = files.Where(f => AudioTagReader.HasTags(f) || AudioTagReader.IsCdTrackName(f))
             .OrderBy(f => System.IO.Path.GetFileName(f), Comparer<string>.Create(FileItemComparer.NaturalCompare))
-            .Take(MaxMusicFilesTried);
-        foreach (var song in music)
+            .ToList();
+        foreach (var song in allMusic.Take(MaxMusicFilesTried))
         {
             token.ThrowIfCancellationRequested();
             var data = AudioTagReader.ReadCover(song);
@@ -100,6 +115,14 @@ public static class FolderCoverFinder
             var image = ThumbnailLoader.LoadBytes(data, decodeWidth);
             if (image != null) return new FolderCover(image, null, data);
         }
+
+        // 2b. A cover from the internet (Settings > Scrapers > Album Covers) for music with a proper artist and album tag. A cover kept on this
+        //     computer is used at once; otherwise the lookup runs in the background and OnlineCovers.Updated makes the folder picture be looked for again.
+        var tagged = allMusic.Where(AudioTagReader.HasTags).ToList();   // not the tracks of an audio CD: they have their own lookup
+        if (tagged.Count > 0
+            && OnlineCovers.CoverFor(OnlineCovers.QueryForFolder(tagged), folder, albumFolder: true) is { } online
+            && ThumbnailLoader.LoadBytes(online, decodeWidth) is { } fromWeb)
+            return new FolderCover(fromWeb, null, online);
 
         return null;
     }

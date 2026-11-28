@@ -2278,6 +2278,15 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         if (CdDiscInfo.IsKnownAudioCd(path)) ApplyFolderSort();   // the disc is known now: the audio CD template (by track number) takes over
     }
 
+    /// <summary>An album cover from the internet has been stored for <paramref name="folder"/> (<see cref="OnlineCovers.Updated"/>, called on the UI
+    /// thread): if this tab shows that folder, its folder picture is looked for again.</summary>
+    public void OnOnlineCoverUpdated(string folder)
+    {
+        var path = _currentPath;
+        if (string.IsNullOrEmpty(path) || _inArchive || _noFolderShown) return;
+        if (string.Equals(path.TrimEnd('\\', '/'), folder.TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase)) UpdateFolderPicture(path);
+    }
+
     private void LoadItems(string path, FolderListing? preread = null)
     {
         if (_searchMode) return;   // the list holds search results: only a navigation (which ends the search first) may replace them
