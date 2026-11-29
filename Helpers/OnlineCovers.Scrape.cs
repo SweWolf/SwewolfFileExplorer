@@ -26,9 +26,48 @@ public static partial class OnlineCovers
         var list = new List<AlbumQuery>();
         var t = ReadTags(file);
         if (t == null) return list;
-        if (!t.Various && t.Artist.Length > 0 && t.Title.Length > 0) list.Add(new AlbumQuery(t.Artist, t.Title, null, false, Single: true, File: file));
-        if (QueryForFile(file) is { } album && album.Key != list.FirstOrDefault()?.Key) list.Add(album);
+
+        // The tags win. What they lack (the user's wish, 2026-11-28: a file named "Artist - Title.mp3" with no tags) is taken from the file name.
+        // This is only for the user's own Scrape for Pictures, where every picture is seen before one is chosen: the quiet lookup never guesses.
+        var (nameArtist, nameTitle) = ArtistAndTitleFromFileName(file);
+        var artist = t.Artist.Length > 0 && !t.Various ? t.Artist : nameArtist ?? t.Artist;   // a compilation's album artist is no help for one song
+        var title  = t.Title.Length > 0 ? t.Title : nameTitle ?? "";
+        bool various = t.Various && nameArtist == null;
+
+        if (!various && artist.Length > 0 && title.Length > 0) list.Add(new AlbumQuery(artist, title, null, false, Single: true, File: file));
+
+        var album = QueryForFile(file);
+        if (album == null && !various && artist.Length > 0 && title.Length > 0)
+            album = new AlbumQuery(artist, title, null, false, Song: true);   // no album tag and no usable tags: the song itself, by what the name says
+        if (album != null && album.Key != list.FirstOrDefault()?.Key) list.Add(album);
         return list;
+    }
+
+    // A track number in front of the name ("01", "1.", "Track 05"): that is not an artist.
+    private static readonly System.Text.RegularExpressions.Regex TrackNumber =
+        new(@"^(track\s*)?\d{1,3}[\.\)]?$", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    /// <summary>
+    /// The artist and the title a file name says, for "Artist - Title.mp3": the name is split at the first " - " (a dash with a space on each
+    /// side). "01 - Artist - Title" is read as Artist and Title; "01 - Title" has no artist. A dash with no spaces (a hyphenated name such as
+    /// "e-type"), underscores and names with no " - " give nothing. Both are null when nothing usable is found.
+    /// </summary>
+    public static (string? Artist, string? Title) ArtistAndTitleFromFileName(string file)
+    {
+        var name = Path.GetFileNameWithoutExtension(file).Trim();
+        for (int round = 0; round < 2; round++)
+        {
+            int i = name.IndexOf(" - ", StringComparison.Ordinal);
+            if (i <= 0) return (null, null);
+
+            var left = name[..i].Trim();
+            var right = name[(i + 3)..].Trim();
+            if (left.Length == 0 || right.Length == 0) return (null, null);
+
+            if (TrackNumber.IsMatch(left)) { name = right; continue; }   // "01 - Artist - Title": look at what comes after the number
+            return (left, right);
+        }
+        return (null, null);
     }
 
     /// <summary>What to ask for a folder: its album (empty when the folder is not one album).</summary>

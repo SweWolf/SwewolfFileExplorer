@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using SwewolfFileExplorer.Helpers;
+using SwewolfFileExplorer.ViewModels;
 using SwewolfFileExplorer.Views;
 
 namespace SwewolfFileExplorer;
@@ -12,6 +13,65 @@ public partial class MainWindow
     private bool AskYesNo(string text) =>
         MessageBox.Show(this, text, AppInfo.Name, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 
+    // ── "Look Up Covers Online for This Folder" ───────────────────────────────
+    // Off stops the automatic lookup for the folder and everything below it (CoverLookupSwitch, kept in the library). The item is in the
+    // folder picture's menu (the folder shown) and in the tree's menu (the folder under the mouse). Checked = the lookup is on there.
+
+    private void FolderPictureCoversOnline_Click(object sender, RoutedEventArgs e)
+    {
+        if (VM.HasFolder && !VM.InArchive && Directory.Exists(VM.CurrentPath)) ToggleCoverLookup(VM.CurrentPath);
+    }
+
+    private void TreeCtxCoversOnline_Click(object sender, RoutedEventArgs e)
+    {
+        if (_treeMenuNode is { } node && Directory.Exists(node.FullPath)) ToggleCoverLookup(node.FullPath);
+    }
+
+    // Checked, enabled and the tooltip of the item for a folder (null = no real folder: greyed). Hidden when the master setting is off.
+    private static void PrepareCoversItem(System.Windows.Controls.MenuItem item, string? folder)
+    {
+        const string normal = "Look up missing album covers on the internet for the music in this folder and its subfolders.\nUncheck it to stop that here. Scrape for Pictures still works.";
+        if (!OnlineCovers.Enabled)
+        {
+            item.Visibility = Visibility.Collapsed;   // the master setting is off: nothing to switch per folder
+            item.Tag = "hidden-by-master";
+            return;
+        }
+        if (item.Tag as string == "hidden-by-master")   // the setting was turned on again meanwhile; Settings > Menus may still hide it (applied before this)
+        {
+            item.Tag = null;
+            item.Visibility = Visibility.Visible;
+        }
+
+        var offIn = folder == null ? null : CoverLookupSwitch.OffIn(folder);
+        item.IsEnabled = folder != null;
+        item.IsChecked = folder != null && offIn == null;
+        item.ToolTip = offIn != null && !SamePath(offIn, folder!)
+            ? $"Turned off in the folder \"{offIn}\" and its subfolders.\nClick to go there and turn it on again."
+            : normal;
+    }
+
+    private static bool SamePath(string a, string b) =>
+        string.Equals(SharedState.Key(a), SharedState.Key(b), StringComparison.OrdinalIgnoreCase);
+
+    private void ToggleCoverLookup(string folder)
+    {
+        var offIn = CoverLookupSwitch.OffIn(folder);
+        if (offIn != null && !SamePath(offIn, folder))
+        {
+            // Off because of a folder above: it can only be turned on again there.
+            var answer = ChoiceDialog.Ask(this,
+                $"Looking up covers online is turned off in the folder \"{offIn}\", and that includes this folder.\n\nTo turn it on again, go to that folder.",
+                new[] { "Go to That Folder", "Cancel" }, defaultIndex: 0, cancelIndex: 1);
+            if (answer == 0) VM.Navigate(offIn);
+            return;
+        }
+
+        CoverLookupSwitch.Set(folder, off: offIn == null);   // on: turn it off here and below; off here: turn it on again
+        RefreshFolderPictureSoon();
+        if (_mediaPreviewItem is { } shown) ShowThumbnail(shown);
+    }
+
     private void PreviewScrape_Click(object sender, RoutedEventArgs e)
     {
         if (PreviewMenuTarget() is not { } item || MediaPlayerLauncher.IsVideo(item.FullPath) || !AudioTagReader.HasTags(item.FullPath)) return;
@@ -19,7 +79,7 @@ public partial class MainWindow
         var queries = OnlineCovers.ScrapeQueriesForFile(item.FullPath);
         if (queries.Count == 0)
         {
-            MessageBox.Show(this, "The tags of this file have no artist and title, so there is nothing to look for.", AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, "Neither the tags nor the file name (Artist - Title) give an artist and title for this file, so there is nothing to look for.", AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 

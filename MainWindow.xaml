@@ -536,6 +536,9 @@
                                           ToolTip="Show no picture for this folder"/>
                                 <MenuItem x:Name="FolderPicAutoItem" Header="Use Automatic Folder Picture" Click="FolderPictureAuto_Click"
                                           ToolTip="Forget the choice: the program looks for a picture itself again"/>
+                                <Separator x:Name="FolderPicCoversSeparator"/>
+                                <MenuItem x:Name="FolderPicCoversItem" IsCheckable="True" Header="Look Up Covers Online for This Folder" Click="FolderPictureCoversOnline_Click"
+                                          ToolTip="Look up missing album covers on the internet for the music in this folder and its subfolders.&#10;Uncheck it to stop that here. Scrape for Pictures still works."/>
                                 <Separator x:Name="FolderPicLookUpSeparator" Visibility="Collapsed"/>
                                 <MenuItem x:Name="FolderPicLookUpItem" Header="Look Up This Disc Again" Click="FolderPictureLookUp_Click" Visibility="Collapsed"
                                           ToolTip="Ask MusicBrainz again for the titles and the cover of this audio CD. What is new replaces what is kept on this computer."/>
@@ -722,6 +725,8 @@
                                       ToolTip="How good you expect this folder to be, 1 to 10 (decimals allowed). Leave it empty to remove it."/>
                             <MenuItem Header="Set Tags..."     Click="TreeCtxTags_Click"
                                       ToolTip="The tags of this folder, kept in its desktop.ini like Windows' Tags property. Leave it empty to remove them."/>
+                            <MenuItem x:Name="TreeCoversOnlineItem" IsCheckable="True" Header="Look Up Covers Online for This Folder" Click="TreeCtxCoversOnline_Click"
+                                      ToolTip="Look up missing album covers on the internet for the music in this folder and its subfolders.&#10;Uncheck it to stop that here. Scrape for Pictures still works."/>
                             <!-- Open a terminal in this folder: which of the three are shown is set in Settings; one that is not
                                  installed is never shown. The icons are set in code. -->
                             <Separator x:Name="TreeTerminalSeparator"/>

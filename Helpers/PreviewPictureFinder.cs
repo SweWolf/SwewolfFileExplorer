@@ -143,7 +143,8 @@ public static class PreviewPictureFinder
 
         // 3c. A song: the cover from the internet for its album (kept on this computer; if it is not yet, the lookup runs in the background and
         //     OnlineCovers.Updated shows it later). Same album key as the folder picture, so one lookup serves both.
-        if (!isVideo && AudioTagReader.HasTags(path) && !ArchiveSupport.IsInside(path) && OnlineCovers.Enabled)
+        if (!isVideo && AudioTagReader.HasTags(path) && !ArchiveSupport.IsInside(path) && OnlineCovers.Enabled
+            && !CoverLookupSwitch.IsOff(Path.GetDirectoryName(path)))   // "Look Up Covers Online for This Folder" turned off here or above
         {
             var folder = Path.GetDirectoryName(path);
             // The song's own single first (Settings > Scrapers > Album Covers > Look for the Cover of a Single). While that lookup runs

@@ -3285,6 +3285,11 @@ public partial class MainWindow : Window
         // An audio CD: look the disc up again (the picture is the album's cover, so this is where the user looks).
         bool audioCd = real && CdDiscInfo.IsAudioCdFolder(VM.CurrentPath);
         FolderPicLookUpItem.Visibility = FolderPicLookUpSeparator.Visibility = audioCd ? Visibility.Visible : Visibility.Collapsed;
+
+        // Not for an audio CD (its cover comes from MusicBrainz, not from this lookup).
+        FolderPicCoversItem.Visibility = FolderPicCoversSeparator.Visibility = audioCd ? Visibility.Collapsed : Visibility.Visible;
+        PrepareCoversItem(FolderPicCoversItem, real ? VM.CurrentPath : null);
+        if (!OnlineCovers.Enabled) FolderPicCoversSeparator.Visibility = Visibility.Collapsed;
     }
 
     private void FolderPictureChoose_Click(object sender, RoutedEventArgs e)
@@ -5444,6 +5449,9 @@ public partial class MainWindow : Window
             if (mi.Header is string h && WriteItems.Contains(h))
                 mi.Visibility = readOnly ? Visibility.Collapsed : Visibility.Visible;
         }
+
+        // Look Up Covers Online for This Folder: checked while the lookup is on for this folder (after the loop, which enables every item it does not know).
+        PrepareCoversItem(TreeCoversOnlineItem, realFolder ? path : null);
 
         // Only a drive has it (after the loop, which enables every item it does not know).
         var driveRoot = DriveRootOf(path);

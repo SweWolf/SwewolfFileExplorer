@@ -294,7 +294,7 @@
         <GroupBox Header="Album Covers" Padding="8" Margin="0,8,0,0">
             <StackPanel>
                 <CheckBox x:Name="LookUpCoversBox" Content="Look Up Missing Album Covers on the Internet"
-                          ToolTip="On: a music file with no picture inside it and no Folder.jpg beside it gets its album cover from the internet. The artist and album names are sent to the sources below. Off: nothing is sent, and covers already kept on this computer are still used."/>
+                          ToolTip="On: a music file with no picture inside it and no Folder.jpg beside it gets its album cover from the internet. The artist and album names are sent to the sources below.&#10;Off: nothing is sent, and covers already kept on this computer are still used.&#10;You can also turn it off for one folder and its subfolders: right-click the folder picture (or the folder in the tree) and uncheck Look Up Covers Online for This Folder."/>
                 <TextBlock Margin="0,10,0,4" Text="Keep the Covers:"/>
                 <RadioButton x:Name="CoverInFolderRadio" GroupName="CoverPlace" Content="In the Same Folder as the Audio File" Margin="12,0,0,0"
                              ToolTip="The cover is saved as a hidden Folder.jpg in the same folder as the audio file, only when the folder holds one album (or one song) and has no cover picture yet.&#10;If the folder cannot be written to, it is kept in your user account instead."/>

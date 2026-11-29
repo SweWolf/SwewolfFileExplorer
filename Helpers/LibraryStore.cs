@@ -18,6 +18,10 @@ public sealed record LibraryRoute(string DbFile, string Prefix, bool Relative, s
 /// what it knows.
 ///
 /// History:
+///   2026-11-28  Schema 13: FolderPrefs.NoOnlineCovers (per folder: the user turned the automatic online cover lookup off for this folder and,
+///               by the explorer's rule, all folders below it; 1 = off, NULL = nothing chosen). GetFolderPrefs returns it; SetFolderNoOnlineCovers
+///               writes it (turning it on again removes the value, and the row if it is empty); Move carries it; ClearSubfolderLayouts leaves it.
+///               An existing table gets the column added; an older copy ignores it.
 ///   2026-11-07  ClearAllNoAskStart: forgets every NoAskStart in the main file and in the files of the connected drives (no schema change).
 ///   2026-11-07  Schema 12: ItemInfo.NoAskStart (per program: the user said "Don't ask again for this file" in the question before it is started;
 ///               a program inside a compressed file is keyed by its path in the archive). GetNoAskStart / SetNoAskStart; Move carries it. An
@@ -73,7 +77,7 @@ public static class LibraryStore
 {
     public const string UsbFolderName = ".SweWolfFileExplorerData";
     public const string DbFileName = "library.db";
-    private const int SchemaVersion = 12;
+    private const int SchemaVersion = 13;
 
     /// <summary>One thing at a time on the database files (inside this app).</summary>
     public static readonly object Gate = new();
@@ -621,7 +625,8 @@ public static class LibraryStore
                     SortAscending     INTEGER,
                     TreeSortColumn    TEXT,
                     TreeSortAscending INTEGER,
-                    Columns           TEXT
+                    Columns           TEXT,
+                    NoOnlineCovers    INTEGER
                 ) WITHOUT ROWID;
                 CREATE TABLE IF NOT EXISTS FolderPicture (
                     Path TEXT NOT NULL COLLATE NOCASE PRIMARY KEY,
@@ -690,6 +695,17 @@ public static class LibraryStore
                 {
                     using var add = connection.CreateCommand();
                     add.CommandText = "ALTER TABLE FolderPrefs ADD COLUMN Columns TEXT";
+                    add.ExecuteNonQuery();
+                }
+            }
+
+            // Schema 4 to 12 had no FolderPrefs.NoOnlineCovers.
+            using (var hasNoCovers = Command(connection, "SELECT COUNT(*) FROM pragma_table_info('FolderPrefs') WHERE name = 'NoOnlineCovers'"))
+            {
+                if (Convert.ToInt32(hasNoCovers.ExecuteScalar()) == 0)
+                {
+                    using var add = connection.CreateCommand();
+                    add.CommandText = "ALTER TABLE FolderPrefs ADD COLUMN NoOnlineCovers INTEGER";
                     add.ExecuteNonQuery();
                 }
             }
@@ -1534,7 +1550,8 @@ public static class LibraryStore
     /// What the user chose for a folder: how its list is sorted, and how its subfolders are sorted in the tree. The column is the
     /// name of the explorer's SortColumn (a text, so a newer app can add columns). Null where nothing was chosen.
     /// </summary>
-    public sealed record FolderPrefs(string? SortColumn, bool SortAscending, string? TreeSortColumn, bool TreeSortAscending, string? Columns = null);
+    public sealed record FolderPrefs(string? SortColumn, bool SortAscending, string? TreeSortColumn, bool TreeSortAscending, string? Columns = null,
+        bool NoOnlineCovers = false);
 
     /// <summary>The saved sort orders of a folder, or null if none was ever chosen for it (or nothing can be read).</summary>
     public static FolderPrefs? GetFolderPrefs(string folderPath)
@@ -1553,7 +1570,7 @@ public static class LibraryStore
                 if (connection == null) return null;
 
                 using var command = Command(connection,
-                    "SELECT SortColumn, SortAscending, TreeSortColumn, TreeSortAscending, Columns FROM FolderPrefs WHERE Path = $p",
+                    "SELECT SortColumn, SortAscending, TreeSortColumn, TreeSortAscending, Columns, NoOnlineCovers FROM FolderPrefs WHERE Path = $p",
                     ("$p", KeyOf(route, path)));
                 using var reader = command.ExecuteReader();
                 if (!reader.Read()) return null;
@@ -1561,7 +1578,8 @@ public static class LibraryStore
                 return new FolderPrefs(
                     reader.IsDBNull(0) ? null : reader.GetString(0), reader.IsDBNull(1) || reader.GetInt64(1) != 0,
                     reader.IsDBNull(2) ? null : reader.GetString(2), reader.IsDBNull(3) || reader.GetInt64(3) != 0,
-                    reader.IsDBNull(4) ? null : reader.GetString(4));
+                    reader.IsDBNull(4) ? null : reader.GetString(4),
+                    !reader.IsDBNull(5) && reader.GetInt64(5) != 0);
             }
             catch (Exception ex)
             {
@@ -1613,6 +1631,53 @@ public static class LibraryStore
     }
 
     /// <summary>
+    /// Saves that the automatic online cover lookup is off for a folder (and, by the explorer's rule, the folders below it). Turning it on
+    /// again (<paramref name="off"/> false) removes the value, and the row if nothing else is in it; that never creates a library file.
+    /// False if it could not be saved (a write-protected drive).
+    /// </summary>
+    public static bool SetFolderNoOnlineCovers(string folderPath, bool off)
+    {
+        var path = folderPath.TrimEnd('\\', '/');
+        if (path.Length == 0) return false;
+
+        lock (Gate)
+        {
+            try
+            {
+                var route = Resolve(path, create: off);
+                if (route == null) return false;
+
+                using var connection = Open(route, create: off);
+                if (connection == null) return false;
+
+                var key = KeyOf(route, path);
+                if (off)
+                {
+                    using var command = Command(connection,
+                        "INSERT INTO FolderPrefs (Path, NoOnlineCovers) VALUES ($p, 1) ON CONFLICT(Path) DO UPDATE SET NoOnlineCovers = 1",
+                        ("$p", key));
+                    command.ExecuteNonQuery();
+                }
+                else
+                {
+                    using var clear = Command(connection, "UPDATE FolderPrefs SET NoOnlineCovers = NULL WHERE Path = $p", ("$p", key));
+                    clear.ExecuteNonQuery();
+                    using var tidy = Command(connection,
+                        "DELETE FROM FolderPrefs WHERE Path = $p AND SortColumn IS NULL AND TreeSortColumn IS NULL AND Columns IS NULL AND NoOnlineCovers IS NULL",
+                        ("$p", key));
+                    tidy.ExecuteNonQuery();
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                RepairAfter(ex, path);
+                return false;
+            }
+        }
+    }
+
+    /// <summary>
     /// Removes the columns and the list sort order that were chosen for the folders below <paramref name="folderPath"/> (all levels, not the
     /// folder itself), so they take the folder's own again. The tree sort of their subfolders is left. Never creates a library file.
     /// </summary>
@@ -1637,7 +1702,7 @@ public static class LibraryStore
                     ("$a", below), ("$b", above));
                 clear.ExecuteNonQuery();
                 using var tidy = Command(connection,
-                    "DELETE FROM FolderPrefs WHERE TreeSortColumn IS NULL AND Columns IS NULL AND SortColumn IS NULL AND Path > $a AND Path < $b",
+                    "DELETE FROM FolderPrefs WHERE TreeSortColumn IS NULL AND Columns IS NULL AND SortColumn IS NULL AND NoOnlineCovers IS NULL AND Path > $a AND Path < $b",
                     ("$a", below), ("$b", above));
                 tidy.ExecuteNonQuery();
                 return true;
@@ -2061,7 +2126,7 @@ public static class LibraryStore
         var folders = ReadAll(session, fromConnection,
             "SELECT Path, OwnUnread, Complete FROM Folder WHERE Path = $k OR (Path > $a AND Path < $b)", p);
         var prefs   = ReadAll(session, fromConnection,
-            "SELECT Path, SortColumn, SortAscending, TreeSortColumn, TreeSortAscending, Columns FROM FolderPrefs WHERE Path = $k OR (Path > $a AND Path < $b)", p);
+            "SELECT Path, SortColumn, SortAscending, TreeSortColumn, TreeSortAscending, Columns, NoOnlineCovers FROM FolderPrefs WHERE Path = $k OR (Path > $a AND Path < $b)", p);
         var picks   = ReadAll(session, fromConnection,
             "SELECT Folder, Name, Picture FROM PreviewPick WHERE (Folder = $p AND Name = $n) OR Folder = $k OR (Folder > $a AND Folder < $b)", p);
         var infos   = ReadAll(session, fromConnection,
@@ -2200,8 +2265,8 @@ public static class LibraryStore
         foreach (var r in prefs)
         {
             using var insert = session.Command(toConnection,
-                "INSERT OR REPLACE INTO FolderPrefs (Path, SortColumn, SortAscending, TreeSortColumn, TreeSortAscending, Columns) VALUES ($p, $c, $a, $tc, $ta, $cols)",
-                ("$p", Remap((string)r[0]!)), ("$c", r[1]), ("$a", r[2]), ("$tc", r[3]), ("$ta", r[4]), ("$cols", r[5]));
+                "INSERT OR REPLACE INTO FolderPrefs (Path, SortColumn, SortAscending, TreeSortColumn, TreeSortAscending, Columns, NoOnlineCovers) VALUES ($p, $c, $a, $tc, $ta, $cols, $nc)",
+                ("$p", Remap((string)r[0]!)), ("$c", r[1]), ("$a", r[2]), ("$tc", r[3]), ("$ta", r[4]), ("$cols", r[5]), ("$nc", r[6]));
             insert.ExecuteNonQuery();
         }
     }

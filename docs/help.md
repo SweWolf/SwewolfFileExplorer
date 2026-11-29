@@ -494,13 +494,21 @@ Right-click the preview to **Choose Preview Picture...**, to choose **No Preview
 
 For a music file, **Scrape for Pictures...** (just below **Choose Preview Picture...**) asks every online source
 (Cover Art Archive, iTunes and, with your token, Discogs) for all the pictures it has for the song's single and its
-album. A window opens at once and fills while the pictures arrive; each one shows its title, which source found it
+album. The artist and title come from the tags; what the tags lack is taken from the file name when it reads
+`Artist - Title` (a dash with a space on each side; a track number in front, as in `01 - Artist - Title`, is skipped). This
+guess is only made here, never by the automatic lookup. A window opens at once and fills while the pictures arrive; each one shows its title, which source found it
 and its size in pixels. Click a picture and then **Use This Picture** (or double-click it); right-click a picture and choose **View in Normal Size** to see it in the picture viewer, maximized with its title bar and at normal size (a small picture looks small). To stretch it to fill the window, press the numpad `*` or right-click the picture and choose **Stretch**; press F11 for full screen. The picture is saved as a
 hidden file with the song's own name (`Song.jpg` beside `Song.mp3`); a picture that is there already is replaced
 after you say yes (the old one goes to the Recycle Bin). If **Keep the Covers** is set to **In My User Account**,
 you are asked first whether to write into the folder of the audio file anyway. Right-click the folder picture under the
 tree and choose **Scrape for Pictures...** to do the same for an album folder; the picture is saved as a hidden
 `Folder.jpg`. This only works for a folder where every music file has the same artist and album.
+
+To stop the automatic lookup for one folder (for example a folder of music you made yourself), right-click the folder
+picture under the tree, or the folder in the tree, and uncheck **Look Up Covers Online for This Folder**. That
+includes all the folders below it. Pictures inside the files, pictures in the folder, the ones you chose and **Scrape
+for Pictures...** still work. To turn it on again, check the item in the same folder again; in a folder below it the
+item tells you which folder to go to. The tree's item can be hidden in **Tools > Settings > Menus**.
 
 For a picture file, right-click the preview and choose **Set as Folder Picture** to make it the picture of the folder.
 **Use Automatic Folder Picture** is there too when the folder has a choice, and takes it away.

@@ -60,6 +60,7 @@ public static class MenuChoices
         new("Jump to Last Opened File", "Jump to Last Opened File"),
         new("Rating... / Expectation...", "Rating...", "Expectation..."),
         new("Set Tags...", "Set Tags..."),
+        new("Look Up Covers Online for This Folder", "Look Up Covers Online for This Folder"),
         new("New Folder", "New Folder"),
         new("New Text Document...", "New Text Document..."),
         new("New File from Clipboard", "New File from Clipboard"),

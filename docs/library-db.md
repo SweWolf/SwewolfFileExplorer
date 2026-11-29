@@ -61,7 +61,8 @@ CREATE TABLE FolderPrefs (
     SortAscending     INTEGER,    -- 1 ascending, 0 descending
     TreeSortColumn    TEXT,       -- how the subfolders of the folder are sorted in the tree (Name, DateCreated, DateModified)
     TreeSortAscending INTEGER,
-    Columns           TEXT        -- schema 11: the columns of the list of the folder that are shown, in order: names of the explorer's SortColumn separated by commas (Name,Size,Artist); hidden columns and widths are not kept; NULL = the folder has no layout of its own (the explorer's default is used)
+    Columns           TEXT        -- schema 11: the columns of the list of the folder that are shown, in order: names of the explorer's SortColumn separated by commas (Name,Size,Artist); hidden columns and widths are not kept; NULL = the folder has no layout of its own (the explorer's default is used),
+    NoOnlineCovers    INTEGER     -- schema 13: 1 = the user turned the automatic online cover lookup off for this folder (and so for all folders below it: the explorer looks at the folder and its parents); NULL = nothing chosen
 ) WITHOUT ROWID;
 
 -- schema 7: the picture the user chose for a folder (one row per folder; the name only, the file lies in the folder itself)
@@ -138,6 +139,7 @@ Only exceptions are stored: **a file without a row is unread**, a folder without
   read the first time a folder is shown in a run. `Forget` and `Move` carry the `FolderPrefs` rows with the folder.
 - **Start a program without asking** (schema 12, `ItemInfo.NoAskStart`): set when the user ticks "Don't Ask Again for This File" in the question the explorer shows before it starts a program (Settings > Security). Keyed like the other `ItemInfo` rows, by path, not by hash (the user rebuilds his own programs all the time); a program inside a compressed file is keyed by its path in the archive. The row may hold only this column (both addresses NULL). Written only by a user action, so it may create the library file on a drive, like a rating. `Forget` and `Move` carry it.
 - **Columns of a folder** (schema 11, `FolderPrefs.Columns`): saved when the user shows, hides or moves a column in a folder; a folder with no value shows the explorer's default columns (`columns.json`, which also holds the widths). A row can hold only `Columns` (the sort fields then stay NULL).
+- **Online cover lookup off for a folder** (schema 13, `FolderPrefs.NoOnlineCovers`): set by the user in "Look Up Covers Online for This Folder" (the folder picture's menu and the tree's menu). Only "off" is stored: turning it on again removes the value (and the row, when nothing else is in it). It counts for the folder and everything below it: the explorer asks the folder itself and then each parent up to the drive's root, and the nearest "off" wins (`Helpers/CoverLookupSwitch`). `Forget` and `Move` carry it with the folder; "Use These Columns and Sort Order in All Subfolders" (`ClearSubfolderLayouts`) leaves it alone.
 - **Folder picture** (schema 7): the name of a picture file that the user chose (Set as Folder Picture) for the folder; used before the automatic search. Renaming the file in its folder carries the name; moving or deleting it removes the choice; the folder's own rows follow the folder.
 - **Last opened file** (schema 6): written when the explorer opens a file (or shows a picture in its viewer); not by Mark as Read. A
   renamed or moved file takes its row with it, a deleted file or folder removes it (`Forget` and `Move`).

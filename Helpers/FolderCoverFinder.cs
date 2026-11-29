@@ -120,6 +120,7 @@ public static class FolderCoverFinder
         //     computer is used at once; otherwise the lookup runs in the background and OnlineCovers.Updated makes the folder picture be looked for again.
         var tagged = allMusic.Where(AudioTagReader.HasTags).ToList();   // not the tracks of an audio CD: they have their own lookup
         if (tagged.Count > 0
+            && !CoverLookupSwitch.IsOff(folder)   // "Look Up Covers Online for This Folder" turned off here or above
             && OnlineCovers.CoverFor(OnlineCovers.QueryForFolder(tagged), folder, albumFolder: true) is { } online
             && ThumbnailLoader.LoadBytes(online, decodeWidth) is { } fromWeb)
             return new FolderCover(fromWeb, null, online);
