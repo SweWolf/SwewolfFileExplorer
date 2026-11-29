@@ -105,7 +105,7 @@ path copied from Windows Explorer as it is. You can also type:
 **Esc** in the address bar puts the folder shown back in the box and moves the focus to the list.
 **F6** moves the focus to the address bar and selects its text.
 
-**Tab** suggests a folder, as in the Command Prompt. Type the first letters of a folder name after the last
+**Tab** *(new in version 1.3.0)* suggests a folder, as in the Command Prompt. Type the first letters of a folder name after the last
 backslash and press Tab: the box shows the first folder that starts with them. Press Tab again for the next
 one, **Shift+Tab** to go back; after the last one it starts again from the first. Only folders are suggested
 (not files, compressed files or playlists). Letters with no backslash are looked up in the folder you are in.
@@ -159,7 +159,7 @@ Music and Videos) and **This PC**.
 - **Set as Tree Root:** right-click a folder in the tree to make it the top of the tree (also
   possible for an archive). Up and Backspace then stop there. **Reset Tree Root** brings back the normal tree.
 - Press **F8**, or click **Tree** in the toolbar, to hide and show the tree.
-- **Hide parents:** the tree icon above the tree, next to the magnifier, is pressed by default: the tree shows
+- **Hide parents** *(new in version 1.3.0)*: the tree icon above the tree, next to the magnifier, is pressed by default: the tree shows
   everything, as always. Click it to turn it off, and the tree shows only a few folders: the top of the
   tree and what is below it. **Bookmarks**, **Quick Access**, **This PC** and the folders above the top are hidden.
   The top is the folder you are in if you have opened it in the tree (its subfolders show), otherwise
@@ -175,7 +175,7 @@ Typing a letter in the tree selects the next visible folder that starts with it.
 ### Finding a Folder
 
 Click the magnifier button in the tree's header, or right-click a folder in the tree and choose
-**Find Folder**, to find a folder by its name. A small window opens beside the main window and
+**Find Folder** *(new in version 1.3.0)*, to find a folder by its name. A small window opens beside the main window and
 starts reading the folders below the folder you are in (or the one you right-clicked). It keeps
 what it reads in memory only, and you can start typing at once.
 
@@ -337,7 +337,7 @@ above only works on the folder you are in.) The Search window asks:
   "big and cat" or "dog". **ext:** finds files with that extension (`ext:jpg`, also `ext:.jpg`), and folders never match it, so
   `holiday ext:jpg OR ext:png` finds the pictures with holiday in the name. With Approximate Matching on, `ext:jpg` also finds `.jpeg`.
   A lowercase `or`, or `OR` and `ext:` inside quotes, are ordinary text.
-- **Content:** words that must be inside the file, in any order and in any case. **OR** and quotes work as in the Name box
+- **Content** *(new in version 1.3.0)*: words that must be inside the file, in any order and in any case. **OR** and quotes work as in the Name box
   (`cat OR dog`, `"summer holiday"`); `*` and `?` are ordinary characters here. A content search finds files only, so **Search for** is
   locked to Files Only. It reads **text files**, **Word, Excel and PowerPoint files** (docx, xlsx, pptx and their macro and template forms) and
   **LibreOffice and OpenOffice files** (odt, ods, odp, odg, their templates, the flat XML forms fodt, fods, fodp and fodg, and the old sxw, sxc and sxi), **RTF files** (rtf), **PDF files** (text that the PDF holds, and its title, author, subject and keywords), and **the prompt, negative prompt and seed of AI pictures and videos** (PNG from ComfyUI, Automatic1111, Forge and
@@ -481,6 +481,12 @@ Below it:
 - **A map pin** when a picture or video says where it was taken. Click the pin to see the place on a
   map in your browser. Right-click the pin to choose another map site, or to copy the coordinates.
 
+**File buttons** *(new in version 1.3.0)*: in the middle of the info line sit five small buttons, **Cut**, **Copy**,
+**Paste**, **Rename** and **Delete**. They do the same as the keys and the right-click menu. They hide by themselves when the
+window is too narrow for the info line. Right-click a button for **Hide File Buttons**; **Paste** also has **View Clipboard
+Contents...** and **Delete** has **Open Recycle Bin**, which shows the Recycle Bin in Windows Explorer. To show the buttons again
+use **Tools > Settings > General > File Buttons**.
+
 The line between the list and the pane can be dragged to make the pane taller. The **x** at the
 far right hides the whole pane, and the small **i** button in the info line brings it back.
 
@@ -492,7 +498,7 @@ yourself, a picture inside the file, a picture file next to it (`name-poster.jpg
 Right-click the preview to **Choose Preview Picture...**, to choose **No Preview Picture**, to
 **Use Automatic Preview Picture** again, or to **Save Preview Picture As...**.
 
-For a music file, **Scrape for Pictures...** (just below **Choose Preview Picture...**) asks every online source
+*(New in version 1.3.0.)* For a music file, **Scrape for Pictures...** (just below **Choose Preview Picture...**) asks every online source
 (Cover Art Archive, iTunes and, with your token, Discogs) for all the pictures it has for the song's single and its
 album. The artist and title come from the tags; what the tags lack is taken from the file name when it reads
 `Artist - Title` (a dash with a space on each side; a track number in front, as in `01 - Artist - Title`, is skipped). This
@@ -956,7 +962,7 @@ Open **Tools > Settings**. The window has the tabs **General**, **Files**, **Men
   a checked item is shown (all are shown at first). Open, Cut, Copy, Paste, Delete, Rename, Properties and **More Options** are always shown.
 - **Search** tab (new in version 1.1.0): the standard list of folders to leave out of searches (see [Searching](#searching)).
 - **Scrapers** tab (new in version 1.1.0): your own free TMDB API key for **Download NFO File...**.
-  **Album Covers:** with **Look Up Missing Album Covers on the Internet** checked (the default), a music file that has no picture inside it
+  **Album Covers** *(new in version 1.3.0)*: with **Look Up Missing Album Covers on the Internet** checked (the default), a music file that has no picture inside it
   and no cover picture in its folder gets its album cover from the internet. The cover is shown as the folder picture under the tree and
   as the preview under the list. Only the artist and album names are sent, only when the file's tags name both. A folder that already has a
   folder picture (for example `Folder.jpg`) is never looked up. **Keep the Covers** chooses where a cover is saved: **In the Same Folder as the Audio File**

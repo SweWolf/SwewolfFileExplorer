@@ -190,16 +190,17 @@ after them.</li>
 <p><strong>Esc</strong> in the address bar puts the folder shown back in
 the box and moves the focus to the list. <strong>F6</strong> moves the
 focus to the address bar and selects its text.</p>
-<p><strong>Tab</strong> suggests a folder, as in the Command Prompt.
-Type the first letters of a folder name after the last backslash and
-press Tab: the box shows the first folder that starts with them. Press
-Tab again for the next one, <strong>Shift+Tab</strong> to go back; after
-the last one it starts again from the first. Only folders are suggested
-(not files, compressed files or playlists). Letters with no backslash
-are looked up in the folder you are in. Press <strong>Enter</strong> to
-go to the folder. If you would rather have Tab move to the next control,
-turn off <strong>Tools &gt; Settings &gt; General &gt; Address Bar &gt;
-Use the Tab Key in the Address Bar to Suggest Folders</strong>.</p>
+<p><strong>Tab</strong> <em>(new in version 1.3.0)</em> suggests a
+folder, as in the Command Prompt. Type the first letters of a folder
+name after the last backslash and press Tab: the box shows the first
+folder that starts with them. Press Tab again for the next one,
+<strong>Shift+Tab</strong> to go back; after the last one it starts
+again from the first. Only folders are suggested (not files, compressed
+files or playlists). Letters with no backslash are looked up in the
+folder you are in. Press <strong>Enter</strong> to go to the folder. If
+you would rather have Tab move to the next control, turn off
+<strong>Tools &gt; Settings &gt; General &gt; Address Bar &gt; Use the
+Tab Key in the Address Bar to Suggest Folders</strong>.</p>
 <h3 id="font-size">Font Size</h3>
 <p>Hold <strong>Ctrl</strong> and turn the mouse wheel over the list or
 over the tree to make its text bigger or smaller.
@@ -271,33 +272,34 @@ Backspace then stop there. <strong>Reset Tree Root</strong> brings back
 the normal tree.</li>
 <li>Press <strong>F8</strong>, or click <strong>Tree</strong> in the
 toolbar, to hide and show the tree.</li>
-<li><strong>Hide parents:</strong> the tree icon above the tree, next to
-the magnifier, is pressed by default: the tree shows everything, as
-always. Click it to turn it off, and the tree shows only a few folders:
-the top of the tree and what is below it. <strong>Bookmarks</strong>,
-<strong>Quick Access</strong>, <strong>This PC</strong> and the folders
-above the top are hidden. The top is the folder you are in if you have
-opened it in the tree (its subfolders show), otherwise its parent (so
-the folder and its siblings show). Open a folder in the tree (the arrow,
-the right arrow key or a double-click) and it becomes the top; close the
-top and its parent becomes the top. Clicking a folder or using the up
-and down arrow keys in the tree hides nothing. The <strong>Up</strong>
-button also shows the parent again, and at the top of a drive it goes to
-This PC, which shows the full tree. Press the icon again to see
-everything. <strong>Tools &gt; Settings &gt; Menus &gt; Folder Tree &gt;
-Start with the Full Folder Tree</strong> decides how the icon starts the
-next time the program opens. A tree root you set yourself (<strong>Set
-as Tree Root</strong>) wins over this.</li>
+<li><strong>Hide parents</strong> <em>(new in version 1.3.0)</em>: the
+tree icon above the tree, next to the magnifier, is pressed by default:
+the tree shows everything, as always. Click it to turn it off, and the
+tree shows only a few folders: the top of the tree and what is below it.
+<strong>Bookmarks</strong>, <strong>Quick Access</strong>, <strong>This
+PC</strong> and the folders above the top are hidden. The top is the
+folder you are in if you have opened it in the tree (its subfolders
+show), otherwise its parent (so the folder and its siblings show). Open
+a folder in the tree (the arrow, the right arrow key or a double-click)
+and it becomes the top; close the top and its parent becomes the top.
+Clicking a folder or using the up and down arrow keys in the tree hides
+nothing. The <strong>Up</strong> button also shows the parent again, and
+at the top of a drive it goes to This PC, which shows the full tree.
+Press the icon again to see everything. <strong>Tools &gt; Settings &gt;
+Menus &gt; Folder Tree &gt; Start with the Full Folder Tree</strong>
+decides how the icon starts the next time the program opens. A tree root
+you set yourself (<strong>Set as Tree Root</strong>) wins over
+this.</li>
 </ul>
 <p>Typing a letter in the tree selects the next visible folder that
 starts with it.</p>
 <h3 id="finding-a-folder">Finding a Folder</h3>
 <p>Click the magnifier button in the tree’s header, or right-click a
-folder in the tree and choose <strong>Find Folder</strong>, to find a
-folder by its name. A small window opens beside the main window and
-starts reading the folders below the folder you are in (or the one you
-right-clicked). It keeps what it reads in memory only, and you can start
-typing at once.</p>
+folder in the tree and choose <strong>Find Folder</strong> <em>(new in
+version 1.3.0)</em>, to find a folder by its name. A small window opens
+beside the main window and starts reading the folders below the folder
+you are in (or the one you right-clicked). It keeps what it reads in
+memory only, and you can start typing at once.</p>
 <ul>
 <li><strong>Name:</strong> the grid shows the folders whose names fit,
 and gets shorter as you type. Several words must all be in the name, in
@@ -548,41 +550,41 @@ with holiday in the name. With Approximate Matching on,
 <code>ext:jpg</code> also finds <code>.jpeg</code>. A lowercase
 <code>or</code>, or <code>OR</code> and <code>ext:</code> inside quotes,
 are ordinary text.</p></li>
-<li><p><strong>Content:</strong> words that must be inside the file, in
-any order and in any case. <strong>OR</strong> and quotes work as in the
-Name box (<code>cat OR dog</code>, <code>&quot;summer holiday&quot;</code>);
-<code>*</code> and <code>?</code> are ordinary characters here. A
-content search finds files only, so <strong>Search for</strong> is
-locked to Files Only. It reads <strong>text files</strong>,
-<strong>Word, Excel and PowerPoint files</strong> (docx, xlsx, pptx and
-their macro and template forms) and <strong>LibreOffice and OpenOffice
-files</strong> (odt, ods, odp, odg, their templates, the flat XML forms
-fodt, fods, fodp and fodg, and the old sxw, sxc and sxi), <strong>RTF
-files</strong> (rtf), <strong>PDF files</strong> (text that the PDF
-holds, and its title, author, subject and keywords), and <strong>the
-prompt, negative prompt and seed of AI pictures and videos</strong> (PNG
-from ComfyUI, Automatic1111, Forge and Fooocus; MP4 from Wan2GP).
-Without anything else only the known types (text files such as txt, md,
-log, cs, xml, html, json, csv, ini, srt and nfo, the Office,
-LibreOffice, RTF and PDF files and PNG pictures) are looked into. In an
-Office file the text of the document, its headers, footers and notes is
-read (an Excel sheet: its text cells, not its numbers), and the words
-may be in different parts of the file. Old Word, Excel and PowerPoint
-files (doc, xls, ppt) and password-protected files are not read. Check
-<strong>Look in All File Types</strong> (it shows when the box has text)
-to read every file that looks like text, or name the file type in the
-Name box: <code>*.mp3</code>, <code>*.m*</code> and <code>ext:log</code>
-all do (<code>*.*</code> does not, as it means every type). Letters like
-å, ä and ö are found however the file codes them: UTF-8, UTF-16, old
-ANSI files, <code>&amp;aring;</code> and <code>&amp;#229;</code> in HTML
-and XML, <code>å</code> in JSON, and å written as a plus a ring. Files
-over 50 MB and cloud files that are not on this computer are not read
-(the status line says how many). A search by content can take a long
-time on a big drive, so narrow it with a folder, a file type or a date.
-A PDF that is only scanned pictures has no text to find (there is no
-text recognition), and a password-protected PDF cannot be read. Not
-searched yet: the tags and comments of music and video files, and what
-is inside archives.</p></li>
+<li><p><strong>Content</strong> <em>(new in version 1.3.0)</em>: words
+that must be inside the file, in any order and in any case.
+<strong>OR</strong> and quotes work as in the Name box
+(<code>cat OR dog</code>, <code>&quot;summer holiday&quot;</code>); <code>*</code>
+and <code>?</code> are ordinary characters here. A content search finds
+files only, so <strong>Search for</strong> is locked to Files Only. It
+reads <strong>text files</strong>, <strong>Word, Excel and PowerPoint
+files</strong> (docx, xlsx, pptx and their macro and template forms) and
+<strong>LibreOffice and OpenOffice files</strong> (odt, ods, odp, odg,
+their templates, the flat XML forms fodt, fods, fodp and fodg, and the
+old sxw, sxc and sxi), <strong>RTF files</strong> (rtf), <strong>PDF
+files</strong> (text that the PDF holds, and its title, author, subject
+and keywords), and <strong>the prompt, negative prompt and seed of AI
+pictures and videos</strong> (PNG from ComfyUI, Automatic1111, Forge and
+Fooocus; MP4 from Wan2GP). Without anything else only the known types
+(text files such as txt, md, log, cs, xml, html, json, csv, ini, srt and
+nfo, the Office, LibreOffice, RTF and PDF files and PNG pictures) are
+looked into. In an Office file the text of the document, its headers,
+footers and notes is read (an Excel sheet: its text cells, not its
+numbers), and the words may be in different parts of the file. Old Word,
+Excel and PowerPoint files (doc, xls, ppt) and password-protected files
+are not read. Check <strong>Look in All File Types</strong> (it shows
+when the box has text) to read every file that looks like text, or name
+the file type in the Name box: <code>*.mp3</code>, <code>*.m*</code> and
+<code>ext:log</code> all do (<code>*.*</code> does not, as it means
+every type). Letters like å, ä and ö are found however the file codes
+them: UTF-8, UTF-16, old ANSI files, <code>&amp;aring;</code> and
+<code>&amp;#229;</code> in HTML and XML, <code>å</code> in JSON, and å
+written as a plus a ring. Files over 50 MB and cloud files that are not
+on this computer are not read (the status line says how many). A search
+by content can take a long time on a big drive, so narrow it with a
+folder, a file type or a date. A PDF that is only scanned pictures has
+no text to find (there is no text recognition), and a password-protected
+PDF cannot be read. Not searched yet: the tags and comments of music and
+video files, and what is inside archives.</p></li>
 <li><p><strong>Approximate Matching</strong> (under the Name box, it
 also applies to Content): capitals, accents (å, ä, ö, é become a, a, o,
 e; the German ß becomes s), spaces, dots, underscores and other
@@ -787,6 +789,17 @@ taken. Click the pin to see the place on a map in your browser.
 Right-click the pin to choose another map site, or to copy the
 coordinates.</li>
 </ul>
+<p><strong>File buttons</strong> <em>(new in version 1.3.0)</em>: in the
+middle of the info line sit five small buttons, <strong>Cut</strong>,
+<strong>Copy</strong>, <strong>Paste</strong>, <strong>Rename</strong>
+and <strong>Delete</strong>. They do the same as the keys and the
+right-click menu. They hide by themselves when the window is too narrow
+for the info line. Right-click a button for <strong>Hide File
+Buttons</strong>; <strong>Paste</strong> also has <strong>View Clipboard
+Contents…</strong> and <strong>Delete</strong> has <strong>Open Recycle
+Bin</strong>, which shows the Recycle Bin in Windows Explorer. To show
+the buttons again use <strong>Tools &gt; Settings &gt; General &gt; File
+Buttons</strong>.</p>
 <p>The line between the list and the pane can be dragged to make the
 pane taller. The <strong>x</strong> at the far right hides the whole
 pane, and the small <strong>i</strong> button in the info line brings it
@@ -802,32 +815,33 @@ preview to <strong>Choose Preview Picture…</strong>, to choose
 <strong>No Preview Picture</strong>, to <strong>Use Automatic Preview
 Picture</strong> again, or to <strong>Save Preview Picture
 As…</strong>.</p>
-<p>For a music file, <strong>Scrape for Pictures…</strong> (just below
-<strong>Choose Preview Picture…</strong>) asks every online source
-(Cover Art Archive, iTunes and, with your token, Discogs) for all the
-pictures it has for the song’s single and its album. The artist and
-title come from the tags; what the tags lack is taken from the file name
-when it reads <code>Artist - Title</code> (a dash with a space on each
-side; a track number in front, as in <code>01 - Artist - Title</code>,
-is skipped). This guess is only made here, never by the automatic
-lookup. A window opens at once and fills while the pictures arrive; each
-one shows its title, which source found it and its size in pixels. Click
-a picture and then <strong>Use This Picture</strong> (or double-click
-it); right-click a picture and choose <strong>View in Normal
-Size</strong> to see it in the picture viewer, maximized with its title
-bar and at normal size (a small picture looks small). To stretch it to
-fill the window, press the numpad <code>*</code> or right-click the
-picture and choose <strong>Stretch</strong>; press F11 for full screen.
-The picture is saved as a hidden file with the song’s own name
-(<code>Song.jpg</code> beside <code>Song.mp3</code>); a picture that is
-there already is replaced after you say yes (the old one goes to the
-Recycle Bin). If <strong>Keep the Covers</strong> is set to <strong>In
-My User Account</strong>, you are asked first whether to write into the
-folder of the audio file anyway. Right-click the folder picture under
-the tree and choose <strong>Scrape for Pictures…</strong> to do the same
-for an album folder; the picture is saved as a hidden
-<code>Folder.jpg</code>. This only works for a folder where every music
-file has the same artist and album.</p>
+<p><em>(New in version 1.3.0.)</em> For a music file, <strong>Scrape for
+Pictures…</strong> (just below <strong>Choose Preview Picture…</strong>)
+asks every online source (Cover Art Archive, iTunes and, with your
+token, Discogs) for all the pictures it has for the song’s single and
+its album. The artist and title come from the tags; what the tags lack
+is taken from the file name when it reads <code>Artist - Title</code> (a
+dash with a space on each side; a track number in front, as in
+<code>01 - Artist - Title</code>, is skipped). This guess is only made
+here, never by the automatic lookup. A window opens at once and fills
+while the pictures arrive; each one shows its title, which source found
+it and its size in pixels. Click a picture and then <strong>Use This
+Picture</strong> (or double-click it); right-click a picture and choose
+<strong>View in Normal Size</strong> to see it in the picture viewer,
+maximized with its title bar and at normal size (a small picture looks
+small). To stretch it to fill the window, press the numpad
+<code>*</code> or right-click the picture and choose
+<strong>Stretch</strong>; press F11 for full screen. The picture is
+saved as a hidden file with the song’s own name (<code>Song.jpg</code>
+beside <code>Song.mp3</code>); a picture that is there already is
+replaced after you say yes (the old one goes to the Recycle Bin). If
+<strong>Keep the Covers</strong> is set to <strong>In My User
+Account</strong>, you are asked first whether to write into the folder
+of the audio file anyway. Right-click the folder picture under the tree
+and choose <strong>Scrape for Pictures…</strong> to do the same for an
+album folder; the picture is saved as a hidden <code>Folder.jpg</code>.
+This only works for a folder where every music file has the same artist
+and album.</p>
 <p>To stop the automatic lookup for one folder (for example a folder of
 music you made yourself), right-click the folder picture under the tree,
 or the folder in the tree, and uncheck <strong>Look Up Covers Online for
@@ -1582,34 +1596,35 @@ first). Open, Cut, Copy, Paste, Delete, Rename, Properties and
 list of folders to leave out of searches (see <a href="#searching">Searching</a>).</li>
 <li><strong>Scrapers</strong> tab (new in version 1.1.0): your own free
 TMDB API key for <strong>Download NFO File…</strong>. <strong>Album
-Covers:</strong> with <strong>Look Up Missing Album Covers on the
-Internet</strong> checked (the default), a music file that has no
-picture inside it and no cover picture in its folder gets its album
-cover from the internet. The cover is shown as the folder picture under
-the tree and as the preview under the list. Only the artist and album
-names are sent, only when the file’s tags name both. A folder that
-already has a folder picture (for example <code>Folder.jpg</code>) is
-never looked up. <strong>Keep the Covers</strong> chooses where a cover
-is saved: <strong>In the Same Folder as the Audio File</strong> (the
-default) saves it as a hidden <code>Folder.jpg</code> in the folder, but
-only when everything in that folder is one album (or one song);
-<strong>In My User Account</strong> writes nothing into the folders of
-your audio files. If that folder cannot be written to, the cover is kept
-in your user account instead. <strong>Look for the Cover of a
-Single</strong> lets a song that was also released as a single show that
-single’s cover as its preview picture (the folder picture stays the
-album’s; with <strong>In the Same Folder as the Audio File</strong> a
-single’s cover is also saved as a hidden picture with the song’s own
-name, for example <code>Song.jpg</code> beside <code>Song.mp3</code>,
-unless such a picture is there already): <strong>Never (Album Covers
-Only)</strong>, <strong>For Every Song</strong> (the default; a song
-that is no single gets its album cover), or <strong>Only When the Folder
-Is Not One Album</strong> (only for loose songs and mixed folders). A
-cover that is built into the music file always comes first. You can
-choose the order of the sources (Cover Art Archive, iTunes, Discogs).
-Discogs is only used when you enter your own free token. Covers found
-are also kept in the program’s own folder in your user account, so each
-album is looked up once.</li>
+Covers</strong> <em>(new in version 1.3.0)</em>: with <strong>Look Up
+Missing Album Covers on the Internet</strong> checked (the default), a
+music file that has no picture inside it and no cover picture in its
+folder gets its album cover from the internet. The cover is shown as the
+folder picture under the tree and as the preview under the list. Only
+the artist and album names are sent, only when the file’s tags name
+both. A folder that already has a folder picture (for example
+<code>Folder.jpg</code>) is never looked up. <strong>Keep the
+Covers</strong> chooses where a cover is saved: <strong>In the Same
+Folder as the Audio File</strong> (the default) saves it as a hidden
+<code>Folder.jpg</code> in the folder, but only when everything in that
+folder is one album (or one song); <strong>In My User Account</strong>
+writes nothing into the folders of your audio files. If that folder
+cannot be written to, the cover is kept in your user account instead.
+<strong>Look for the Cover of a Single</strong> lets a song that was
+also released as a single show that single’s cover as its preview
+picture (the folder picture stays the album’s; with <strong>In the Same
+Folder as the Audio File</strong> a single’s cover is also saved as a
+hidden picture with the song’s own name, for example
+<code>Song.jpg</code> beside <code>Song.mp3</code>, unless such a
+picture is there already): <strong>Never (Album Covers Only)</strong>,
+<strong>For Every Song</strong> (the default; a song that is no single
+gets its album cover), or <strong>Only When the Folder Is Not One
+Album</strong> (only for loose songs and mixed folders). A cover that is
+built into the music file always comes first. You can choose the order
+of the sources (Cover Art Archive, iTunes, Discogs). Discogs is only
+used when you enter your own free token. Covers found are also kept in
+the program’s own folder in your user account, so each album is looked
+up once.</li>
 <li><strong>Troubleshooting</strong> tab: what is written to the log
 files (see below).</li>
 <li><strong>When the Program Is Started Again</strong> (General tab):
