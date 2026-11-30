@@ -248,6 +248,10 @@ public class AppSettings
     public bool RipVerify { get; set; } = true;
     public string RipFolder { get; set; } = "";
 
+    /// <summary>"Mirror to Folder...": what was chosen the last time for each web address (key: <see cref="WebMirror.KeyFor"/>), and the choices of the last mirror as the start for an address never mirrored before.</summary>
+    public Dictionary<string, MirrorChoice> MirrorChoices { get; set; } = new();
+    public MirrorChoice? MirrorLast { get; set; }
+
     /// <summary>Show "Open in Terminal" (Windows Terminal) in the right-click menus of folders (Settings > Terminal Menu).</summary>
     public bool ShowOpenInTerminal { get; set; } = true;
 

@@ -399,6 +399,22 @@ public static class BookmarkStore
         return null;
     }
 
+    /// <summary>The line that marks an Internet shortcut made from a web folder of this program (see <see cref="IsWebFolderBookmark"/>).</summary>
+    public const string WebFolderMarker = "SweWolfFolder=1";
+
+    /// <summary>True when the Internet shortcut was made from a web folder shown in this program: it opens here, as a folder, not in the browser.</summary>
+    public static bool IsWebFolderBookmark(string urlFile)
+    {
+        try
+        {
+            if (!urlFile.EndsWith(".url", StringComparison.OrdinalIgnoreCase)) return false;
+            foreach (var line in File.ReadLines(urlFile))
+                if (line.Trim().Equals(WebFolderMarker, StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        catch { }
+        return false;
+    }
+
     /// <summary>The address in an Internet shortcut (its <c>URL=</c> line); null if it has none.</summary>
     public static string? ReadUrlOf(string urlFile)
     {
@@ -416,7 +432,7 @@ public static class BookmarkStore
     /// with <paramref name="icon"/> (the bytes of an .ico), keeps the page's icon for it. Never replaces a file: returns null with a
     /// message when the name is taken or the file cannot be written.
     /// </summary>
-    public static string? AddUrl(string url, string name, byte[]? icon, string inFolder, out string error)
+    public static string? AddUrl(string url, string name, byte[]? icon, string inFolder, out string error, bool webFolder = false)
     {
         error = "";
         try
@@ -431,6 +447,7 @@ public static class BookmarkStore
             var text = new StringBuilder();
             text.Append("[InternetShortcut]\r\n");
             text.Append("URL=").Append(url).Append("\r\n");
+            if (webFolder) text.Append(WebFolderMarker).Append("\r\n");   // Windows ignores a key it does not know; this program opens the bookmark as a folder
 
             if (icon != null)
             {

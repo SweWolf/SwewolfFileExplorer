@@ -708,6 +708,8 @@
                                       ToolTip="Make a shortcut to this folder in a folder you choose"/>
                             <MenuItem Header="Create Playlist..." Click="TreeCtxCreatePlaylist_Click"
                                       ToolTip="Make an M3U playlist in this folder, with all the files or none to start with"/>
+                            <MenuItem x:Name="TreeMirrorItem" Header="Mirror to Folder..." Click="TreeCtxMirror_Click"
+                                      ToolTip="Copy the files of this web folder to a folder on a drive or a network share"/>
                             <Separator/>
                             <MenuItem Header="Delete"          Click="TreeCtxDelete_Click" InputGestureText="Del"/>
                             <MenuItem Header="Rename..."       Click="TreeCtxRename_Click" InputGestureText="F2"/>
@@ -1221,6 +1223,8 @@
                                   ToolTip="Make a shortcut to the selected items in a folder you choose"/>
                         <MenuItem Header="Create Playlist..." Click="CtxCreatePlaylist_Click"
                                   ToolTip="Make an M3U playlist in this folder, with all the files, the selected files or none to start with"/>
+                        <MenuItem x:Name="ListMirrorItem" Header="Mirror to Folder..." Click="CtxMirror_Click"
+                                  ToolTip="Copy the files of this web folder to a folder on a drive or a network share"/>
                         <Separator/>
                         <MenuItem Header="Delete"     Click="CtxDelete_Click"    InputGestureText="Del"/>
                         <MenuItem Header="Rename..."  Click="CtxRename_Click"    InputGestureText="F2"/>

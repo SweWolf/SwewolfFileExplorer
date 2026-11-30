@@ -3727,6 +3727,14 @@ public partial class MainWindow : Window
     /// <summary>A picture opens in the picture viewer of this app (not in the program Windows has for it); anything else as usual.</summary>
     private void OpenItem(FileItemViewModel item)
     {
+        // A bookmark made from a web folder of this program opens here, as a folder in a new tab (every other .url opens in the browser).
+        if (!item.IsDirectory && !item.IsInArchive && BookmarkStore.IsWebFolderBookmark(item.FullPath)
+            && BookmarkStore.ReadUrlOf(item.FullPath) is { Length: > 0 } webUrl)
+        {
+            VM.OpenNewTab(WebFolder.Normalize(Uri.UnescapeDataString(webUrl)), activate: true);
+            return;
+        }
+
         // A bookmark (a shortcut in the Bookmarks folder) opens what it points to, the way this program opens it: a folder in a
         // new tab, video and music in SweWolf Media Player, a picture in the viewer.
         if (!item.IsDirectory && !item.IsInArchive && BookmarkStore.TargetOfBookmarkFile(item.FullPath, out var startMs) is { } target)
@@ -4266,7 +4274,7 @@ public partial class MainWindow : Window
 
     private static readonly HashSet<string> EmptyAreaItems = new()
     {
-        "Open in Windows Explorer", "Add to Bookmarks", "Paste", "Create Playlist...", "Jump to Last Opened File",
+        "Open in Windows Explorer", "Add to Bookmarks", "Paste", "Create Playlist...", "Mirror to Folder...", "Jump to Last Opened File",
         "Rating...", "Expectation...", "Open in Terminal", "Open in PowerShell", "Open in Command Prompt",
         "New Folder", "New Text Document...", "New File from Clipboard", "Look Up This Disc Again", "Eject", "Properties", "More Options"
     };
@@ -4395,7 +4403,8 @@ public partial class MainWindow : Window
                 "Open"       => hasSelection,
                 "Open With..." => FileListView.SelectedItems.Count == 1 && FileListView.SelectedItem is FileItemViewModel { IsDirectory: false },
                 "Send to"    => hasSelection && !inArchive,
-                "Add to Bookmarks" => !inArchive && (hasSelection || (hasFolder && System.IO.Directory.Exists(VM.CurrentPath))),
+                "Add to Bookmarks" => (!inArchive && (hasSelection || (hasFolder && System.IO.Directory.Exists(VM.CurrentPath))))
+                                      || (hasFolder && WebFolder.IsWebPath(VM.CurrentPath)),   // a web folder is bookmarked as an Internet shortcut
                 "Open in Windows Explorer" => ListExplorerTarget() is { } explorerTarget
                                               && (System.IO.File.Exists(explorerTarget) || System.IO.Directory.Exists(explorerTarget)),
                 "Open in New Tab" => FileListView.SelectedItems.Count == 1 && FileListView.SelectedItem is FileItemViewModel { IsDirectory: true },
@@ -4447,6 +4456,9 @@ public partial class MainWindow : Window
 
         // Search results: "Open File Location" shows the item in its own folder (a new tab). Not offered anywhere else.
         CtxOpenLocation.Visibility = VM.InSearch && _menuMode != ListMenuMode.Empty && FileListView.SelectedItems.Count == 1 ? Visibility.Visible : Visibility.Collapsed;
+
+        // Mirror to Folder: only for a web folder (the folder row clicked, or the folder shown).
+        ListMirrorItem.Visibility = ListMirrorSource() != null ? Visibility.Visible : Visibility.Collapsed;
 
         ApplyListMenuMode(menu);
         MenuChoices.Apply(menu, MenuChoices.List, AppSettingsStore.Current.HiddenListMenuItems, new HashSet<UIElement>());   // Settings > Menus
@@ -4893,6 +4905,20 @@ public partial class MainWindow : Window
         {
             FlashTitle($"{BaseTitle} - Open a folder first, then bookmark it");
             return;
+        }
+
+        // A web folder or a file on a web server is bookmarked as an Internet shortcut (.url), through the same flow as a pasted web address
+        // (the page's title and icon, a name box). The others become .lnk shortcuts as before.
+        var webPaths = list.Where(WebFolder.IsWebPath).ToList();
+        if (webPaths.Count > 0)
+        {
+            list = list.Where(p => !WebFolder.IsWebPath(p)).ToList();
+            foreach (var web in webPaths)
+            {
+                bool isFolder = WebFolder.GetEntry(web)?.IsDirectory ?? true;
+                BookmarkWebAddress(WebFolder.RequestUri(web, isFolder).AbsoluteUri, inFolder ?? BookmarkStore.Folder, webFolder: isFolder);
+            }
+            if (list.Count == 0) return;
         }
 
         int added = 0;
@@ -5424,7 +5450,7 @@ public partial class MainWindow : Window
                 "Send to"    => canChange || fileNode,
                 "Open in Windows Explorer" => realFolder || System.IO.File.Exists(path),   // a packed file is shown selected in its folder
                 "Find Folder" => realFolder,
-                "Add to Bookmarks" => realFolder || fileNode,   // not inside a compressed file
+                "Add to Bookmarks" => realFolder || fileNode || WebFolder.IsWebPath(path),   // not inside a compressed file; a web folder becomes an Internet shortcut
                 "Set Tags..." => canChange,   // a folder on the disk, not a drive
                 "Cut"        => canChange || fileNode,
                 "Create Shortcut..." => realFolder || fileNode,   // a drive too
@@ -5449,6 +5475,9 @@ public partial class MainWindow : Window
             if (mi.Header is string h && WriteItems.Contains(h))
                 mi.Visibility = readOnly ? Visibility.Collapsed : Visibility.Visible;
         }
+
+        // Mirror to Folder: only for a folder of a web server.
+        TreeMirrorItem.Visibility = WebFolder.IsWebPath(path) ? Visibility.Visible : Visibility.Collapsed;
 
         // Look Up Covers Online for This Folder: checked while the lookup is on for this folder (after the loop, which enables every item it does not know).
         PrepareCoversItem(TreeCoversOnlineItem, realFolder ? path : null);
@@ -6478,7 +6507,7 @@ public partial class MainWindow : Window
             MessageBox.Show(this, "These shortcuts could not be copied:\n\n" + string.Join("\n", problems), AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 
-    private void BookmarkWebAddress(string url, string folder)
+    private void BookmarkWebAddress(string url, string folder, bool webFolder = false)
     {
         if (BookmarkStore.FindUrlBookmark(url, folder) is { } existing)
         {
@@ -6506,7 +6535,7 @@ public partial class MainWindow : Window
         }, hint: url) { Owner = this, Width = 570 };   // 50 % wider than the usual 380: the title of a page is often long
         if (dlg.ShowDialog() != true) return;
 
-        var path = BookmarkStore.AddUrl(url, dlg.InputText, info?.IconIco, folder, out var error);
+        var path = BookmarkStore.AddUrl(url, dlg.InputText, info?.IconIco, folder, out var error, webFolder);
         if (path == null)
         {
             MessageBox.Show(this, $"The bookmark could not be made:\n{error}", AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Warning);

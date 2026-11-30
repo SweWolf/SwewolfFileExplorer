@@ -419,13 +419,33 @@ public static class WebFolder
         return 0;
     }
 
-    private static async Task DownloadToAsync(string path, Stream target, CancellationToken cancel = default, Action<int>? onRead = null)
+    /// <summary>What the server said about a file in its headers (the listing page only shows rounded sizes such as "1.0M"). Length is null when not given or when the data is compressed on the way.</summary>
+    public readonly record struct ServerFileInfo(long? Length, DateTimeOffset? Modified);
+
+    /// <summary>The real size and date of a file from a HEAD request; null when the server does not answer it (then only the listing page is known).</summary>
+    internal static async Task<ServerFileInfo?> HeadAsync(string path, CancellationToken cancel)
+    {
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Head, RequestUri(path, folder: false));
+            using var stop = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+            stop.CancelAfter(ListTimeout);
+            using var response = await Http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, stop.Token).ConfigureAwait(false);
+            if (!response.IsSuccessStatusCode) return null;
+            return new ServerFileInfo(response.Content.Headers.ContentLength, response.Content.Headers.LastModified);
+        }
+        catch (OperationCanceledException) when (cancel.IsCancellationRequested) { throw; }
+        catch { return null; }
+    }
+
+    private static async Task<ServerFileInfo> DownloadToAsync(string path, Stream target, CancellationToken cancel = default, Action<int>? onRead = null)
     {
         var uri = RequestUri(path, folder: false);
         try
         {
             using var response = await Http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, cancel).ConfigureAwait(false);
             if (!response.IsSuccessStatusCode) throw new ArchiveException(StatusText(response.StatusCode, uri));
+            var info = new ServerFileInfo(response.Content.Headers.ContentLength, response.Content.Headers.LastModified);
             using var source = await response.Content.ReadAsStreamAsync(cancel).ConfigureAwait(false);
             // A stall of 60 s with no data ends the download.
             var buffer = new byte[81920];
@@ -440,6 +460,7 @@ public static class WebFolder
                 await target.WriteAsync(buffer.AsMemory(0, read), cancel).ConfigureAwait(false);
                 onRead?.Invoke(read);
             }
+            return info;
         }
         catch (HttpRequestException ex) { throw new ArchiveException($"Cannot download '{NameOf(path)}': {ex.InnerException?.Message ?? ex.Message}"); }
     }
@@ -565,6 +586,11 @@ public static class WebFolder
         }
         return entries;
     }
+
+    // For WebMirror (the mirror of a web folder uses the same listing cache, download and name rules).
+    internal static Task<List<VirtualEntry>> ListForMirrorAsync(string folderPath) => ListCachedAsync(folderPath);
+    internal static Task<ServerFileInfo> DownloadToStreamAsync(string path, Stream target, CancellationToken cancel, Action<int>? onRead) => DownloadToAsync(path, target, cancel, onRead);
+    internal static string SafeFileName(string name) => SafeName(name);
 
     private static string SafeName(string name)
     {
