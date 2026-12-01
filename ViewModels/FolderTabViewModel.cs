@@ -4422,7 +4422,16 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         if (result.IdenticalSkipped.Count > 0)
         {
             var same = result.IdenticalSkipped;
-            var lines = same.Take(12).Select(Path.GetFileName);
+            // Names alone are not enough: a copied folder can hold many files with the same name in its subfolders (License.txt six times).
+            // So each is shown with its path from the item that was copied (Folder\sub\License.txt; a file copied by itself: just its name).
+            string Shown(string file)
+            {
+                var root = toDo.Where(r => !string.Equals(r, file, StringComparison.OrdinalIgnoreCase) && IsSameOrSubPath(r, file))
+                               .OrderByDescending(r => r.Length).FirstOrDefault();
+                var parent = root == null ? null : Path.GetDirectoryName(root.TrimEnd('\\', '/'));
+                return parent == null ? Path.GetFileName(file) : Path.GetRelativePath(parent, file);
+            }
+            var lines = same.Take(12).Select(Shown);
             var more  = same.Count > 12 ? $"{Environment.NewLine}... and {same.Count - 12} more." : "";
             MessageBox.Show($"Copying is done. {(same.Count == 1 ? "This file was" : $"These {same.Count} files were")} not copied, because the file already in the folder is exactly the same (checked byte for byte):"
                             + Environment.NewLine + Environment.NewLine + string.Join(Environment.NewLine, lines) + more,
