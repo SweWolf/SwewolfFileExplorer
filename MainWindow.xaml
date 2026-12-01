@@ -48,6 +48,12 @@
 
         <!-- ── Menu ────────────────────────────────────────────────── -->
         <Menu DockPanel.Dock="Top">
+            <!-- A DockPanel instead of the usual WrapPanel, so one item (the new-version notice) can sit at the right edge. -->
+            <Menu.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <DockPanel LastChildFill="False"/>
+                </ItemsPanelTemplate>
+            </Menu.ItemsPanel>
             <MenuItem Header="_Tools">
                 <MenuItem Header="_Create Shortcut..." Click="MenuCreateShortcut_Click"/>
                 <MenuItem Header="_Settings" Click="MenuSettings_Click"/>
@@ -100,7 +106,8 @@
 
             <!-- Only shown when the startup check (Settings > Updates) found a newer version; the text is set in code. -->
             <MenuItem x:Name="NewVersionMenuItem" Header="New Version Available" Click="NewVersion_Click" Visibility="Collapsed"
-                      FontWeight="SemiBold" ToolTip="A newer version has been released. Click to open its page on GitHub."/>
+                      DockPanel.Dock="Right" Margin="0,0,8,0"
+                      FontWeight="Bold" Foreground="{DynamicResource NewVersionBrush}" ToolTip="A newer version has been released. Click to open its page on GitHub."/>
 
         </Menu>
 

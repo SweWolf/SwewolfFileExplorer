@@ -21,6 +21,7 @@ public static class ThemeService
         ["CloseHoverBrush"]   = ("#C42B1C", "#C42B1C", "#C42B1C"),   // a close button under the mouse: red in every style, as in Windows
         ["ClosePressedBrush"] = ("#A52313", "#A52313", "#A52313"),
         ["MenuSeparatorBrush"] = ("#9A9A9A", "#808080", "#4F8FA3"),   // the lines between groups in menus: the theme's own were hard to see (user, 2026-11-22)
+        ["NewVersionBrush"]  = ("#107C10", "#6CCB5F", "#4CE07A"),   // "Version x Available" in the menu bar: green, darker on light and lighter on dark so it stays readable
         ["OnAccentBrush"]    =("#FFFFFF", "#000000", "#000000"),   // text on a pressed-in toggle button (the accent is dark in Light, light in Dark)
     };
 
