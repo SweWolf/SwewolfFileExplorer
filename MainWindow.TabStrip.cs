@@ -94,6 +94,9 @@ public partial class MainWindow
         {
             PlacementTarget = TabListButton,
             Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
+            // A menu takes its font from its PlacementTarget, and the list button has the icon font (Segoe Fluent Icons): the names came out as boxes.
+            FontFamily = FontFamily,
+            FontSize = FontSize,
         };
         foreach (var tab in VM.Tabs)
         {
