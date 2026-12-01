@@ -15,7 +15,8 @@ public static class ThemeService
     {
         ["PaneBrush"]        = ("#F3F3F3", "#2B2B2B", "#0B0B0B"),   // tab strip, tree header, info panel
         ["LineBrush"]        = ("#DDDDDD", "#454545", "#555555"),   // thin separator lines
-        ["TabHoverBrush"]    = ("#E6E6E6", "#3A3A3A", "#1C1C1C"),
+        ["TabIdleBrush"]     = ("#EAEAEA", "#333333", "#151515"),   // an inactive tab: a little off the strip's color, so each tab is a shape of its own
+        ["TabHoverBrush"]    = ("#E0E0E0", "#3F3F3F", "#1F1F1F"),
         ["TabSelectedBrush"] = ("#FFFFFF", "#1F1F1F", "#14313B"),   // Cyber: a dark teal, as black was too close to the strip's own color
         ["SplitterBrush"]    = ("#EEEEEE", "#333333", "#1C1C1C"),
         ["CloseHoverBrush"]   = ("#C42B1C", "#C42B1C", "#C42B1C"),   // a close button under the mouse: red in every style, as in Windows

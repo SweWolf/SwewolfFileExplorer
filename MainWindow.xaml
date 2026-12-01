@@ -112,10 +112,15 @@
         </Menu>
 
         <!-- ── Tab strip ───────────────────────────────────────────── -->
-        <Border DockPanel.Dock="Top" Background="{DynamicResource PaneBrush}"
-                BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">
+        <Border x:Name="TabArea" DockPanel.Dock="Top" Background="{DynamicResource PaneBrush}"
+                BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" SizeChanged="TabArea_SizeChanged">
             <StackPanel Orientation="Horizontal">
+                <!-- Only shown when the tabs do not fit (MainWindow.FitTabStrip) -->
+                <Button x:Name="TabScrollLeft" Content="&#x2039;" Click="TabScroll_Click" Tag="-1" Visibility="Collapsed"
+                        ToolTip="Scroll the Tabs to the Left" Margin="2,4,0,0" Padding="6,0,6,2" FontSize="18"
+                        Background="Transparent" BorderThickness="0" Focusable="False"/>
                 <ListBox x:Name="TabStrip"
+                         Loaded="TabStrip_Loaded" PreviewMouseWheel="TabStrip_PreviewMouseWheel" SelectionChanged="TabStrip_SelectionChanged"
                          ItemsSource="{Binding Tabs}"
                          SelectedItem="{Binding ActiveTab, Mode=TwoWay}"
                          BorderThickness="0" Background="Transparent"
@@ -131,7 +136,7 @@
 
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <StackPanel Orientation="Horizontal"/>
+                            <views:TabStripPanel/>
                         </ItemsPanelTemplate>
                     </ListBox.ItemsPanel>
 
@@ -142,16 +147,22 @@
                                     <ControlTemplate TargetType="ListBoxItem">
                                         <!-- The 3 px top line is transparent, and in the accent color for the active tab (with bold text and
                                              a distinct background), so it is easy to see which tab is the active one -->
-                                        <Border x:Name="TabBorder" Margin="2,4,0,0" Padding="10,2,6,5"
-                                                BorderThickness="0,3,0,0" BorderBrush="Transparent"
-                                                CornerRadius="6,6,0,0" Background="Transparent">
-                                            <ContentPresenter x:Name="TabContent"/>
-                                        </Border>
+                                        <Grid Margin="2,4,0,0">
+                                            <Border x:Name="TabBorder" Padding="10,2,6,5"
+                                                    BorderThickness="0,3,0,0" BorderBrush="Transparent"
+                                                    CornerRadius="6,6,0,0" Background="{DynamicResource TabIdleBrush}">
+                                                <ContentPresenter x:Name="TabContent"/>
+                                            </Border>
+                                            <!-- A thin line at the right edge of an inactive tab, so the tabs are told apart -->
+                                            <Rectangle x:Name="TabSeparator" Width="1" Margin="0,9,0,6" HorizontalAlignment="Right"
+                                                       Fill="{DynamicResource LineBrush}" IsHitTestVisible="False"/>
+                                        </Grid>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource TabHoverBrush}"/>
                                             </Trigger>
                                             <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="TabSeparator" Property="Visibility" Value="Collapsed"/>
                                                 <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource TabSelectedBrush}"/>
                                                 <Setter TargetName="TabBorder" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.AccentColorBrushKey}}"/>
                                                 <Setter TargetName="TabContent" Property="TextElement.FontWeight" Value="Bold"/>
@@ -165,23 +176,42 @@
 
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <StackPanel Orientation="Horizontal" ToolTip="{Binding CurrentPath}">
-                                <TextBlock Text="{Binding Title}" MaxWidth="160"
-                                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-                                <Button Content="&#x2715;" Margin="8,0,0,0" Padding="4,1" FontSize="10"
+                            <!-- The close button is docked right, so a narrow tab cuts the title with "..." and keeps the button -->
+                            <DockPanel ToolTip="{Binding CurrentPath}">
+                                <Button x:Name="CloseButton" DockPanel.Dock="Right" Content="&#x2715;" Margin="8,0,0,0" Padding="4,1" FontSize="10"
+                                        Opacity="0.45"
                                         Background="Transparent" BorderThickness="0" Focusable="False"
                                         ToolTip="Close Tab (Ctrl+W)"
                                         Command="{Binding DataContext.CloseTabCommand,
                                                   RelativeSource={RelativeSource AncestorType=ListBox}}"
                                         CommandParameter="{Binding}"/>
-                            </StackPanel>
+                                <TextBlock Text="{Binding Title}" MaxWidth="160"
+                                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <!-- The x is dim on a tab that is not the active one or under the mouse, so it does not look like a divider -->
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                    <Setter TargetName="CloseButton" Property="Opacity" Value="1"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                    <Setter TargetName="CloseButton" Property="Opacity" Value="1"/>
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
 
-                <Button Content="+" Command="{Binding NewTabCommand}" ToolTip="New Tab (Ctrl+T). Right-click for your bookmarked folders"
+                <Button x:Name="TabScrollRight" Content="&#x203A;" Click="TabScroll_Click" Tag="1" Visibility="Collapsed"
+                        ToolTip="Scroll the Tabs to the Right" Margin="0,4,0,0" Padding="6,0,6,2" FontSize="18"
+                        Background="Transparent" BorderThickness="0" Focusable="False"/>
+
+                <Button x:Name="NewTabButton" Content="+" Command="{Binding NewTabCommand}" ToolTip="New Tab (Ctrl+T). Right-click for your bookmarked folders"
                         PreviewMouseRightButtonUp="NewTabButton_PreviewMouseRightButtonUp"
                         Margin="4,4,0,0" Padding="8,2" FontSize="14"
+                        Background="Transparent" BorderThickness="0" Focusable="False"/>
+
+                <Button x:Name="TabListButton" Content="&#xE70D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Click="TabList_Click" Visibility="Collapsed"
+                        ToolTip="List of All Tabs" Margin="0,4,4,0" Padding="8,4" FontSize="12"
                         Background="Transparent" BorderThickness="0" Focusable="False"/>
             </StackPanel>
         </Border>
