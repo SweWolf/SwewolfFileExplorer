@@ -169,7 +169,7 @@ public sealed class CoverPickerWindow : Window
             var failures = new List<string>();
             try { failures = await OnlineCovers.ScrapeAsync(queries, Report, Status, window._cts.Token); }
             catch (Exception ex) { LogFiles.AppendWarning("Cover scrape failed: " + ex.Message); }
-            window.Dispatcher.BeginInvoke(() =>
+            _ = window.Dispatcher.BeginInvoke(() =>
             {
                 if (window._cts.IsCancellationRequested) return;
                 var problem = failures.Count > 0 ? " " + string.Join("; ", failures) + ": try again in a minute." : "";
