@@ -20,7 +20,9 @@ public partial class MainWindow
     {
         int version = ++_detailsVersion;
 
-        if (!VM.HasFolder || !VM.ShowInfoPanel)   // This PC, or the user hid the panel (the "x" far right)
+        // This PC (no folder, no search results), or the user hid the panel (the "x" far right). A search tab has no folder either, but its
+        // results are real items, so they get their details like any other list.
+        if ((!VM.HasFolder && !VM.InSearch) || !VM.ShowInfoPanel)
         {
             DetailsPane.Visibility = Visibility.Collapsed;
             return;
