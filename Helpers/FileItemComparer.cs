@@ -5,7 +5,7 @@ using SwewolfFileExplorer.ViewModels;
 namespace SwewolfFileExplorer.Helpers;
 
 /// <summary>The column the list is sorted by. None: not sorted, the items stay in the order they were read (the order inside a zip).</summary>
-public enum SortColumn { Name, DateModified, DateCreated, Type, Size, Artist, Title, TrackNumber, Length, Bitrate, Dimensions, ProductName, ProductVersion, Comment, Year, Rating, Expectation, DateTaken, Location, None }
+public enum SortColumn { Name, DateModified, DateCreated, Type, Size, Artist, Title, TrackNumber, Length, Bitrate, VideoBitrate, AudioBitrate, Dimensions, ProductName, ProductVersion, Comment, Year, Rating, Expectation, DateTaken, Location, None }
 
 /// <summary>
 /// Sorts the file list like Windows Explorer: folders always stay above files,
@@ -41,6 +41,8 @@ public class FileItemComparer : IComparer
             SortColumn.TrackNumber  => a.TrackNumber.CompareTo(b.TrackNumber),
             SortColumn.Length       => a.Duration.CompareTo(b.Duration),
             SortColumn.Bitrate      => a.BitrateKbps.CompareTo(b.BitrateKbps),
+            SortColumn.VideoBitrate => a.VideoBitrateKbps.CompareTo(b.VideoBitrateKbps),
+            SortColumn.AudioBitrate => a.AudioBitrateKbps.CompareTo(b.AudioBitrateKbps),
             SortColumn.Dimensions   => a.Pixels.CompareTo(b.Pixels),   // by the number of pixels
             SortColumn.Location       => StrCmpLogicalW(a.Location, b.Location),
             SortColumn.Comment        =>StrCmpLogicalW(a.Comment, b.Comment),

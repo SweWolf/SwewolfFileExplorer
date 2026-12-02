@@ -8,7 +8,7 @@ namespace SwewolfFileExplorer.Helpers;
 /// </summary>
 public record AudioTags(string Artist, string Title, uint TrackNumber,
                         TimeSpan Duration = default, int BitrateKbps = 0, int Width = 0, int Height = 0,
-                        string ProductName = "", string ProductVersion = "", DateTime? DateTaken = null, string Comment = "", string Year = "");
+                        string ProductName = "", string ProductVersion = "", DateTime? DateTaken = null, string Comment = "", string Year = "", int AudioBitrateKbps = 0, int VideoBitrateKbps = 0);
 
 /// <summary>
 /// Reads the tags of a music file with TagLibSharp (mp3, m4a, flac, ogg, opus, wma, wav, ...), for the
@@ -126,7 +126,8 @@ public static class AudioTagReader
 
             return artist.Length == 0 && title.Length == 0 && track == 0 && duration == TimeSpan.Zero && kbps == 0 && width == 0 && comment.Length == 0
                 ? null
-                : new AudioTags(artist, title, track, duration, kbps, width, height, Comment: comment);
+                : new AudioTags(artist, title, track, duration, kbps, width, height, Comment: comment, AudioBitrateKbps: props?.AudioBitrate ?? 0,
+                    VideoBitrateKbps: props?.VideoWidth > 0 && props.AudioBitrate > 0 ? Math.Max(0, kbps - props.AudioBitrate) : 0);
         }
         catch
         {

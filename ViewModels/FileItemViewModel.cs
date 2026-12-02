@@ -86,6 +86,13 @@ public class FileItemViewModel : INotifyPropertyChanged
 
     public string BitrateText => BitrateKbps > 0 ? $"{BitrateKbps} kbps" : "";
 
+    /// <summary>The bitrate of the audio stream alone (for a video the sound track; for music the same as Bitrate).</summary>
+    public int AudioBitrateKbps { get; private set; }
+    /// <summary>A video's picture alone: the whole file's bitrate minus the audio's (so it includes the container's few kbps of overhead; Windows' "Data rate" is a little lower).</summary>
+    public int VideoBitrateKbps { get; private set; }
+    public string VideoBitrateText => VideoBitrateKbps > 0 ? $"{VideoBitrateKbps} kbps" : "";
+    public string AudioBitrateText => AudioBitrateKbps > 0 ? $"{AudioBitrateKbps} kbps" : "";
+
     /// <summary>When a picture was taken (the EXIF date inside the file); null when it has none or is not read yet.</summary>
     public DateTime? DateTaken { get; private set; }
 
@@ -103,7 +110,9 @@ public class FileItemViewModel : INotifyPropertyChanged
         TrackNumber = tags.TrackNumber;
         Duration    = tags.Duration;
         BitrateKbps = tags.BitrateKbps;
-        Width       = tags.Width;
+        AudioBitrateKbps = tags.AudioBitrateKbps;
+        VideoBitrateKbps = tags.VideoBitrateKbps;
+        Width      = tags.Width;
         Height      = tags.Height;
         ProductName    = tags.ProductName;
         ProductVersion = tags.ProductVersion;
@@ -121,6 +130,8 @@ public class FileItemViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(TrackText));
         OnPropertyChanged(nameof(LengthText));
         OnPropertyChanged(nameof(BitrateText));
+        OnPropertyChanged(nameof(AudioBitrateText));
+        OnPropertyChanged(nameof(VideoBitrateText));
         OnPropertyChanged(nameof(DimensionsText));
     }
 

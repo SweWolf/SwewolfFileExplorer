@@ -1200,6 +1200,12 @@
                         <GridViewColumn Header="Bitrate" Width="100" x:Name="BitrateColumn"
                                         DisplayMemberBinding="{Binding BitrateText}"/>
 
+                        <GridViewColumn Header="Video Bitrate" Width="110" x:Name="VideoBitrateColumn"
+                                        DisplayMemberBinding="{Binding VideoBitrateText}"/>
+
+                        <GridViewColumn Header="Audio Bitrate" Width="110" x:Name="AudioBitrateColumn"
+                                        DisplayMemberBinding="{Binding AudioBitrateText}"/>
+
                         <GridViewColumn Header="Dimensions" Width="110" x:Name="DimensionsColumn"
                                         DisplayMemberBinding="{Binding DimensionsText}"/>
 

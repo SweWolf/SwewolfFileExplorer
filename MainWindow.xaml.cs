@@ -80,6 +80,8 @@ public partial class MainWindow : Window
             new ColumnInfo(SortColumn.TrackNumber,  "#",             TrackColumn, visible: false, menuTitle: "# (Track Number)"),
             new ColumnInfo(SortColumn.Length,       "Length",        LengthColumn, visible: false),
             new ColumnInfo(SortColumn.Bitrate,      "Bitrate",       BitrateColumn, visible: false),
+            new ColumnInfo(SortColumn.VideoBitrate, "Video Bitrate", VideoBitrateColumn, visible: false),
+            new ColumnInfo(SortColumn.AudioBitrate, "Audio Bitrate", AudioBitrateColumn, visible: false),
             new ColumnInfo(SortColumn.Dimensions,   "Dimensions",    DimensionsColumn, visible: false),
             new ColumnInfo(SortColumn.ProductName,  "Product Name",  ProductNameColumn, visible: false),
             new ColumnInfo(SortColumn.ProductVersion, "Product Version", ProductVersionColumn, visible: false),
@@ -696,7 +698,7 @@ public partial class MainWindow : Window
 
     // The columns that need the files to be read (tags, length, bitrate, size in pixels).
     private static bool IsTagColumn(SortColumn key) =>
-        key is SortColumn.Artist or SortColumn.Title or SortColumn.TrackNumber or SortColumn.Length or SortColumn.Bitrate or SortColumn.Dimensions
+        key is SortColumn.Artist or SortColumn.Title or SortColumn.TrackNumber or SortColumn.Length or SortColumn.Bitrate or SortColumn.VideoBitrate or SortColumn.AudioBitrate or SortColumn.Dimensions
             or SortColumn.ProductName or SortColumn.ProductVersion or SortColumn.DateTaken or SortColumn.Comment or SortColumn.Year;
 
     private void ApplySort(SortColumn key, bool ascending)
@@ -1586,6 +1588,8 @@ public partial class MainWindow : Window
             SortColumn.Size         => sizeConverter.Convert(item.Size, typeof(string), null!, CultureInfo.CurrentCulture) as string ?? "",
             SortColumn.Length       => item.LengthText,
             SortColumn.Bitrate      => item.BitrateText,
+            SortColumn.VideoBitrate => item.VideoBitrateText,
+            SortColumn.AudioBitrate => item.AudioBitrateText,
             SortColumn.Dimensions   => item.DimensionsText,
             SortColumn.ProductName  => item.ProductName,
             SortColumn.ProductVersion => item.ProductVersion,
