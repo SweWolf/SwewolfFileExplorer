@@ -33,7 +33,20 @@ public sealed class FindFolderWindow : Window
         Content = "Approximate Matching", Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
         ToolTip = "Capitals, accents (å = a), spaces, dots, underscores and other punctuation are ignored, and a letter written twice counts once (Shuter Island finds Shutter Island). Digits count."
     };
+    private readonly ComboBox _searchBy = new() { Width = 100, Margin = new Thickness(0, 10, 14, 0), VerticalAlignment = VerticalAlignment.Center,
+                                                  ToolTip = "Search by the name of a folder, or by its tags (the tags you set with Set Tags)." };
     private readonly ComboBox _hidden = new() { Width = 220 };
+
+    // Folders to leave out of the reading: checked at every start of the window (not remembered); the list starts as the standard list of Tools > Settings > Search.
+    // Edits count for this window only, unless "Save as My Standard List" is pressed.
+    private readonly CheckBox _skipExcluded = new() { Content = "Exclude Folders from the Search (list visible when checked)", Margin = new Thickness(0, 10, 0, 0), IsChecked = true,
+        ToolTip = "Leave out the folders in the list that appears when this is checked.\nThe list starts as your standard list from Tools > Settings > Search. Changes made here count for this window only, unless you click Save as My Standard List." };
+    private readonly TextBox _excluded = new() { AcceptsReturn = true, MinHeight = 66, MaxHeight = 120, Margin = new Thickness(0, 6, 0, 0), Padding = new Thickness(6, 4, 6, 4),
+                                                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, TextWrapping = TextWrapping.NoWrap };
+    private readonly Button _addExcluded = new() { Content = "Add Folder...", Padding = new Thickness(14, 4, 14, 4) };
+    private readonly Button _saveExcluded = new() { Content = "Save as My Standard List", Padding = new Thickness(14, 4, 14, 4), Margin = new Thickness(8, 0, 0, 0) };
+    private readonly StackPanel _excludedPanel = new();
+    private string _excludedUsed = "";   // the list the folders were read with: the folders are read again when the list is changed
     private readonly DatePicker _modFrom = new(), _modTo = new(), _creFrom = new(), _creTo = new();
     private readonly CheckBox _showDates = new()
     {
@@ -49,9 +62,16 @@ public sealed class FindFolderWindow : Window
     private readonly ListView _list = new() { Margin = new Thickness(0, 10, 0, 0), SelectionMode = SelectionMode.Single };
 
     private readonly GridView _grid = new();
-    private readonly GridViewColumn _colName, _colLocation, _colCreated, _colModified;
+    private readonly GridViewColumn _colName, _colLocation, _colCreated, _colModified, _colTags;
     private readonly Dictionary<GridViewColumn, int> _columnId = new();
-    private static readonly string[] ColumnTitles = { "Name", "Location", "Date Created", "Date Modified" };   // the ids: 0 name, 1 location, 2 created, 3 modified
+    private static readonly string[] ColumnTitles = { "Name", "Location", "Date Created", "Date Modified", "Tags" };   // the ids: 0 name, 1 location, 2 created, 3 modified, 4 tags (only when searching by tag, always last, not sortable)
+
+    private const string NameTip = "Every word must be in the folder's name, in any order and in any case. A word with * or ? must fit the whole name. Use quotes for a phrase. OR (capitals) between words finds either.\n" +
+                                   "Enter goes to the first folder in the list (or the selected one); Ctrl+Enter opens it in a new tab.";
+    private const string TagTip = "Type one or more tags, separated by a semicolon (;). A folder is found when any of them is one of its tags.\n" +
+                                  "A tag must match completely: foot does not find football. Use * for any letters and ? for one letter: foot* finds football.\n" +
+                                  "Enter goes to the first folder in the list (or the selected one); Ctrl+Enter opens it in a new tab.";
+    private bool ByTag => _searchBy.SelectedIndex == 1;
     private int _sortColumn;   // the id of the column the list is sorted by (the same ids as FolderQuery.SortColumn)
     private bool _sortAscending = true;
 
@@ -71,7 +91,7 @@ public sealed class FindFolderWindow : Window
         FontSize = 14;
         // 50 % wider than at first (the user), but never wider than a small screen can show.
         Width = Math.Min(1140, SystemParameters.WorkArea.Width - 60);
-        Height = Math.Min(560, SystemParameters.WorkArea.Height - 60);
+        Height = Math.Min(840, SystemParameters.WorkArea.Height - 60);   // 50 % taller than at first (560): room for More Options
         MinWidth = 520;
         MinHeight = 360;
         ShowInTaskbar = false;
@@ -92,7 +112,10 @@ public sealed class FindFolderWindow : Window
         _colLocation = new GridViewColumn { Header = ColumnTitles[1], Width = 240, DisplayMemberBinding = new Binding(nameof(FolderEntry.Location)) };
         _colCreated = new GridViewColumn { Header = ColumnTitles[2], Width = 130, DisplayMemberBinding = new Binding(nameof(FolderEntry.Created)) { StringFormat = "g" } };
         _colModified = new GridViewColumn { Header = ColumnTitles[3], Width = 130, DisplayMemberBinding = new Binding(nameof(FolderEntry.Modified)) { StringFormat = "g" } };
-        _columnId[_colName] = 0; _columnId[_colLocation] = 1; _columnId[_colCreated] = 2; _columnId[_colModified] = 3;
+        _colTags = new GridViewColumn { Header = ColumnTitles[4], Width = 240, DisplayMemberBinding = new Binding(nameof(FolderEntry.TagsText)) };
+        _columnId[_colName] = 0; _columnId[_colLocation] = 1; _columnId[_colCreated] = 2; _columnId[_colModified] = 3; _columnId[_colTags] = 4;
+        foreach (var s in new[] { "Name", "Tags" }) _searchBy.Items.Add(s);
+        _searchBy.SelectedIndex = 0;
         _order = ParseOrder(AppSettingsStore.Current.FindFolderColumns);
         _list.View = _grid;
         RebuildColumns();
@@ -130,13 +153,12 @@ public sealed class FindFolderWindow : Window
         Put(lookRow, 0, 1);
 
         // Name
-        Put(Label("Name:", 10), 1, 0);
+        Put(_searchBy, 1, 0);
         var nameRow = new DockPanel { Margin = new Thickness(0, 10, 0, 0) };
         DockPanel.SetDock(_approx, Dock.Right);
         nameRow.Children.Add(_approx);
         nameRow.Children.Add(_name);
-        _name.ToolTip = "Every word must be in the folder's name, in any order and in any case. A word with * or ? must fit the whole name. Use quotes for a phrase. OR (capitals) between words finds either.\n" +
-                        "Enter goes to the first folder in the list (or the selected one); Ctrl+Enter opens it in a new tab.";
+        _name.ToolTip = NameTip;
         Put(nameRow, 1, 1);
 
         // More options: hidden folders and dates (closed at first)
@@ -146,6 +168,15 @@ public sealed class FindFolderWindow : Window
         moreBody.Children.Add(DateLine("Date Modified:", _modFrom, _modTo, 10));
         moreBody.Children.Add(DateLine("Date Created:", _creFrom, _creTo, 6));
         moreBody.Children.Add(_showDates);
+        moreBody.Children.Add(_skipExcluded);
+        _excludedPanel.Children.Add(_excluded);
+        var exButtons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0) };
+        exButtons.Children.Add(_addExcluded);
+        exButtons.Children.Add(_saveExcluded);
+        _excludedPanel.Children.Add(exButtons);
+        _excluded.ToolTip = "One folder per line: a full path (C:\\MyFolder) or just a name (node_modules). The folder looked in is never skipped.\nThe folders are read again when you leave this box.";
+        moreBody.Children.Add(_excludedPanel);
+        _excluded.Text = AppSettingsStore.Current.SearchExcludedFolders.Replace("\n", Environment.NewLine);
         more.Content = moreBody;
         Put(more, 2, 0, 2);
 
@@ -171,9 +202,15 @@ public sealed class FindFolderWindow : Window
         _debounce.Tick += (_, _) => { _debounce.Stop(); RunQuery(); };
         _name.TextChanged += (_, _) => Requery();
         _approx.Click += (_, _) => Requery();
+        _searchBy.SelectionChanged += (_, _) => SearchByChanged();
         _hidden.SelectionChanged += (_, _) => Requery();
         foreach (var d in new[] { _modFrom, _modTo, _creFrom, _creTo }) d.SelectedDateChanged += (_, _) => DatesChanged();
         _showDates.Click += (_, _) => { _datesTouched = true; ApplyDateColumns(); };
+        _skipExcluded.Click += (_, _) => { UpdateExcludedUi(); ExcludedChanged(); };
+        _excluded.TextChanged += (_, _) => UpdateExcludedUi();
+        _excluded.LostFocus += (_, _) => ExcludedChanged();
+        _addExcluded.Click += (_, _) => AddExcludedFolder();
+        _saveExcluded.Click += (_, _) => SaveExcludedAsStandard();
         refresh.Click += (_, _) => StartIndex();
         browse.Click += (_, _) => Browse();
         _lookIn.KeyDown += (_, e) => { if (e.Key == Key.Enter) { StartIndex(); e.Handled = true; } };
@@ -298,14 +335,52 @@ public sealed class FindFolderWindow : Window
             return;
         }
 
-        var settings = AppSettingsStore.Current;
-        var excluded = settings.SearchSkipExcluded ? FileSearch.ParseExcluded(settings.SearchExcludedFolders) : new List<string>();
+        var excluded = CurrentExcluded();
+        _excludedUsed = string.Join("\n", excluded);
 
         var index = new FolderIndex();
         _index = index;
         index.Changed += () => Dispatcher.BeginInvoke(() => { if (ReferenceEquals(_index, index)) Requery(); });
+        index.TagsChanged += () => Dispatcher.BeginInvoke(() => { if (ReferenceEquals(_index, index)) Requery(); });
         index.Start(roots, excluded);
+        if (ByTag) index.StartReadingTags();
         _status.Text = "Reading folders...";
+    }
+
+    private List<string> CurrentExcluded() => _skipExcluded.IsChecked == true ? FileSearch.ParseExcluded(_excluded.Text) : new List<string>();
+
+    /// <summary>The folders are read again when the list of folders to leave out is not the one they were read with.</summary>
+    private void ExcludedChanged()
+    {
+        if (!string.Equals(_excludedUsed, string.Join("\n", CurrentExcluded()), StringComparison.OrdinalIgnoreCase)) StartIndex();
+    }
+
+    private void UpdateExcludedUi()
+    {
+        _excludedPanel.Visibility = _skipExcluded.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        var saved = string.Join("\n", FileSearch.ParseExcluded(AppSettingsStore.Current.SearchExcludedFolders));
+        var now = string.Join("\n", FileSearch.ParseExcluded(_excluded.Text));
+        _saveExcluded.IsEnabled = !string.Equals(saved, now, StringComparison.OrdinalIgnoreCase);
+        _saveExcluded.ToolTip = _saveExcluded.IsEnabled
+            ? "Keep this list in Settings > Search, so every search starts with it"
+            : "This is the list in Settings > Search already";
+    }
+
+    private void AddExcludedFolder()
+    {
+        var dlg = new OpenFolderDialog { Title = "Choose a folder to exclude" };
+        if (dlg.ShowDialog(this) != true) return;
+        var text = _excluded.Text.TrimEnd();
+        _excluded.Text = (text.Length > 0 ? text + Environment.NewLine : "") + dlg.FolderName;
+        _excluded.CaretIndex = _excluded.Text.Length;
+        ExcludedChanged();
+    }
+
+    private void SaveExcludedAsStandard()
+    {
+        AppSettingsStore.Current.SearchExcludedFolders = string.Join("\n", FileSearch.ParseExcluded(_excluded.Text));
+        AppSettingsStore.Save(AppSettingsStore.Current);
+        UpdateExcludedUi();
     }
 
     private void Requery()
@@ -316,7 +391,17 @@ public sealed class FindFolderWindow : Window
 
     private FolderQuery BuildQuery() => new(_name.Text, _approx.IsChecked == true, (SearchHidden)Math.Max(0, _hidden.SelectedIndex),
                                            _modFrom.SelectedDate, _modTo.SelectedDate, _creFrom.SelectedDate, _creTo.SelectedDate,
-                                           _sortColumn, _sortAscending);
+                                           _sortColumn, _sortAscending, ByTag);
+
+    /// <summary>Name or Tags was chosen: the tags are read (once) when they are first asked for, the Tags column shows, and the list is made again.</summary>
+    private void SearchByChanged()
+    {
+        _name.ToolTip = ByTag ? TagTip : NameTip;
+        if (ByTag) _index?.StartReadingTags();
+        RebuildColumns();
+        Requery();
+        _name.Focus();
+    }
 
     private async void RunQuery()
     {
@@ -346,7 +431,8 @@ public sealed class FindFolderWindow : Window
 
         string count = result.Total == all.Length ? $"{all.Length:N0} folders" : $"{result.Total:N0} of {all.Length:N0} folders";
         if (result.Total > RowCap) count += $" (the first {RowCap:N0} are shown: type more)";
-        if (index.Running) count = "Reading folders... " + count;
+        if (query.ByTag && index.TagsRunning) count = $"Reading tags ({index.TagsDone:N0} of {all.Length:N0} folders)... " + count;
+        else if (index.Running) count = "Reading folders... " + count;
         else if (index.Capped) count += $". The reading stopped at {FolderIndex.MaxEntries:N0} folders: look in a smaller folder.";
         _status.Text = count;
     }
@@ -373,7 +459,7 @@ public sealed class FindFolderWindow : Window
         if (show && _list.ItemsSource is List<FolderEntry> rows && rows.Count > 0) FitColumns(rows);
     }
 
-    private GridViewColumn ColumnOf(int id) => id switch { 0 => _colName, 1 => _colLocation, 2 => _colCreated, _ => _colModified };
+    private GridViewColumn ColumnOf(int id) => id switch { 0 => _colName, 1 => _colLocation, 2 => _colCreated, 3 => _colModified, _ => _colTags };
 
     /// <summary>The shown columns, in the remembered order (the date columns only while they are on).</summary>
     private void RebuildColumns()
@@ -385,6 +471,7 @@ public sealed class FindFolderWindow : Window
             bool dates = _showDates.IsChecked == true;
             foreach (var id in _order)
                 if (id < 2 || dates) _grid.Columns.Add(ColumnOf(id));
+            if (ByTag) _grid.Columns.Add(_colTags);   // after the others, whatever the user's order is
         }
         finally { _rebuilding = false; }
     }
@@ -392,7 +479,7 @@ public sealed class FindFolderWindow : Window
     /// <summary>The user moved a column: the shown ones are in their new order, the hidden ones keep their places after them.</summary>
     private void SaveOrder()
     {
-        var shown = _grid.Columns.Select(c => _columnId[c]).ToList();
+        var shown = _grid.Columns.Select(c => _columnId[c]).Where(id => id < 4).ToList();   // the Tags column is not part of the remembered order
         _order = shown.Concat(_order.Where(id => !shown.Contains(id))).ToList();
         AppSettingsStore.Current.FindFolderColumns = string.Join(",", _order);
         AppSettingsStore.Save(AppSettingsStore.Current);
@@ -421,11 +508,12 @@ public sealed class FindFolderWindow : Window
         var sampleDate = new DateTime(2026, 12, 28, 23, 59, 0).ToString("g");
         _colCreated.Width = Math.Max(header(2), Width(sampleDate) + 18);
         _colModified.Width = Math.Max(header(3), Width(sampleDate) + 18);
+        _colTags.Width = Math.Max(header(4), Widest(rows.Select(r => r.TagsText).OrderByDescending(n => n.Length).Take(30)) + 18);
     }
 
     private void HeaderClick(object sender, RoutedEventArgs e)
     {
-        if (e.OriginalSource is not GridViewColumnHeader { Column: { } column } || !_columnId.TryGetValue(column, out var id)) return;
+        if (e.OriginalSource is not GridViewColumnHeader { Column: { } column } || !_columnId.TryGetValue(column, out var id) || id == 4) return;   // the Tags column cannot be sorted by
         if (_sortColumn == id) _sortAscending = !_sortAscending;
         else { _sortColumn = id; _sortAscending = id < 2; }   // names and places A to Z, dates newest first
         UpdateHeaders();

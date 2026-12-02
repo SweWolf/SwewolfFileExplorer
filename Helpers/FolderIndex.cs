@@ -7,14 +7,26 @@ namespace SwewolfFileExplorer.Helpers;
 // (the little window of the tree that filters the folders as the user types). Real folders only: no packed files, no playlists.
 // History:
 //   2026-11-27  First version.
+//   2026-12-02  Search by tag: the tags of every folder (its desktop.ini) are read in the background only when the user asks for tags
+//               (StartReadingTags); TagMatcher = whole-tag match, ";" separates the tags, * and ? allowed, approximate matching optional.
 
-/// <summary>One folder of the index. <see cref="Location"/> is the folder it lies in. <see cref="Hidden"/>: it is hidden, or lies inside a hidden folder.</summary>
-public sealed record FolderEntry(string Name, string FullPath, string Location, DateTime Created, DateTime Modified, bool Hidden);
+/// <summary>
+/// One folder of the index. <see cref="Location"/> is the folder it lies in. <see cref="Hidden"/>: it is hidden, or lies inside a hidden folder.
+/// <see cref="Tags"/> is filled in by <see cref="FolderIndex.StartReadingTags"/> (null = none, or not read yet).
+/// </summary>
+public sealed record FolderEntry(string Name, string FullPath, string Location, DateTime Created, DateTime Modified, bool Hidden)
+{
+    public string[]? Tags { get; set; }
+    public string TagsText => Tags == null ? "" : string.Join("; ", Tags);
+}
 
-/// <summary>What the user typed in the Find Folder window. Dates are whole days: "to" includes that day. A null date is open on that side.</summary>
+/// <summary>
+/// What the user typed in the Find Folder window. Dates are whole days: "to" includes that day. A null date is open on that side.
+/// <paramref name="ByTag"/>: the text is a list of tags (separated by ;) and the folder's tags are tested instead of its name.
+/// </summary>
 public sealed record FolderQuery(string Text, bool Approximate, SearchHidden Hidden,
                                  DateTime? ModifiedFrom, DateTime? ModifiedTo, DateTime? CreatedFrom, DateTime? CreatedTo,
-                                 int SortColumn, bool Ascending);
+                                 int SortColumn, bool Ascending, bool ByTag = false);
 
 public sealed record FolderQueryResult(List<FolderEntry> Rows, int Total);
 
@@ -48,6 +60,127 @@ public sealed class FolderIndex
     public FolderEntry[] Snapshot() { lock (_gate) return _entries.ToArray(); }
 
     public void Stop() => _cts.Cancel();
+
+    // ── Tags ───────────────────────────────────────────────────────────────────────────────────────────
+
+    private int _tagsStarted;
+    private long _tagsDone;
+    private long _tagsLastChanged;
+
+    /// <summary>Tags were filled in for more folders (about every 150 ms while it reads). Raised on a background thread.</summary>
+    public event Action? TagsChanged;
+
+    public bool TagsRunning { get; private set; }
+
+    /// <summary>How many folders have been looked at for tags.</summary>
+    public long TagsDone => Interlocked.Read(ref _tagsDone);
+
+    /// <summary>
+    /// Reads the tags (desktop.ini) of every folder in the index, also those that are still being found. Costs one file lookup per folder,
+    /// so it is only started when the user searches by tag, and only once per index.
+    /// </summary>
+    public void StartReadingTags()
+    {
+        if (Interlocked.Exchange(ref _tagsStarted, 1) == 1) return;
+        TagsRunning = true;
+        var ct = _cts.Token;
+        Task.Run(() =>
+        {
+            try
+            {
+                int next = 0;   // entries are only ever added at the end, so a position is a safe place to continue from
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                while (!ct.IsCancellationRequested)
+                {
+                    bool running = Running;   // looked at BEFORE the count: if it was over, every folder is in the list
+                    FolderEntry[] batch;
+                    lock (_gate)
+                    {
+                        int n = Math.Min(2000, _entries.Count - next);
+                        batch = n > 0 ? _entries.GetRange(next, n).ToArray() : Array.Empty<FolderEntry>();
+                    }
+                    if (batch.Length == 0)
+                    {
+                        if (!running) break;
+                        Thread.Sleep(100);   // folders are still being found
+                        continue;
+                    }
+                    next += batch.Length;
+
+                    Parallel.ForEach(batch, new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = ct }, e =>
+                    {
+                        e.Tags = SplitTags(FolderTagReader.Read(e.FullPath));
+                        Interlocked.Increment(ref _tagsDone);
+                    });
+
+                    long now = clock.ElapsedMilliseconds;
+                    if (now - _tagsLastChanged >= 150) { _tagsLastChanged = now; TagsChanged?.Invoke(); }
+                }
+            }
+            catch { /* canceled, or a failure: what was read stays */ }
+            finally { TagsRunning = false; TagsChanged?.Invoke(); }
+        });
+    }
+
+    /// <summary>"a; b ;;c" becomes a, b, c (the semicolon cannot be part of a tag); null when there is nothing.</summary>
+    public static string[]? SplitTags(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return null;
+        var tags = text.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        return tags.Length == 0 ? null : tags;
+    }
+
+    /// <summary>
+    /// The tag test for what the user typed: tags separated by ";". A folder fits when <b>any</b> of the typed tags is <b>equal</b> to any tag of the
+    /// folder (the whole tag, capitals ignored: "foot" does not find "football"). A typed tag with * or ? is a pattern for the whole tag
+    /// ("foot*" finds football). Approximate matching compares the way <see cref="FileSearch.Simplify"/> does (also around wildcards).
+    /// An empty text fits every folder.
+    /// </summary>
+    public static Func<string[]?, bool> TagMatcher(string text, bool approximate)
+    {
+        var tests = text.Split(';').Select(s => s.Trim()).Where(s => s.Length > 0).Select(w => OneTag(w, approximate)).ToList();
+        if (tests.Count == 0) return _ => true;
+        return tags =>
+        {
+            if (tags == null) return false;
+            foreach (var test in tests)
+                foreach (var tag in tags)
+                    if (test(tag)) return true;
+            return false;
+        };
+    }
+
+    private static Func<string, bool> OneTag(string wanted, bool approximate)
+    {
+        bool wild = wanted.IndexOfAny(new[] { '*', '?' }) >= 0;
+        if (!wild)
+        {
+            if (!approximate) return tag => string.Equals(tag, wanted, StringComparison.OrdinalIgnoreCase);
+            var simple = FileSearch.Simplify(wanted);
+            return tag => simple.Length > 0 && FileSearch.Simplify(tag) == simple;
+        }
+
+        var pattern = new System.Text.StringBuilder("^");
+        var literal = new System.Text.StringBuilder();
+        void Flush()
+        {
+            if (literal.Length == 0) return;
+            pattern.Append(System.Text.RegularExpressions.Regex.Escape(approximate ? FileSearch.Simplify(literal.ToString()) : literal.ToString()));
+            literal.Clear();
+        }
+        foreach (var ch in wanted)
+        {
+            if (ch == '*') { Flush(); pattern.Append(".*"); }
+            else if (ch == '?') { Flush(); pattern.Append('.'); }
+            else literal.Append(ch);
+        }
+        Flush();
+        pattern.Append('$');
+        var options = System.Text.RegularExpressions.RegexOptions.CultureInvariant | System.Text.RegularExpressions.RegexOptions.Compiled;
+        if (!approximate) options |= System.Text.RegularExpressions.RegexOptions.IgnoreCase;
+        var regex = new System.Text.RegularExpressions.Regex(pattern.ToString(), options);
+        return approximate ? tag => regex.IsMatch(FileSearch.Simplify(tag)) : tag => regex.IsMatch(tag);
+    }
 
     /// <summary>
     /// Starts reading the folders below <paramref name="roots"/> (the roots themselves are not in the index). <paramref name="excluded"/> is a list as
@@ -153,6 +286,7 @@ public sealed class FolderIndex
     public static FolderQueryResult Query(FolderEntry[] all, FolderQuery q, int cap, CancellationToken ct)
     {
         var matches = FileSearch.NameMatcher(q.Text, q.Approximate, approximateWildcards: true);   // lisato* = starts with, also when approximate
+        var tagMatches = q.ByTag ? TagMatcher(q.Text, q.Approximate) : null;
         var found = new List<FolderEntry>();
         foreach (var e in all)
         {
@@ -160,7 +294,7 @@ public sealed class FolderIndex
             if (q.Hidden == SearchHidden.VisibleOnly && e.Hidden) continue;
             if (q.Hidden == SearchHidden.HiddenOnly && !e.Hidden) continue;
             if (!DateFits(e.Modified, q.ModifiedFrom, q.ModifiedTo) || !DateFits(e.Created, q.CreatedFrom, q.CreatedTo)) continue;
-            if (!matches(e.Name, true)) continue;
+            if (tagMatches != null ? !tagMatches(e.Tags) : !matches(e.Name, true)) continue;
             found.Add(e);
         }
 
