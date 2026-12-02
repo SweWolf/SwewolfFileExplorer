@@ -982,6 +982,9 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         if (place != "search") EndSearch();
         _noFolderShown = true;
         _thisPcShown = place == "pc";
+        // The tab says what is shown: it kept the name of the folder it came from (the next navigation sets the folder's name again).
+        if (place == "pc") { _baseTitle = "This PC"; UpdateTitle(); }
+        else if (place == "star") { _baseTitle = "Quick Access"; UpdateTitle(); }
         OnPropertyChanged(nameof(IsThisPcShown));
         if (_thisPcShown) RefreshDriveRows();
         RaiseTreeInfoChanged();   // no folder: no count line under the tree

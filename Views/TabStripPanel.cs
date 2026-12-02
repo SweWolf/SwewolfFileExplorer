@@ -54,8 +54,12 @@ public class TabStripPanel : Panel
         _widths = Shrink(_natural, total, _viewport);
 
         _usedTotal = _widths.Sum();
+        // Only a tab that really is made narrower is measured again with a limit. A tab at its natural width stays measured at "no limit":
+        // measured with a limit its text would be cut off at the OLD width when the title changes (the text block measures to the same
+        // size, so nobody tells this panel that the tab has grown) - the tab names were cut after a navigation.
         for (int i = 0; i < n; i++)
-            InternalChildren[i].Measure(new Size(_widths[i], available.Height));
+            if (_widths[i] < _natural[i] - 0.5)
+                InternalChildren[i].Measure(new Size(_widths[i], available.Height));
 
         return new Size(Math.Min(_usedTotal, _viewport), height);
     }
