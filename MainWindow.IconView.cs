@@ -180,27 +180,56 @@ public partial class MainWindow
         if (!_iconMode) return;
 
         var sort = new MenuItem { Header = "Sort By", Tag = IconSortTag };
+        foreach (var item in BuildSortItems()) sort.Items.Add(item);
+
+        FileContextMenu.Items.Insert(0, sort);
+        FileContextMenu.Items.Insert(1, new Separator { Tag = IconSortTag });
+    }
+
+    /// <summary>The columns a list can be sorted by, then Ascending / Descending (the one in use is checked): for the Sort button and the right-click menu.</summary>
+    private List<Control> BuildSortItems()
+    {
+        var items = new List<Control>();
         (string Name, SortColumn Column)[] columns =
         {
             ("Name", SortColumn.Name), ("Date Modified", SortColumn.DateModified), ("Date Created", SortColumn.DateCreated),
             ("Type", SortColumn.Type), ("Size", SortColumn.Size), ("Date Taken", SortColumn.DateTaken), ("Length", SortColumn.Length),
-            ("Dimensions", SortColumn.Dimensions), ("Rating", SortColumn.Rating),
+            ("Dimensions", SortColumn.Dimensions), ("Artist", SortColumn.Artist), ("Title", SortColumn.Title), ("Track Number", SortColumn.TrackNumber),
+            ("Bitrate", SortColumn.Bitrate), ("Year", SortColumn.Year), ("Rating", SortColumn.Rating), ("Expectation", SortColumn.Expectation),
         };
         foreach (var (name, column) in columns)
         {
             var item = new MenuItem { Header = name, IsCheckable = false, IsChecked = _sortColumn == column };
-            item.Click += (_, _) => VM.SetSort(column, _sortColumn == column ? _sortAscending : column is not SortColumn.Rating);
-            sort.Items.Add(item);
+            item.Click += (_, _) => VM.SetSort(column, _sortColumn == column ? _sortAscending : column is not (SortColumn.Rating or SortColumn.Expectation));
+            items.Add(item);
         }
-        sort.Items.Add(new Separator());
-        var up = new MenuItem { Header = "Ascending", IsChecked = _sortAscending };
+        items.Add(new Separator());
+        var up = new MenuItem { Header = "Ascending", IsChecked = _sortColumn != SortColumn.None && _sortAscending };
         up.Click += (_, _) => VM.SetSort(_sortColumn == SortColumn.None ? SortColumn.Name : _sortColumn, true);
-        var down = new MenuItem { Header = "Descending", IsChecked = !_sortAscending };
+        var down = new MenuItem { Header = "Descending", IsChecked = _sortColumn != SortColumn.None && !_sortAscending };
         down.Click += (_, _) => VM.SetSort(_sortColumn == SortColumn.None ? SortColumn.Name : _sortColumn, false);
-        sort.Items.Add(up);
-        sort.Items.Add(down);
+        items.Add(up);
+        items.Add(down);
+        return items;
+    }
 
-        FileContextMenu.Items.Insert(0, sort);
-        FileContextMenu.Items.Insert(1, new Separator { Tag = IconSortTag });
+    private void SortButton_Click(object sender, RoutedEventArgs e)
+    {
+        var menu = new ContextMenu { PlacementTarget = SortButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        foreach (var item in BuildSortItems()) menu.Items.Add(item);
+        menu.IsOpen = true;
+    }
+
+    /// <summary>The arrow of the direction in use is lit (accent color); with no sort (a zip's stored order) both are dim.</summary>
+    private void UpdateSortButton()
+    {
+        if (SortUpArrow == null) return;
+        var accent = (System.Windows.Media.Brush)FindResource(SystemColors.AccentColorBrushKey);
+        bool none = _sortColumn == SortColumn.None;
+        SortUpArrow.ClearValue(TextBlock.ForegroundProperty);
+        SortDownArrow.ClearValue(TextBlock.ForegroundProperty);
+        SortUpArrow.Opacity = !none && _sortAscending ? 1 : 0.5;
+        SortDownArrow.Opacity = !none && !_sortAscending ? 1 : 0.5;
+        if (!none) (_sortAscending ? SortUpArrow : SortDownArrow).Foreground = accent;
     }
 }

@@ -705,6 +705,7 @@ public partial class MainWindow : Window
     {
         _sortColumn    = key;
         _sortAscending = ascending;
+        UpdateSortButton();
 
         // The tags of the music files are read only if a column that shows them is in use (shown, or sorted by).
         VM.SetTagColumnsVisible(IsTagColumn(key) || _layout.Any(c => c.Visible && IsTagColumn(c.Key)));
