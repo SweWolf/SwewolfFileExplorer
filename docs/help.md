@@ -837,6 +837,9 @@ the order of the list.
 - **Rating Mode** (**Shift+R**): the number keys rate the picture on show: **2** to **9** at once, **1** waits two seconds
   for a **0** (**1** then **0** is 10), and a **0** on its own removes the rating. The rating is shown, and a second later the viewer goes on to the next
   picture. A picture that already has a rating shows "Current rating: 5" when it comes up. **Rating...** (**R**) opens the rating box.
+- **Copy** (**Ctrl+C**) puts the picture on the clipboard, as it is shown (a turn you have not saved is included), so it can be pasted
+  into Paint, Word or a chat. When the picture is an unturned file on the disk, the file itself goes on the clipboard too, so pasting
+  into a folder gives you the file.
 - **Move/Copy to Folder...** (**M**) opens the same window as in the explorer. After a **move** the viewer goes on to the next
   picture; after a **copy** it stays on the same one.
 - **Move to Trash Folder** (**T**) moves the picture into a hidden folder called `Trash` next to it and goes on to the next
