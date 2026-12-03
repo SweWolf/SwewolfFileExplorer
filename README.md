@@ -8,7 +8,7 @@ A Windows file manager with tabs, a folder tree, bookmarks and a details pane. I
 
 ## Features
 
-- **Tabs, workspaces and sessions**: open several folders in tabs, save the open tabs as a **workspace**, or let a **session** remember them all the time. Saved ones are listed in the **Workspace** and **Session** menus and managed in their own windows (rename, shortcut, move to a USB stick)
+- **Tabs, workspaces and sessions**: open as many folders in tabs as you like (they shrink and then scroll, with a list of all tabs), save the open tabs as a **workspace**, or let a **session** remember them all the time. Saved ones are listed in the **Workspace** and **Session** menus and managed in their own windows (rename, shortcut, move to a USB stick)
 - **Folder tree** with **Bookmarks** (folders, files, web addresses; groups are sub-folders), the usual places, **This PC** with a list of your drives, and a tree root you can set to any folder
 - **Fast and safe file work**: copy, move and delete run in the background with progress, **Cancel**, and a clear question when a name is taken (**Replace**, **Keep Both**, **Keep Both, Rename Old**, **Skip**). Identical files are not copied again. Files go to the Recycle Bin, and the question says when something cannot
 - **Search** (**Ctrl+Shift+F**): find files and folders in any folders or all drives, by name (words, `OR`, `ext:jpg`, `*` and `?`, "phrases", approximate matching), type, date, size and hidden state. Results stream into a new tab, with a **Location** column and a list of folders to skip. **Content** finds words inside text files, Word, Excel and PowerPoint files, LibreOffice and OpenOffice files, RTF, PDF files and the prompts of AI pictures

@@ -77,7 +77,7 @@ menu item still shows; clicking it says where to download the program (https://g
 3. Click **Folders** in the toolbar if you also want to see the folders in the list. They are
    always in the tree. With **Folders** off, compressed files (`.zip` and others) and playlists
    (`.m3u`) are left out of the list too; a link under the list shows them for that folder. To keep
-   them in the list all the time, right-click **Folders** and check **Always Show Compressed Files**
+   them in the list all the time, right-click **Folders** *(new in version 1.4.0)* and check **Always Show Compressed Files**
    and/or **Always Show Playlists**.
 4. Right-click a file or folder to see what you can do with it.
 
@@ -88,7 +88,7 @@ From top to bottom:
 - **The menu bar:** Tools, Workspace, Session and Help.
 - **The tab strip:** one tab per folder you have open.
 - **The toolbar:** Back, Forward, Up, the address bar, **Go**, Refresh, and the buttons
-  **Tree**, **Folders**, **.ext**, **Icons** (new in version 1.1.0), **New Folder**, **Play**, **Filter**, **Search** and **...** (new in version 1.2.0).
+  **Tree**, **Folders**, **.ext**, **Sort** (new in version 1.4.0), **Icons** (new in version 1.1.0), **New Folder**, **Play**, **Filter**, **Search** and **...** (new in version 1.2.0).
 - **The folder tree** on the left, with its own header (Sort By, and an **x** that hides the tree).
 - **The file list** in the middle.
 - **The details pane** under the list: the line "File 14/17", and below it details, a preview picture and more.
@@ -141,6 +141,8 @@ separate sizes, and both are remembered.
 
 The active tab is shown in bold, with a colored line on top.
 
+*(New in version 1.4.0.)* With many tabs, or a narrow window, the tabs get narrower (the long names first) and the titles are cut with "...". When even that is not enough, the strip scrolls: turn the mouse wheel over it, or use the **<** and **>** buttons at its ends. The **List of All Tabs** button after the **+** button shows every tab in a menu; click one to go to it. The three buttons only show while the tabs do not fit, and the active tab is always kept in view.
+
 ## The Folder Tree
 
 The tree starts with **Bookmarks**, **Quick Access** (Desktop, Downloads, Documents, Pictures,
@@ -187,6 +189,9 @@ what it reads in memory only, and you can start typing at once.
   finds either. A word without a star is looked for anywhere in the name; `lisa*` finds names that
   start with it, `*lisa` names that end with it, and `?` is any one letter. **Approximate Matching**
   ignores capitals, accents and punctuation, also with a star (`lisato*` finds "Lisa Tonn").
+- **Name / Tags** *(new in version 1.4.0)*: the box next to the text box chooses whether you search by the name of a folder or by
+  its tags (the tags you set with **Set Tags...**). **Exclude Folders from the Search** leaves out the folders of your list from
+  **Tools > Settings > Search**.
 - **Look in:** the folder to look in. Type a folder and press Enter, or use the three dots. The
   button next to it reads the folders again (F5).
 - **Open a folder:** double-click it, or press Enter (with nothing selected, Enter takes the first
@@ -270,6 +275,7 @@ Some columns are hidden until you choose them:
 
 - **Artist, Title and # (Track Number)** of music files. The track numbers are right-aligned.
 - **Length, Bitrate and Dimensions** of music, videos and pictures.
+- **Video Bitrate and Audio Bitrate** *(new in version 1.4.0)* of videos. The audio bitrate is that of the audio, and the video bitrate is the rest of the file (the whole file minus the audio).
 - **Date Taken** of pictures: the date and time the camera or phone stored inside the picture. Unlike Date Modified it does not change when you edit or copy the file. Pictures that have none (screenshots, pictures edited by some programs, pictures sent by messaging apps) show nothing. The **Details** block under the list shows it too, above Date Modified.
 - **Product Name and Product Version** of programs and libraries.
 - **Rating and Expectation** (they appear when you set a value).
@@ -277,6 +283,8 @@ Some columns are hidden until you choose them:
 Dates and times are written the way your Windows regional settings say.
 
 The columns fit their text by themselves. Right-click a column header and choose **Size All Columns to Fit** to fit them again after you have dragged a width.
+
+*(New in version 1.4.0.)* The **Sort** button in the toolbar (left of **Icons**) opens a menu with the columns and **Ascending** / **Descending**. It is the way to sort in the Icons view, which has no column headers. Press **Ctrl+Num \*** (the asterisk on the numeric keypad) to make every column as wide as its text.
 
 The columns and the order are remembered **for each folder**, and a folder without its own choice
 uses the one of the nearest folder above it that has one. In the column menu:
@@ -550,6 +558,7 @@ shows the poster, the original title, the language and the length.
 - **Pictures** open in the picture viewer.
 - **Music and videos** open in SweWolf Media Player; so do the `.cda` tracks of an audio CD. If the player is not found
   (in the same folder as this program, or in a sibling folder called `SwewolfMediaPlayer`), the program Windows has for the file opens it.
+  *(New in version 1.4.0.)* **Edit with SweWolf Media Player** in the right-click menu of one video or music file opens it in the player's edit mode (a maximized window with the trim, remove and split tools open, and no automatic play). It is only shown when the player is found.
 - **Archives** (zip, RAR and so on) are opened like folders. A video DVD image (`.iso`) plays in the player; see [Archives](#archives).
 - **Everything else** opens in the program Windows has for it, started in the folder of the file.
 - A `.nfo` file opens in a text editor (Visual Studio Code if you have it, otherwise Notepad).
