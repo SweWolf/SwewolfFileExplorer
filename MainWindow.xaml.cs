@@ -1258,7 +1258,7 @@ public partial class MainWindow : Window
                 IsEnabled = f.Available,
                 ToolTip = f.Available ? null : "This folder is not available (a disk that is not connected?)",
             };
-            item.Click += (_, _) => VM.OpenNewTab(path, activate: true);
+            item.Click += (_, _) => OpenNewTabResponsively(menu, path);
             menu.Items.Add(item);
         }
 
@@ -1272,6 +1272,25 @@ public partial class MainWindow : Window
         menu.Items.Add(add);
 
         menu.IsOpen = true;
+    }
+
+    /// <summary>
+    /// Opens a folder in a new tab from a menu: the menu is closed and the wait cursor shown FIRST, and the work (a big folder can take many seconds, on the
+    /// window's thread) starts only when the window has been redrawn without the menu. The cursor stays until the tab is shown.
+    /// </summary>
+    private void OpenNewTabResponsively(ContextMenu menu, string path)
+    {
+        menu.IsOpen = false;
+        Mouse.OverrideCursor = Cursors.Wait;
+        Dispatcher.BeginInvoke(() =>
+        {
+            try { VM.OpenNewTab(path, activate: true); }
+            finally
+            {
+                // Cleared right after the new tab has been laid out and drawn (Loaded runs after Render; ApplicationIdle could wait for a busy window).
+                Dispatcher.BeginInvoke(() => Mouse.OverrideCursor = null, System.Windows.Threading.DispatcherPriority.Loaded);
+            }
+        }, System.Windows.Threading.DispatcherPriority.Background);
     }
 
     private static void CollectBookmarkFolders(TreeItemViewModel parent, List<BookmarkEntry> into)
