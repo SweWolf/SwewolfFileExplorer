@@ -478,6 +478,19 @@ public partial class MainWindow : Window
 
     private void AddressGo_Click(object sender, RoutedEventArgs e) => KeepAddressCaretAtEnd();
 
+    /// <summary>
+    /// A path too long for the box: while the box is not being edited, show the END of it (the folder you are in matters more than the drive), not the start.
+    /// While the user types or has the caret in it, the box scrolls as usual.
+    /// </summary>
+    private void AddressBar_ShowEnd(object sender, RoutedEventArgs e)
+    {
+        if (AddressBar.IsKeyboardFocusWithin) return;
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (!AddressBar.IsKeyboardFocusWithin) AddressBar.ScrollToHorizontalOffset(double.MaxValue);
+        }, System.Windows.Threading.DispatcherPriority.Background);
+    }
+
     private void FilterBox_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Escape)

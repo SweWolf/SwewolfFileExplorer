@@ -276,6 +276,7 @@
                     <TextBox x:Name="AddressBar"
                              Text="{Binding AddressText, UpdateSourceTrigger=PropertyChanged}"
                              PreviewKeyDown="AddressBar_PreviewKeyDown"
+                             TextChanged="AddressBar_ShowEnd" SizeChanged="AddressBar_ShowEnd" LostKeyboardFocus="AddressBar_ShowEnd"
                              Width="638"
                              VerticalContentAlignment="Center"
                              Padding="4,3"
