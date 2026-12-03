@@ -1041,7 +1041,7 @@ public partial class MainWindow : Window
         more.Click += (_, _) => ShowChooseDetails();
         menu.Items.Add(more);
 
-        var fit = new MenuItem { Header = "Size All Columns to Fit" };
+        var fit = new MenuItem { Header = "Size All Columns to Fit", InputGestureText = "Ctrl+Num *" };
         fit.Click += (_, _) => AutoFitColumns();
         menu.Items.Add(fit);
 
@@ -1233,6 +1233,32 @@ public partial class MainWindow : Window
             settings.HideShellExtensions, on => settings.HideShellExtensions = on));
         menu.Items.Add(Choice("Always Show Extensions for Files in the Folder Tree",
             settings.AlwaysShowExtensionsInTree, on => settings.AlwaysShowExtensionsInTree = on));
+        menu.IsOpen = true;
+    }
+
+    /// <summary>Right-click on the Folders button: keep compressed files and playlists in the list even when Folders is off, as check marks.</summary>
+    private void FoldersButton_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        e.Handled = true;
+        var settings = AppSettingsStore.Current;
+
+        MenuItem Choice(string header, string tip, bool isOn, Action<bool> set)
+        {
+            var item = new MenuItem { Header = header, ToolTip = tip, IsCheckable = true, IsChecked = isOn, StaysOpenOnClick = false };
+            item.Click += (_, _) =>
+            {
+                set(item.IsChecked);
+                AppSettingsStore.Save(settings);
+                VM.FolderListSettingChanged();   // every tab reads its folder again
+            };
+            return item;
+        }
+
+        var menu = new ContextMenu { Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint };
+        menu.Items.Add(Choice("Always Show Compressed Files", "Compressed files (.zip ...) stay in the list when the Folders button is off",
+            settings.AlwaysShowCompressedFiles, on => settings.AlwaysShowCompressedFiles = on));
+        menu.Items.Add(Choice("Always Show Playlists", "Playlists (.m3u ...) stay in the list when the Folders button is off",
+            settings.AlwaysShowPlaylists, on => settings.AlwaysShowPlaylists = on));
         menu.IsOpen = true;
     }
 
@@ -1550,6 +1576,14 @@ public partial class MainWindow : Window
             FileListView.SelectAll();
             e.Handled = true;
         }
+        // Ctrl + numeric star: size all columns to fit (the same as the header menu's item), in Details view only.
+        else if (e.Key == Key.Multiply && Keyboard.Modifiers == ModifierKeys.Control
+                 && Keyboard.FocusedElement is not (System.Windows.Controls.Primitives.TextBoxBase or PasswordBox)
+                 && FileListView.IsVisible && FileListView.View != null)
+        {
+            AutoFitColumns();
+            e.Handled = true;
+        }
         // The Icons view: the same keys change the size of the tiles.
         else if (Keyboard.Modifiers is ModifierKeys.Control or (ModifierKeys.Control | ModifierKeys.Shift) && ChangeIconSizeByKey(e))
         {
@@ -1654,11 +1688,11 @@ public partial class MainWindow : Window
                 if (w > width) width = w;
             }
 
-            // A very long name must not push the other columns out of the window.
-            if (col.Key == SortColumn.Name) width = Math.Min(width, Math.Max(300, FileListView.ActualWidth * 0.6));
-
-            // The same for a long comment (an AI video can hold hundreds of characters there).
-            if (col.Key == SortColumn.Comment) width = Math.Min(width, Math.Max(300, FileListView.ActualWidth * 0.4));
+            // The Name column always gets the full width of the longest name (the user's rule: a file name is shown completely; a bar
+            // scrolls sideways when the columns are wider than the window). Only a long comment is capped (an AI video can hold hundreds
+            // of characters there): 40 % of the list in the automatic fit, 3000 px in the user's own "Size All Columns to Fit".
+            if (col.Key == SortColumn.Comment)
+                width = Math.Min(width, automatic ? Math.Max(300, FileListView.ActualWidth * 0.4) : 3000);
 
             col.Width = Math.Ceiling(width);
         }
@@ -3720,7 +3754,8 @@ public partial class MainWindow : Window
         for (var d = e.OriginalSource as DependencyObject; d != null && d != FileListView; d = d is Visual or System.Windows.Media.Media3D.Visual3D
                  ? VisualTreeHelper.GetParent(d) : LogicalTreeHelper.GetParent(d))
         {
-            if (d is System.Windows.Controls.Primitives.ScrollBar)
+            // (a double-click on a header or the divider between two headers only fits that column: it opens nothing)
+            if (d is System.Windows.Controls.Primitives.ScrollBar or GridViewColumnHeader)
             {
                 e.Handled = true;
                 return;
