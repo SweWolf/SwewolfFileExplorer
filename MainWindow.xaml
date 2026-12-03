@@ -1251,6 +1251,8 @@
                     <ContextMenu x:Name="FileContextMenu" Opened="ContextMenu_Opened">
                         <MenuItem Header="Open"       Click="CtxOpen_Click"/>
                         <MenuItem Header="Edit" Click="CtxEdit_Click"/>
+                        <MenuItem x:Name="ListEditInPlayerItem" Header="Edit with SweWolf Media Player" Click="CtxEditInPlayer_Click" Visibility="Collapsed"
+                                  ToolTip="Open this video or music file in SweWolf Media Player's edit mode"/>
                         <MenuItem Header="Open With..." Click="CtxOpenWith_Click"/>
                         <MenuItem Header="Open in New Tab" Click="CtxOpenInNewTab_Click"/>
                         <MenuItem x:Name="CtxOpenLocation" Header="Open File Location" Click="CtxOpenLocation_Click" Visibility="Collapsed"

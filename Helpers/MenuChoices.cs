@@ -21,6 +21,7 @@ public static class MenuChoices
     public static readonly Choice[] List =
     {
         new("Edit", "Edit"),
+        new("Edit with SweWolf Media Player", "Edit with SweWolf Media Player"),
         new("Open With...", "Open With..."),
         new("Open in New Tab", "Open in New Tab"),
         new("Open in Windows Explorer", "Open in Windows Explorer"),

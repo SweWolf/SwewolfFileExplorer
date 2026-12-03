@@ -55,6 +55,32 @@ public static class MediaPlayerLauncher
         return candidates.FirstOrDefault(File.Exists);
     }
 
+    private static System.Windows.Media.ImageSource? _icon;
+
+    /// <summary>The player's own icon (kept after the first lookup).</summary>
+    public static System.Windows.Media.ImageSource? GetIcon(string exe) => _icon ??= IconHelper.GetIcon(exe);
+
+    /// <summary>
+    /// "Edit with SweWolf Media Player": starts the player (or hands the file to the one running) with <c>--edit</c> before the file name,
+    /// which opens it in the player's edit mode. Only for a real file on the disk; the caller checks that the player is found.
+    /// </summary>
+    public static void Edit(string path)
+    {
+        var exe = FindPlayer();
+        if (exe == null) return;
+        try
+        {
+            var info = new ProcessStartInfo { FileName = exe, UseShellExecute = false };
+            info.ArgumentList.Add("--edit");
+            info.ArgumentList.Add(path);
+            Process.Start(info);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"{DisplayName} could not be started.\n\n{ex.Message}", AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
     private static bool _warmedUp;
 
     /// <summary>

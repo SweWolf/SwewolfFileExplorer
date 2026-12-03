@@ -4430,6 +4430,17 @@ public partial class MainWindow : Window
                 mi.Visibility = FileListView.SelectedItems.Count == 1 && FileListView.SelectedItem is FileItemViewModel { IsDirectory: false } editItem
                                 && EditVerb.Exists(editItem.Name) ? Visibility.Visible : Visibility.Collapsed;
 
+            // "Edit with SweWolf Media Player": one video or music file on the disk, and only when the player is found.
+            if (mi.Header is "Edit with SweWolf Media Player")
+            {
+                var playerExe = FileListView.SelectedItems.Count == 1 && !inArchive
+                                && FileListView.SelectedItem is FileItemViewModel { IsDirectory: false, IsInArchive: false } playerItem
+                                && MediaPlayerLauncher.IsMedia(playerItem.Name) ? MediaPlayerLauncher.FindPlayer() : null;
+                mi.Visibility = playerExe != null ? Visibility.Visible : Visibility.Collapsed;
+                if (playerExe != null && mi.Icon == null && MediaPlayerLauncher.GetIcon(playerExe) is { } playerIcon)
+                    mi.Icon = new Image { Source = playerIcon, Width = 16, Height = 16 };
+            }
+
             // As in Windows Explorer, programs and scripts have no "Open with": it is not shown for them (it did nothing).
             if (mi.Header is "Open With...")
                 mi.Visibility = FileListView.SelectedItem is FileItemViewModel { IsDirectory: false } openWithItem && !OpenWithHelper.IsNotApplicable(openWithItem.Name)
@@ -4724,6 +4735,12 @@ public partial class MainWindow : Window
             var reason = ex is System.ComponentModel.Win32Exception w ? new System.ComponentModel.Win32Exception(w.NativeErrorCode).Message : ex.Message;
             MessageBox.Show(this, $"Cannot edit \"{file.Name}\": {reason}", AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Error);
         }
+    }
+
+    private void CtxEditInPlayer_Click(object sender, RoutedEventArgs e)
+    {
+        if (FileListView.SelectedItem is FileItemViewModel { IsDirectory: false, IsInArchive: false } file && System.IO.File.Exists(file.FullPath))
+            MediaPlayerLauncher.Edit(file.FullPath);
     }
 
     private void CtxMarkRead_Click(object sender, RoutedEventArgs e) =>
