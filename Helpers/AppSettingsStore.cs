@@ -9,6 +9,12 @@ public class AppSettings
     /// <summary>Show the folders in the file list. Off by default: they are in the tree already.</summary>
     public bool ShowFolders { get; set; }
 
+    /// <summary>Compressed files (.zip ...) are always in the file list, also when the Folders button is off (right-click on the Folders button).</summary>
+    public bool AlwaysShowCompressedFiles { get; set; }
+
+    /// <summary>Playlists (.m3u ...) are always in the file list, also when the Folders button is off (right-click on the Folders button).</summary>
+    public bool AlwaysShowPlaylists { get; set; }
+
     public const double DefaultFontSize = 14;
     public const double MinFontSize = 8;
     public const double MaxFontSize = 40;

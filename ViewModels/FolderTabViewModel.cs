@@ -1725,7 +1725,10 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
     private bool LeftOutTreeFile(string name, ref int packed, ref int lists)
     {
         if (_shared.ShowFolders || !TreeItemViewModel.IsTreeFile(name)) return false;
-        if (PlaylistFile.IsPlaylistName(name)) { lists++; return !_showLists; }
+        bool isList = PlaylistFile.IsPlaylistName(name);
+        // The Folders button's right-click menu: "Always Show ..." keeps them in the list (and then there is no link for them).
+        if (isList ? _shared.Settings.AlwaysShowPlaylists : _shared.Settings.AlwaysShowCompressedFiles) return false;
+        if (isList) { lists++; return !_showLists; }
         packed++;
         return !_showPacked;
     }

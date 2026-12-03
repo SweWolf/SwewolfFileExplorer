@@ -75,7 +75,10 @@ menu item still shows; clicking it says where to download the program (https://g
    drive, or click a folder in the tree on the left.
 2. The files of the folder are shown in the list. Press **Enter** or double-click a file to open it.
 3. Click **Folders** in the toolbar if you also want to see the folders in the list. They are
-   always in the tree.
+   always in the tree. With **Folders** off, compressed files (`.zip` and others) and playlists
+   (`.m3u`) are left out of the list too; a link under the list shows them for that folder. To keep
+   them in the list all the time, right-click **Folders** and check **Always Show Compressed Files**
+   and/or **Always Show Playlists**.
 4. Right-click a file or folder to see what you can do with it.
 
 ## The Main Window

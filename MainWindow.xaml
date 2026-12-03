@@ -323,7 +323,8 @@
                 </ToggleButton>
 
                 <ToggleButton IsChecked="{Binding ShowFolders}"
-                              ToolTip="Show Folders in the List"
+                              ToolTip="Show Folders in the List&#10;Right-click for more choices"
+                              PreviewMouseRightButtonUp="FoldersButton_PreviewMouseRightButtonUp"
                               Padding="6,4">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#x1F4C2;" FontSize="12" Margin="0,0,4,0"/>

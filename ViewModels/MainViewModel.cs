@@ -571,6 +571,12 @@ public class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    /// <summary>The right-click menu of the Folders button changed what the list leaves out: every tab reads its folder again.</summary>
+    public void FolderListSettingChanged()
+    {
+        foreach (var tab in Tabs) tab.Refresh();
+    }
+
     /// <summary>
     /// Show the extensions of known file types (.txt, .jpg ...) in the Name column: the toolbar's ".ext" button. The opposite of
     /// <see cref="AppSettings.HideKnownExtensions"/> (Windows' "Hide extensions for known file types"). Remembered; every tab follows at once.
