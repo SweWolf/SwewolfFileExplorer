@@ -1569,6 +1569,8 @@
                                     ContextMenuOpening="PreviewBox_ContextMenuOpening">
                                 <Border.ContextMenu>
                                     <ContextMenu>
+                                        <MenuItem x:Name="PreviewCopyTextItem" Header="Copy Contents" Click="PreviewCopyText_Click"
+                                                  ToolTip="Copy the whole text of this file to the clipboard (the text, not the file)"/>
                                         <MenuItem x:Name="PreviewChooseItem" Header="Choose Preview Picture..." Click="PreviewChoose_Click"/>
                                         <MenuItem x:Name="PreviewScrapeItem" Header="Scrape for Pictures..." Click="PreviewScrape_Click"
                                                   ToolTip="Look for all the pictures the online sources have for this song (its single and its album) and choose one"/>

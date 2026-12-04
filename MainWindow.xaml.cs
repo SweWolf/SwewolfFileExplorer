@@ -3170,6 +3170,31 @@ public partial class MainWindow : Window
     // file, where its preview picture came from.
     private FileItemViewModel? _previewItem;
     private PreviewPicture? _previewSource;
+    private string? _previewTextPath;   // the text file whose lines the preview shows
+
+    /// <summary>Copy Contents: the whole text of the file (not only the lines shown) goes to the clipboard as text, not as a file.</summary>
+    private async void PreviewCopyText_Click(object sender, RoutedEventArgs e)
+    {
+        var path = _previewTextPath;
+        if (path == null) return;
+        try
+        {
+            const long limit = 20 * 1024 * 1024;
+            if (new System.IO.FileInfo(path).Length > limit)
+            {
+                MessageBox.Show("This file is larger than 20 MB, so its contents are not copied.", AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            var text = await Task.Run(() => TextFiles.ReadAllText(path));
+            Clipboard.SetText(text);
+            FlashTitle("Contents copied to the clipboard");
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"The contents could not be copied: {ex.Message}", AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
     private bool _previewIsText;   // the preview shows the first lines of a text file: it may be much wider than a picture
     private FileItemViewModel? _mediaPreviewItem;   // the video or music file whose preview picture is looked for or shown
 
@@ -3278,6 +3303,7 @@ public partial class MainWindow : Window
                 PreviewText.Visibility = Visibility.Visible;
                 PreviewBox.BorderThickness = new Thickness(1);
                 _previewIsText = true;
+                _previewTextPath = path;
                 FitPreviewBox();
             }
             return;
@@ -3324,9 +3350,20 @@ public partial class MainWindow : Window
         var candidate = FolderPictureCandidate();          // a picture file in this folder that the preview shows
         bool hasFolderChoice = !string.IsNullOrEmpty(VM.CurrentPath) && LibraryStore.GetFolderPicture(VM.CurrentPath) != null;
 
-        if (item == null && candidate == null && !hasFolderChoice) { e.Handled = true; return; }   // no menu where there is nothing to choose
+        bool text = _previewIsText && _previewTextPath != null;
+        if (item == null && candidate == null && !hasFolderChoice && !text) { e.Handled = true; return; }   // no menu where there is nothing to choose
 
         Visibility V(bool show) => show ? Visibility.Visible : Visibility.Collapsed;
+
+        // A text file's preview: only "Copy Contents" (the whole text, not just the lines shown).
+        PreviewCopyTextItem.Visibility = V(text);
+        if (text)
+        {
+            PreviewChooseItem.Visibility = PreviewScrapeItem.Visibility = PreviewNoneItem.Visibility = PreviewAutoItem.Visibility = Visibility.Collapsed;
+            PreviewSaveItem.Visibility = PreviewSaveSeparator.Visibility = FolderPictureSeparator.Visibility = Visibility.Collapsed;
+            FolderPictureSetItem.Visibility = FolderPictureAutoItem.Visibility = Visibility.Collapsed;
+            return;
+        }
 
         // The preview picture of a video or music file.
         var choice = item == null ? null : LibraryStore.GetPreviewChoice(item.FullPath);
