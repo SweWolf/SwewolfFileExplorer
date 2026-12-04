@@ -791,6 +791,9 @@ public class MainViewModel : INotifyPropertyChanged
         _activeTab.EnsureTags();
     }
 
+    /// <summary>The files on screen are read first by the background reading of lengths and tags.</summary>
+    public void PrioritizeTags(IReadOnlyList<FileItemViewModel> visible) => _activeTab.PrioritizeTags(visible);
+
     public void Navigate(string? path, bool addToHistory = true) => _activeTab.Navigate(path, addToHistory);
     public string? SmartMoveSuggestion(string path)               => _activeTab.SmartMoveSuggestion(path);
     /// <summary>The Bookmarks folder changed (one was added, renamed or removed): every tab's tree reads it again.</summary>

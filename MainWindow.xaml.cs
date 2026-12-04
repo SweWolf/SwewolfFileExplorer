@@ -91,6 +91,9 @@ public partial class MainWindow : Window
         });
         FolderTabViewModel.FileWorkEnded += () => Dispatcher.BeginInvoke(QueueAutoFit, System.Windows.Threading.DispatcherPriority.Background);
         VM.DisplayNamesChanged += () => { ApplyFilter(); QueueAutoFit(); };   // the extensions are shown or hidden: the filter works on the names shown, and the Name column fits them
+        FileListView.AddHandler(System.Windows.Controls.ScrollViewer.ScrollChangedEvent,
+            new System.Windows.Controls.ScrollChangedEventHandler((_, _) => PrioritizeVisibleTags()));
+        FileListView.SizeChanged += (_, _) => PrioritizeVisibleTags();
         VM.TagsLoaded += () => { if (IsTagColumn(_sortColumn)) ApplySort(_sortColumn, _sortAscending); QueueAutoFit(); };
         VM.ItemsChangedInPlace += () => { if (_sortColumn != SortColumn.None) ApplySort(_sortColumn, _sortAscending); QueueAutoFit(); };   // a file changed size or date: the order may too
 
@@ -2998,6 +3001,22 @@ public partial class MainWindow : Window
         var sv = FindScrollViewer(FileListView);
         if (sv == null) return;
         if (top) sv.ScrollToTop(); else sv.ScrollToBottom();
+    }
+
+    /// <summary>Tells the background reading of lengths and tags which files are on screen, so they come first (a jump to the end of a big folder).</summary>
+    private void PrioritizeVisibleTags()
+    {
+        if (FileListView.Visibility != Visibility.Visible || FileListView.Items.Count == 0) return;
+        var sv = FindScrollViewer(FileListView);
+        if (sv == null || !sv.CanContentScroll) return;   // item-based scrolling: the offset is the first visible item
+
+        int first = Math.Max(0, (int)sv.VerticalOffset);
+        int count = (int)Math.Ceiling(sv.ViewportHeight) + 4;   // a few extra below, for the next scroll step
+        int last  = Math.Min(FileListView.Items.Count, first + count);
+        var list  = new List<FileItemViewModel>(Math.Max(0, last - first));
+        for (int i = first; i < last; i++)
+            if (FileListView.Items[i] is FileItemViewModel f) list.Add(f);
+        VM.PrioritizeTags(list);
     }
 
     private static System.Windows.Controls.ScrollViewer? FindScrollViewer(System.Windows.DependencyObject root)

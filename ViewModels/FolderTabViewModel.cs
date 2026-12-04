@@ -2241,25 +2241,73 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         var token      = _tagsCts.Token;
         var dispatcher = Application.Current.Dispatcher;
 
-        _ = Task.Run(async () =>
+        // One shared queue per folder: the files on screen (PrioritizeTags) are taken first, the rest in list order.
+        int workersToStart;
+        lock (_tagLock)
         {
-            try
+            if (_tagQueueToken != token)   // a new folder: forget the old queue
             {
-                await Parallel.ForEachAsync(pending,
-                    new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = token },
-                    (item, _) =>
+                _tagQueueToken = token;
+                _tagQueue.Clear(); _tagWaiting.Clear(); _tagQueuePos = 0; _tagWorkers = 0; _tagPriority = Array.Empty<FileItemViewModel>();
+            }
+            _tagQueue.AddRange(pending);
+            foreach (var p in pending) _tagWaiting.Add(p);
+            workersToStart = 4 - _tagWorkers;
+            if (workersToStart > 0) _tagWorkers += workersToStart;
+        }
+
+        for (int w = 0; w < workersToStart; w++)
+        {
+            _ = Task.Run(() =>
+            {
+                try
+                {
+                    while (!token.IsCancellationRequested && TakeNextTagItem(token) is { } item)
                     {
                         var tags = AudioTagReader.Read(item.FullPath);
                         if (tags != null) dispatcher.InvokeAsync(() => item.SetTags(tags));
-                        return ValueTask.CompletedTask;
-                    });
+                    }
+                }
+                catch { /* the cells stay empty */ }
+                finally
+                {
+                    bool last = false;
+                    lock (_tagLock)
+                        if (_tagQueueToken == token) last = --_tagWorkers == 0 && _tagWaiting.Count == 0;
+                    if (last && !token.IsCancellationRequested)
+                        dispatcher.InvokeAsync(() => TagsLoaded?.Invoke());
+                }
+            });
+        }
+    }
 
-                if (!token.IsCancellationRequested)
-                    await dispatcher.InvokeAsync(() => TagsLoaded?.Invoke());
+    private readonly object _tagLock = new();
+    private readonly List<FileItemViewModel> _tagQueue = new();
+    private readonly HashSet<FileItemViewModel> _tagWaiting = new();
+    private int _tagQueuePos, _tagWorkers;
+    private CancellationToken _tagQueueToken;
+    private IReadOnlyList<FileItemViewModel> _tagPriority = Array.Empty<FileItemViewModel>();
+
+    private FileItemViewModel? TakeNextTagItem(CancellationToken token)
+    {
+        lock (_tagLock)
+        {
+            if (_tagQueueToken != token) return null;
+            foreach (var p in _tagPriority)
+                if (_tagWaiting.Remove(p)) return p;
+            while (_tagQueuePos < _tagQueue.Count)
+            {
+                var item = _tagQueue[_tagQueuePos++];
+                if (_tagWaiting.Remove(item)) return item;
             }
-            catch (OperationCanceledException) { /* another folder was opened */ }
-            catch { /* the cells stay empty */ }
-        });
+            return null;
+        }
+    }
+
+    /// <summary>The files now on screen: their lengths, tags and sizes are read before the others (called when the list scrolls).</summary>
+    public void PrioritizeTags(IReadOnlyList<FileItemViewModel> visible)
+    {
+        lock (_tagLock) _tagPriority = visible;
     }
 
     /// <summary>Reads the tags of these music files again (they were edited, e.g. in the Properties window).</summary>
