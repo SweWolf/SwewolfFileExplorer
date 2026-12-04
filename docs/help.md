@@ -477,6 +477,8 @@ Below it:
   **Properties** and **File Info Viewer**.
 - **A preview picture** of the selected picture, or the cover of a music file, or a frame of a
   video. Click the preview to open the picture in the picture viewer.
+- **The first lines of a text file** (txt, md, xml, html, json, csv, log, ini, source code and similar) are shown in the preview as
+  plain text, for HTML and XML the source. *(New in version 1.5.0.)*
 - **The plot** of a video or music file, when a `.nfo` file next to it has one.
 - **The prompt, negative prompt and seed** of an AI picture made by ComfyUI, Automatic1111 (also
   Forge and SD.Next) or Wan2GP. Right-click a box for **Copy** (the selected text, or all of it when nothing is

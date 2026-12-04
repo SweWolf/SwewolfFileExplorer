@@ -1,4 +1,4 @@
-﻿using System.Collections.Specialized;
+﻿﻿﻿using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Globalization;
 using System.Windows;
@@ -2710,6 +2710,7 @@ public partial class MainWindow : Window
         // With nothing else shown it takes all the room (long web addresses show in full; the line above it runs to the right edge).
         InfoRightColumn.MaxWidth = right && (ai || plot) ? 420 : double.PositiveInfinity;
         InfoRightColumn.Width    = new GridLength(right ? (ai ? 1.5 : (plot ? 1.5 : 1)) : 0, GridUnitType.Star);
+        if (_previewIsText) FitPreviewBox();   // the text preview leaves room for these rows
     }
 
     /// <summary>A row of the right-hand part: the value in its text box (and as its tooltip), or the row hidden when there is none.</summary>
@@ -3134,6 +3135,15 @@ public partial class MainWindow : Window
         double height = Math.Max(100, InfoPanel.ActualHeight - 17 - 24 - _playBarHeight);   // minus the line, the padding, the info line and the Play bar
         PreviewBox.Height = height;
         PreviewBox.Width  = Math.Round(height * 1.6);
+        if (_previewIsText)
+        {
+            // A text file has no plot, so its preview takes the room of the plot column: all the width of the panel except the details
+            // block and, when shown, the web-origin rows (Zone ID, Host URL ...), which keep their minimum.
+            double room = InfoContent.ActualWidth - InfoContent.ColumnDefinitions[0].ActualWidth - 12;
+            if (InfoRightArea.Visibility == Visibility.Visible) room -= 170 + 16;
+            if (AiInfoArea.Visibility == Visibility.Visible) room -= 200;
+            PreviewBox.Width = Math.Max(PreviewBox.Width, Math.Round(room));
+        }
         ThumbnailDecodeWidth = (int)Math.Max(320, PreviewBox.Width * 2);
     }
 
@@ -3160,6 +3170,7 @@ public partial class MainWindow : Window
     // file, where its preview picture came from.
     private FileItemViewModel? _previewItem;
     private PreviewPicture? _previewSource;
+    private bool _previewIsText;   // the preview shows the first lines of a text file: it may be much wider than a picture
     private FileItemViewModel? _mediaPreviewItem;   // the video or music file whose preview picture is looked for or shown
 
     private async void ShowThumbnail(FileItemViewModel? item)
@@ -3169,6 +3180,9 @@ public partial class MainWindow : Window
         _previewItem      = null;
         _previewSource    = null;
         _mediaPreviewItem = null;
+        PreviewText.Visibility = Visibility.Collapsed;
+        PreviewText.Text = "";
+        if (_previewIsText) { _previewIsText = false; FitPreviewBox(); }   // back to the normal size
 
         if (item == null)
         {
@@ -3247,6 +3261,25 @@ public partial class MainWindow : Window
             ThumbnailImage.Source = found?.Image;
             ShowPreviewFrame(false);
             if (found != null) { _previewItem = item; _previewSource = found; }
+            return;
+        }
+
+        // A text file (txt, md, xml, html, json, log, source code ...): its first lines, in a small box with a thin frame.
+        if (!item.IsInArchive && TextFiles.IsTextPreviewable(path))
+        {
+            BeginLoadingHint(version);
+            var text = await Task.Run(() => TextFiles.ReadPreview(path));
+            if (version != _thumbnailVersion) return;
+
+            ShowPreviewFrame(false);
+            if (text != null)
+            {
+                PreviewText.Text = text;
+                PreviewText.Visibility = Visibility.Visible;
+                PreviewBox.BorderThickness = new Thickness(1);
+                _previewIsText = true;
+                FitPreviewBox();
+            }
             return;
         }
 

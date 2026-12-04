@@ -1583,10 +1583,13 @@
                                                   ToolTip="Forget the chosen picture of this folder: the program looks for one itself again"/>
                                     </ContextMenu>
                                 </Border.ContextMenu>
-                                <Grid>
+                                <Grid ClipToBounds="True">
                                     <Image x:Name="ThumbnailImage" Stretch="Uniform" Cursor="Hand"
                                            RenderOptions.BitmapScalingMode="HighQuality"
                                            MouseLeftButtonDown="ThumbnailImage_MouseLeftButtonDown"/>
+                                    <!-- The first lines of a text file (txt, md, xml, html, json, log ...) -->
+                                    <TextBlock x:Name="PreviewText" Visibility="Collapsed" FontFamily="Consolas, Courier New" FontSize="11"
+                                               TextWrapping="NoWrap" TextTrimming="None" Margin="3,2,0,0" IsHitTestVisible="False"/>
                                     <!-- Shown instead of the picture for a video or music file that has none (or is set to none),
                                          so the user sees where to right-click -->
                                     <TextBlock x:Name="PreviewEmptyText" Text="No Preview Picture" Visibility="Collapsed"
