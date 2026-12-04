@@ -30,7 +30,7 @@
         <KeyBinding Key="F5"    Command="{Binding UserRefreshCommand}"/>
         <KeyBinding Key="N" Modifiers="Ctrl+Shift" Command="{Binding NewFolderCommand}"/>
         <KeyBinding Key="T" Modifiers="Ctrl" Command="{Binding NewTabCommand}"/>
-        <KeyBinding Key="N" Modifiers="Ctrl" Command="{Binding NewTabCommand}"/>
+        <KeyBinding Key="N" Modifiers="Ctrl" Command="{Binding NewWindowCommand}"/>
         <KeyBinding Key="W" Modifiers="Ctrl" Command="{Binding CloseTabCommand}"/>
         <KeyBinding Key="F4" Modifiers="Ctrl" Command="{Binding CloseTabCommand}"/>
         <KeyBinding Key="T" Modifiers="Ctrl+Shift" Command="{Binding ReopenTabCommand}"/>

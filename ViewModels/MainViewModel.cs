@@ -40,6 +40,7 @@ public class MainViewModel : INotifyPropertyChanged
 
         // A new tab starts on the default node, This PC (a setting for that may come later), not in the folder of the active tab.
         NewTabCommand      = new RelayCommand(_ => OpenNewTab("", activate: true));
+        NewWindowCommand   = new RelayCommand(_ => OpenNewWindow());
         CloseTabCommand    = new RelayCommand(p => CloseTab(p as FolderTabViewModel ?? ActiveTab));
         NextTabCommand     = new RelayCommand(_ => SwitchTab(+1), _ => Tabs.Count > 1);
         PreviousTabCommand = new RelayCommand(_ => SwitchTab(-1), _ => Tabs.Count > 1);
@@ -159,6 +160,22 @@ public class MainViewModel : INotifyPropertyChanged
     // ── Tabs ─────────────────────────────────────────────────────────────────
 
     public RelayCommand NewTabCommand      { get; }
+    public RelayCommand NewWindowCommand   { get; }
+
+    /// <summary>Ctrl+N: always a new window of the program, whatever "When the Program Is Started Again" says.
+    /// The new process is told so through SWEWOLF_START_AGAIN=0 (no hand-over to a running window).</summary>
+    private static void OpenNewWindow()
+    {
+        try
+        {
+            var exe = Environment.ProcessPath;
+            if (string.IsNullOrEmpty(exe)) return;
+            var psi = new System.Diagnostics.ProcessStartInfo(exe) { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(exe) ?? "" };
+            psi.Environment["SWEWOLF_START_AGAIN"] = "0";
+            System.Diagnostics.Process.Start(psi);
+        }
+        catch (Exception ex) { LogFiles.AppendError("Could not open a new window: " + ex.Message); }
+    }
     public RelayCommand CloseTabCommand    { get; }
     public RelayCommand NextTabCommand     { get; }
     public RelayCommand PreviousTabCommand { get; }

@@ -124,7 +124,7 @@ separate sizes, and both are remembered.
 
 ## Tabs
 
-- **Ctrl+T**, **Ctrl+N** or the **+** button opens a new tab. A new tab always starts on **This PC**.
+- **Ctrl+T** or the **+** button opens a new tab. A new tab always starts on **This PC**. **Ctrl+N** opens a new window instead, whatever **When the Program Is Started Again** is set to.
 - **Ctrl+W** or **Ctrl+F4** closes the tab. **Ctrl+Shift+T** brings back the last closed tab, with its history.
 - **Ctrl+Tab** and **Ctrl+Shift+Tab** move to the next and previous tab.
 - A middle-click on a tab closes it. A middle-click on a folder opens it in a new tab.
@@ -1047,7 +1047,8 @@ The switches of Windows Explorer that matter most also work:
 | Ctrl+Shift+N | New folder |
 | Ctrl+M | Move/Copy to Folder... |
 | Ctrl+S | Save the playlist that is shown |
-| Ctrl+T or Ctrl+N | New tab |
+| Ctrl+T | New tab |
+| Ctrl+N | New window |
 | Ctrl+W or Ctrl+F4 | Close the tab |
 | Ctrl+Shift+T | Reopen the last closed tab |
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous tab |
