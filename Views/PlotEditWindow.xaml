@@ -1,7 +1,7 @@
 <Window x:Class="SwewolfFileExplorer.Views.PlotEditWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Edit Plot"
+        Title="Edit plot"
         Width="680" Height="440" MinWidth="420" MinHeight="260"
         WindowStartupLocation="CenterOwner"
         TextOptions.TextFormattingMode="Display"

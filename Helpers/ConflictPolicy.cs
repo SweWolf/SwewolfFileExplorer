@@ -122,7 +122,7 @@ public static class FileReplace
     {
         if (WhyNotRecycled(existing, new FileInfo(existing).Length) != null)
         {
-            File.Delete(existing);   // the user was told when asked ("Replace Permanently")
+            File.Delete(existing);   // the user was told when asked ("Replace permanently")
             return;
         }
         try { FileSystem.DeleteFile(existing, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin); }

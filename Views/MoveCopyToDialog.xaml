@@ -1,7 +1,7 @@
 <Window x:Class="SwewolfFileExplorer.Views.MoveCopyToDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Move/Copy to Folder"
+        Title="Move/Copy to folder"
         Width="760" Height="580" MinWidth="560" MinHeight="480"
         WindowStartupLocation="CenterOwner"
         TextOptions.TextFormattingMode="Display"
@@ -54,9 +54,9 @@
                      ToolTip="Your folders. Click one to use it, double-click to use it at once."/>
 
             <StackPanel Grid.Column="1" Margin="12,0,0,0" Width="150">
-                <Button x:Name="AddButton" Content="Add Folder..." HorizontalAlignment="Stretch" TabIndex="3" Padding="8,6" Margin="0,0,0,10" Click="AddButton_Click"
+                <Button x:Name="AddButton" Content="Add folder..." HorizontalAlignment="Stretch" TabIndex="3" Padding="8,6" Margin="0,0,0,10" Click="AddButton_Click"
                         ToolTip="Add a folder to the list"/>
-                <Button x:Name="RemoveButton" Content="Remove from List" HorizontalAlignment="Stretch" TabIndex="4" Padding="8,6" Margin="0,0,0,10" Click="RemoveButton_Click"
+                <Button x:Name="RemoveButton" Content="Remove from list" HorizontalAlignment="Stretch" TabIndex="4" Padding="8,6" Margin="0,0,0,10" Click="RemoveButton_Click"
                         ToolTip="Take the selected folder out of the list (the folder itself is not touched)"/>
                 <Button x:Name="UpButton" Content="&#x25B2;" HorizontalAlignment="Center" TabIndex="5" Width="44" Height="34" Margin="0,0,0,6" Click="UpButton_Click"
                         ToolTip="Move up"/>
@@ -83,7 +83,7 @@
 
         <!-- After the move or copy the folder is shown in a tab (a tab that already shows it is switched to; the items are selected) -->
         <CheckBox x:Name="OpenFolderCheck" Grid.Row="6" Margin="0,10,0,0" TabIndex="9"
-                  Content="Open This Folder in a New Tab When Finished"
+                  Content="Open this folder in a new tab when finished"
                   ToolTip="When the move or copy is done, the folder is shown in a new tab with the moved or copied items selected. If a tab already shows that folder, it is switched to instead."/>
 
         <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">

@@ -69,9 +69,9 @@ public partial class MainWindow : Window
         {
             new ColumnInfo(SortColumn.Name,         "Name",          NameColumn),
             new ColumnInfo(SortColumn.Location,     "Location",      LocationColumn, visible: false),   // search results only
-            new ColumnInfo(SortColumn.DateModified, "Date Modified", DateColumn),
-            new ColumnInfo(SortColumn.DateCreated,  "Date Created",  CreatedColumn),
-            new ColumnInfo(SortColumn.DateTaken,    "Date Taken",    DateTakenColumn, visible: false),
+            new ColumnInfo(SortColumn.DateModified, "Date modified", DateColumn),
+            new ColumnInfo(SortColumn.DateCreated,  "Date created",  CreatedColumn),
+            new ColumnInfo(SortColumn.DateTaken,    "Date taken",    DateTakenColumn, visible: false),
             new ColumnInfo(SortColumn.Type,         "Type",          TypeColumn),
             new ColumnInfo(SortColumn.Size,         "Size",          SizeColumn),
             new ColumnInfo(SortColumn.Artist,       "Artist",        ArtistColumn, visible: false),
@@ -80,11 +80,11 @@ public partial class MainWindow : Window
             new ColumnInfo(SortColumn.TrackNumber,  "#",             TrackColumn, visible: false, menuTitle: "# (Track Number)"),
             new ColumnInfo(SortColumn.Length,       "Length",        LengthColumn, visible: false),
             new ColumnInfo(SortColumn.Bitrate,      "Bitrate",       BitrateColumn, visible: false),
-            new ColumnInfo(SortColumn.VideoBitrate, "Video Bitrate", VideoBitrateColumn, visible: false),
-            new ColumnInfo(SortColumn.AudioBitrate, "Audio Bitrate", AudioBitrateColumn, visible: false),
+            new ColumnInfo(SortColumn.VideoBitrate, "Video bitrate", VideoBitrateColumn, visible: false),
+            new ColumnInfo(SortColumn.AudioBitrate, "Audio bitrate", AudioBitrateColumn, visible: false),
             new ColumnInfo(SortColumn.Dimensions,   "Dimensions",    DimensionsColumn, visible: false),
-            new ColumnInfo(SortColumn.ProductName,  "Product Name",  ProductNameColumn, visible: false),
-            new ColumnInfo(SortColumn.ProductVersion, "Product Version", ProductVersionColumn, visible: false),
+            new ColumnInfo(SortColumn.ProductName,  "Product name",  ProductNameColumn, visible: false),
+            new ColumnInfo(SortColumn.ProductVersion, "Product version", ProductVersionColumn, visible: false),
             new ColumnInfo(SortColumn.Comment,      "Comment",       CommentColumn, visible: false),
             new ColumnInfo(SortColumn.Rating,       "Rating",       RatingColumn, visible: false),
             new ColumnInfo(SortColumn.Expectation,  "Expectation",   ExpectationColumn, visible: false)
@@ -971,7 +971,7 @@ public partial class MainWindow : Window
     /// <summary>A right-click on a column header shows the column menu, not the file menu.</summary>
     private void FileListView_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
-        UpdateIconSortMenu();   // "Sort By" in the Icons view, which has no column headers
+        UpdateIconSortMenu();   // "Sort by" in the Icons view, which has no column headers
         _contextOverEmpty = false;
         if (e.CursorLeft < 0) return;   // opened with the keyboard
         _contextOverEmpty = !IsOverListItem();
@@ -1044,7 +1044,7 @@ public partial class MainWindow : Window
         more.Click += (_, _) => ShowChooseDetails();
         menu.Items.Add(more);
 
-        var fit = new MenuItem { Header = "Size All Columns to Fit", InputGestureText = "Ctrl+Num *" };
+        var fit = new MenuItem { Header = "Size all columns to fit", InputGestureText = "Ctrl+Num *" };
         fit.Click += (_, _) => AutoFitColumns();
         menu.Items.Add(fit);
 
@@ -1052,7 +1052,7 @@ public partial class MainWindow : Window
         menu.Items.Add(new Separator());
         var useDefault = new MenuItem
         {
-            Header = "Forget the Columns of This Folder",
+            Header = "Forget the columns of this folder",
             IsEnabled = VM.HasFolder && VM.Shared.TryGetFolderColumns(VM.CurrentPath, out _),
             ToolTip = "Removes the columns this folder remembers; it then shows the columns of the nearest parent folder that has some, else the default columns"
         };
@@ -1061,7 +1061,7 @@ public partial class MainWindow : Window
 
         var makeDefault = new MenuItem
         {
-            Header = "Use These Columns as the Default",
+            Header = "Use these columns as the default",
             ToolTip = "Folders that have no columns of their own will show these columns"
         };
         makeDefault.Click += (_, _) => SetDefaultColumns();
@@ -1069,7 +1069,7 @@ public partial class MainWindow : Window
 
         var toSubfolders = new MenuItem
         {
-            Header = "Use These Columns and Sort Order in All Subfolders",
+            Header = "Use these columns and sort order in all subfolders",
             IsEnabled = VM.HasFolder && !VM.InArchive && !VM.InPlaylist,
             ToolTip = "Every folder below this one forgets its own columns and sort order and shows the ones of this folder"
         };
@@ -1177,27 +1177,27 @@ public partial class MainWindow : Window
         if (FindItemUnder<FolderTabViewModel>(e.OriginalSource) is not { } tab) return;
         e.Handled = true;
 
-        var rename = new MenuItem { Header = "Rename Tab...", ToolTip = "Change the text on this tab. The name of the folder stays as it is." };
+        var rename = new MenuItem { Header = "Rename tab...", ToolTip = "Change the text on this tab. The name of the folder stays as it is." };
         rename.Click += (_, _) => RenameTab(tab);
 
-        var reset = new MenuItem { Header = "Reset Tab Name", ToolTip = "Show the name of the folder on this tab again", IsEnabled = tab.CustomTitle != null };
+        var reset = new MenuItem { Header = "Reset tab name", ToolTip = "Show the name of the folder on this tab again", IsEnabled = tab.CustomTitle != null };
         reset.Click += (_, _) => tab.SetCustomTitle(null);
 
         // As in Windows Explorer's tab menu (plus Close Tabs to the Left).
         int index = VM.Tabs.IndexOf(tab);
-        var close = new MenuItem { Header = "Close Tab", InputGestureText = "Ctrl+W" };
+        var close = new MenuItem { Header = "Close tab", InputGestureText = "Ctrl+W" };
         close.Click += (_, _) => VM.CloseTabCommand.Execute(tab);
 
-        var closeOthers = new MenuItem { Header = "Close Other Tabs", IsEnabled = VM.Tabs.Count > 1 };
+        var closeOthers = new MenuItem { Header = "Close other tabs", IsEnabled = VM.Tabs.Count > 1 };
         closeOthers.Click += (_, _) => VM.CloseOtherTabs(tab);
 
-        var closeLeft = new MenuItem { Header = "Close Tabs to the Left", IsEnabled = index > 0 };
+        var closeLeft = new MenuItem { Header = "Close tabs to the left", IsEnabled = index > 0 };
         closeLeft.Click += (_, _) => VM.CloseTabsToTheLeft(tab);
 
-        var closeRight = new MenuItem { Header = "Close Tabs to the Right", IsEnabled = index >= 0 && index < VM.Tabs.Count - 1 };
+        var closeRight = new MenuItem { Header = "Close tabs to the right", IsEnabled = index >= 0 && index < VM.Tabs.Count - 1 };
         closeRight.Click += (_, _) => VM.CloseTabsToTheRight(tab);
 
-        var duplicate = new MenuItem { Header = "Duplicate Tab", ToolTip = "Open the same folder in a new tab next to this one" };
+        var duplicate = new MenuItem { Header = "Duplicate tab", ToolTip = "Open the same folder in a new tab next to this one" };
         duplicate.Click += (_, _) => VM.DuplicateTab(tab);
 
         new ContextMenu
@@ -1213,7 +1213,7 @@ public partial class MainWindow : Window
     /// the folder in a new tab. The bookmarks come from the nodes the tree already holds (nothing is read from the disk here: a disk that
     /// is not connected would make the menu wait); a folder that is not there is grey. No limit: the menu scrolls when it is long.
     /// </summary>
-    /// <summary>Right-click on the ".ext" button: the two other extension choices of Settings > File Names, as check marks.</summary>
+    /// <summary>Right-click on the ".ext" button: the two other extension choices of Settings > File names, as check marks.</summary>
     private void ExtButton_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e)
     {
         e.Handled = true;
@@ -1232,9 +1232,9 @@ public partial class MainWindow : Window
         }
 
         var menu = new ContextMenu { Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint };
-        menu.Items.Add(Choice("Hide Extensions for Special Shell and System File Types (Recommended)",
+        menu.Items.Add(Choice("Hide extensions for special shell and system file types (recommended)",
             settings.HideShellExtensions, on => settings.HideShellExtensions = on));
-        menu.Items.Add(Choice("Always Show Extensions for Files in the Folder Tree",
+        menu.Items.Add(Choice("Always show extensions for files in the folder tree",
             settings.AlwaysShowExtensionsInTree, on => settings.AlwaysShowExtensionsInTree = on));
         menu.IsOpen = true;
     }
@@ -1258,9 +1258,9 @@ public partial class MainWindow : Window
         }
 
         var menu = new ContextMenu { Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint };
-        menu.Items.Add(Choice("Always Show Compressed Files", "Compressed files (.zip ...) stay in the list when the Folders button is off",
+        menu.Items.Add(Choice("Always show compressed files", "Compressed files (.zip ...) stay in the list when the Folders button is off",
             settings.AlwaysShowCompressedFiles, on => settings.AlwaysShowCompressedFiles = on));
-        menu.Items.Add(Choice("Always Show Playlists", "Playlists (.m3u ...) stay in the list when the Folders button is off",
+        menu.Items.Add(Choice("Always show playlists", "Playlists (.m3u ...) stay in the list when the Folders button is off",
             settings.AlwaysShowPlaylists, on => settings.AlwaysShowPlaylists = on));
         menu.IsOpen = true;
     }
@@ -1294,7 +1294,7 @@ public partial class MainWindow : Window
         if (folders.Count > 0) menu.Items.Add(new Separator());
         var add = new MenuItem
         {
-            Header = "Bookmark the Current Folder", InputGestureText = "Ctrl+D", IsEnabled = VM.HasFolder,
+            Header = "Bookmark the current folder", InputGestureText = "Ctrl+D", IsEnabled = VM.HasFolder,
             ToolTip = "Add the folder shown in this tab to your bookmarks",
         };
         add.Click += (_, _) => AddBookmarks(new[] { VM.CurrentPath });
@@ -1355,7 +1355,7 @@ public partial class MainWindow : Window
 
     private void RenameTab(FolderTabViewModel tab)
     {
-        var dlg = new InputDialog("Rename Tab", "Name of the tab:", tab.TitleForEditing,
+        var dlg = new InputDialog("Rename tab", "Name of the tab:", tab.TitleForEditing,
             hint: "This only changes the text on the tab, not the name of the folder. Leave it empty to show the name of the folder again.")
             { Owner = this, Width = 520 };
         if (dlg.ShowDialog() == true) tab.SetCustomTitle(dlg.InputText);   // saved in a workspace or session with the rest
@@ -1740,7 +1740,7 @@ public partial class MainWindow : Window
             VM.RefreshCommand.Execute(null);
             UpdateFileButtons();
             VM.FontFamilyChanged();       // the font of the list and the tree may have changed
-            VM.ExtensionSettingChanged();   // "Hide Extensions for Known File Types" may have changed: every tab and the button follow
+            VM.ExtensionSettingChanged();   // "Hide extensions for known file types" may have changed: every tab and the button follow
             VM.FileTypeIconsChanged();      // so may the file type definitions (names are worked out again just above, icons here)
             QueueInfoUpdate();              // so may the warning about hidden items that are not selected
         }
@@ -1762,7 +1762,7 @@ public partial class MainWindow : Window
         var result = await GitHubUpdateChecker.CheckAsync("SweWolf", "SwewolfFileExplorer", current);
         if (result is not { IsUpdateAvailable: true } || !IsLoaded) return;
         _updateReleasePageUrl = result.ReleasePageUrl;
-        NewVersionMenuItem.Header = $"Version {result.LatestVersion} Available";
+        NewVersionMenuItem.Header = $"Version {result.LatestVersion} available";
         NewVersionMenuItem.Visibility = Visibility.Visible;
     }
 
@@ -1841,7 +1841,7 @@ public partial class MainWindow : Window
 
     // The workspace opened or saved last in this run: Save Workspace suggests its name again (a workspace that exists asks before it is replaced).
     private string? _lastWorkspaceName;
-    private string? _lastWorkspaceFile;   // its file (also one opened from the command line, wherever it lies): "Create Shortcut to Workspace" needs it
+    private string? _lastWorkspaceFile;   // its file (also one opened from the command line, wherever it lies): "Create shortcut to workspace" needs it
 
     /// <summary>
     /// The name Save Workspace starts with: the workspace opened or saved last, else (none yet in this run) the name of the tab
@@ -1856,7 +1856,7 @@ public partial class MainWindow : Window
 
     private void WorkspaceSave_Click(object sender, RoutedEventArgs e)
     {
-        var name = AskName("Save Workspace", "Name of the workspace:", SuggestedWorkspaceName());
+        var name = AskName("Save workspace", "Name of the workspace:", SuggestedWorkspaceName());
         if (name == null) return;
 
         var file = WorkspaceStore.PathFor(StoreKind.Workspace, name);
@@ -1875,7 +1875,7 @@ public partial class MainWindow : Window
 
     private void SessionStart_Click(object sender, RoutedEventArgs e)
     {
-        var name = AskName("Start New Session", "Name of the session:");
+        var name = AskName("Start new session", "Name of the session:");
         if (name == null) return;
 
         var file = WorkspaceStore.PathFor(StoreKind.Session, name);
@@ -1899,8 +1899,8 @@ public partial class MainWindow : Window
     {
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title            = kind == StoreKind.Workspace ? "Open Workspace" : "Open Session",
-            Filter           = "Workspace and Session Files (*.json)|*.json|All Files (*.*)|*.*",
+            Title            = kind == StoreKind.Workspace ? "Open workspace" : "Open session",
+            Filter           = "Workspace and session files (*.json)|*.json|All files (*.*)|*.*",
             InitialDirectory = WorkspaceStore.Folder(kind),
         };
         if (dialog.ShowDialog(this) == true) OpenTabSet(dialog.FileName);
@@ -1922,7 +1922,7 @@ public partial class MainWindow : Window
     {
         owner ??= this;
         string what = kind == StoreKind.Workspace ? "workspace" : "session";
-        if (MessageBox.Show(owner, $"Do you want to delete the {what} \"{name}\"?", "Confirm Delete", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+        if (MessageBox.Show(owner, $"Do you want to delete the {what} \"{name}\"?", "Confirm delete", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
             return false;
 
         if (kind == StoreKind.Session && string.Equals(VM.Session.Name, name, StringComparison.OrdinalIgnoreCase))
@@ -1970,7 +1970,7 @@ public partial class MainWindow : Window
     private bool MoveSavedToVolume(Window owner, StoreKind kind, string name)
     {
         string what = kind == StoreKind.Workspace ? "workspace" : "session";
-        string caption = $"Move {(kind == StoreKind.Workspace ? "Workspace" : "Session")} to Volume";
+        string caption = $"Move {(kind == StoreKind.Workspace ? "workspace" : "session")} to volume";
         var file = WorkspaceStore.PathFor(kind, name);
 
         var data = WorkspaceStore.Read(file, out _, out var error);
@@ -2046,7 +2046,7 @@ public partial class MainWindow : Window
     private string? RenameSaved(Window owner, StoreKind kind, string name)
     {
         string what = kind == StoreKind.Workspace ? "workspace" : "session";
-        var dialog = new InputDialog($"Rename {(kind == StoreKind.Workspace ? "Workspace" : "Session")}", $"New name of the {what}:", name,
+        var dialog = new InputDialog($"Rename {(kind == StoreKind.Workspace ? "workspace" : "session")}", $"New name of the {what}:", name,
             typed =>
             {
                 var problem = WorkspaceStore.CheckName(typed);
@@ -2654,7 +2654,7 @@ public partial class MainWindow : Window
 
                 var chosen = new HashSet<FileItemViewModel>(nextToOnly() ? upRun.Concat(downRun) : upAll.Concat(downAll)) { current };
                 return candidates.Where(chosen.Contains).ToList();   // in the order of the list
-            }, ct), "Only Check Files Next to the Selected File");
+            }, ct), "Only check files next to the selected file");
 
         // Canceled: nothing changes, the file the user started from is still the selected one (and gets the focus back).
         if (matches == null)
@@ -3082,7 +3082,7 @@ public partial class MainWindow : Window
             ContextMenuService.SetShowOnDisabled(buttons[i], true);
             if (i == 2)
             {
-                var view = new MenuItem { Header = "View Clipboard Contents..." };
+                var view = new MenuItem { Header = "View clipboard contents..." };
                 view.Click += (_, _) => new ClipboardViewWindow(this).ShowDialog();
                 menu.Items.Add(view);
                 menu.Items.Add(new Separator());
@@ -3094,7 +3094,7 @@ public partial class MainWindow : Window
                 menu.Items.Add(bin);
                 menu.Items.Add(new Separator());
             }
-            var hide = new MenuItem { Header = "Hide File Buttons" };
+            var hide = new MenuItem { Header = "Hide file buttons" };
             hide.Click += (_, _) => HideFileButtons();
             menu.Items.Add(hide);
             buttons[i].ContextMenu = menu;
@@ -3106,7 +3106,7 @@ public partial class MainWindow : Window
         AppSettingsStore.Current.ShowFileButtons = false;
         AppSettingsStore.Save(AppSettingsStore.Current);
         UpdateFileButtons();
-        MessageBox.Show(this, "The Cut, Copy, Paste, Rename, and Delete buttons are hidden.\n\nTo show them again, go to Tools > Settings > General > File Buttons and check \"Show Cut, Copy, Paste, Rename, and Delete Buttons\".",
+        MessageBox.Show(this, "The Cut, Copy, Paste, Rename, and Delete buttons are hidden.\n\nTo show them again, go to Tools > Settings > General > File buttons and check \"Show Cut, Copy, Paste, Rename, and Delete Buttons\".",
                         AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
@@ -3457,8 +3457,8 @@ public partial class MainWindow : Window
         var folder = VM.CurrentPath;
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title            = "Choose Folder Picture",
-            Filter           = "Pictures|*.jpg;*.jpeg;*.jpe;*.jfif;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp;*.ico|All Files|*.*",
+            Title            = "Choose folder picture",
+            Filter           = "Pictures|*.jpg;*.jpeg;*.jpe;*.jfif;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp;*.ico|All files|*.*",
             InitialDirectory = folder,
         };
         if (dialog.ShowDialog(this) != true) return;
@@ -3525,10 +3525,10 @@ public partial class MainWindow : Window
 
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
-            Title            = "Save Preview Picture As",
+            Title            = "Save preview picture as",
             InitialDirectory = folder,
             FileName         = name,
-            Filter           = "Pictures|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff|All Files|*.*",
+            Filter           = "Pictures|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff|All files|*.*",
             DefaultExt       = System.IO.Path.GetExtension(name),
             OverwritePrompt  = true,
         };
@@ -3639,8 +3639,8 @@ public partial class MainWindow : Window
 
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title            = "Choose Preview Picture",
-            Filter           = "Pictures|*.jpg;*.jpeg;*.jpe;*.jfif;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp;*.ico|All Files|*.*",
+            Title            = "Choose preview picture",
+            Filter           = "Pictures|*.jpg;*.jpeg;*.jpe;*.jfif;*.png;*.bmp;*.gif;*.tif;*.tiff;*.webp;*.ico|All files|*.*",
             InitialDirectory = System.IO.Path.GetDirectoryName(item.FullPath),
         };
         if (dialog.ShowDialog(this) != true) return;
@@ -3815,14 +3815,14 @@ public partial class MainWindow : Window
         }
 
         Add("Open", () => OpenDrive(drive)).FontWeight = FontWeights.Bold;
-        Add("Open in New Tab", () => VM.OpenNewTab(drive.Root, activate: true));
+        Add("Open in new tab", () => VM.OpenNewTab(drive.Root, activate: true));
         Add("Open in Windows Explorer", () => OpenInWindowsExplorer(drive.Root));
         menu.Items.Add(new Separator());
         var dataItem = Add(DriveDataHeader, () => ToggleDriveData(drive.Root));
         PrepareDriveDataItem(dataItem, drive.Root);
         PrepareCleanUpItem(Add(CleanUpHeader, () => CleanUpDriveData(drive.Root)), drive.Root);
         if (CdDiscInfo.IsAudioCdFolder(drive.Root))
-            Add("Look Up This Disc Again", () => LookUpDiscAgain(drive.Root)).ToolTip = "Ask MusicBrainz again for the titles and the cover of this audio CD. What is new replaces what is kept on this computer.";
+            Add("Look up this disc again", () => LookUpDiscAgain(drive.Root)).ToolTip = "Ask MusicBrainz again for the titles and the cover of this audio CD. What is new replaces what is kept on this computer.";
         menu.Items.Add(new Separator());
         if (DriveEject.CanEject(drive.Root))
         {
@@ -3830,7 +3830,7 @@ public partial class MainWindow : Window
             menu.Items.Add(new Separator());
         }
         Add("Properties", () => PropertiesHelper.Show(new[] { drive.Root }));
-        Add("More Options", () => Dispatcher.BeginInvoke(() => ShowWindowsMenuForFolder(drive.Root), DispatcherPriority.Background));
+        Add("More options", () => Dispatcher.BeginInvoke(() => ShowWindowsMenuForFolder(drive.Root), DispatcherPriority.Background));
 
         menu.PlacementTarget = DrivesListView;
         menu.IsOpen = true;
@@ -4324,7 +4324,7 @@ public partial class MainWindow : Window
         var name = System.IO.Path.GetFileName(folder.TrimEnd('\\', '/'));
         if (name.Length == 0) name = folder;
 
-        var dlg = new InputDialog("Set Tags", $"Tags of \"{name}\" (separated by semicolons):", FolderTagReader.Read(folder) ?? "") { Owner = this, Width = 560 };
+        var dlg = new InputDialog("Set tags", $"Tags of \"{name}\" (separated by semicolons):", FolderTagReader.Read(folder) ?? "") { Owner = this, Width = 560 };
         if (dlg.ShowDialog() != true) return;
 
         if (!FolderTagWriter.TrySet(folder, dlg.InputText, out var error))
@@ -4435,15 +4435,15 @@ public partial class MainWindow : Window
 
     private static readonly HashSet<string> EmptyAreaItems = new()
     {
-        "Open in Windows Explorer", "Add to Bookmarks", "Paste", "Create Playlist...", "Mirror to Folder...", "Jump to Last Opened File",
+        "Open in Windows Explorer", "Add to Bookmarks", "Paste", "Create playlist...", "Mirror to folder...", "Jump to last opened file",
         "Rating...", "Expectation...", "Open in Terminal", "Open in PowerShell", "Open in Command Prompt",
-        "New Folder", "New Text Document...", "New File from Clipboard", "Look Up This Disc Again", "Eject", "Properties", "More Options"
+        "New folder", "New text document...", "New file from clipboard", "Look up this disc again", "Eject", "Properties", "More options"
     };
 
     private static readonly HashSet<string> FolderOnlyItems = new()
     {
-        "Paste", "Create Playlist...", "Jump to Last Opened File", "Open in Terminal", "Open in PowerShell", "Open in Command Prompt",
-        "New Folder", "New Text Document...", "New File from Clipboard", "Look Up This Disc Again", "Eject"
+        "Paste", "Create playlist...", "Jump to last opened file", "Open in Terminal", "Open in PowerShell", "Open in Command Prompt",
+        "New folder", "New text document...", "New file from clipboard", "Look up this disc again", "Eject"
     };
 
     /// <summary>Hides what does not belong to the kind of click, then the separators that are left with nothing between them.</summary>
@@ -4481,8 +4481,8 @@ public partial class MainWindow : Window
     /// <summary>The menu items that change what is on the disk; hidden on a read-only volume.</summary>
     private static readonly HashSet<string> WriteItems = new()
     {
-        "Cut", "Paste", "Delete", "Remove from Playlist", "Rename...", "Hide", "Unhide", "Rename All Selected Music Files and Video Files Using Smart Rename",
-        "Create Playlist...", "Set Tags...", "New Folder", "New Text Document...", "New File from Clipboard"
+        "Cut", "Paste", "Delete", "Remove from playlist", "Rename...", "Hide", "Unhide", "Rename all selected music files and video files using smart rename",
+        "Create playlist...", "Set tags...", "New folder", "New text document...", "New file from clipboard"
     };
 
     /// <summary>Shows a separator only when a visible item lies on both sides of it.</summary>
@@ -4547,7 +4547,7 @@ public partial class MainWindow : Window
             if (mi.Header is "Hide" or "Unhide") mi.Header = allHaveHidden ? "Unhide" : "Hide";
 
             // In a playlist "Delete" takes the entries out of the list (the files stay).
-            if (mi.Header is "Delete" or "Remove from Playlist") mi.Header = VM.InPlaylist ? "Remove from Playlist" : "Delete";
+            if (mi.Header is "Delete" or "Remove from playlist") mi.Header = VM.InPlaylist ? "Remove from playlist" : "Delete";
 
             // "Edit" (right under Open, as in Windows Explorer) only for one file whose type has an edit command (.bat, .cmd, pictures ...).
             if (mi.Header is "Edit")
@@ -4566,48 +4566,48 @@ public partial class MainWindow : Window
             }
 
             // As in Windows Explorer, programs and scripts have no "Open with": it is not shown for them (it did nothing).
-            if (mi.Header is "Open With...")
+            if (mi.Header is "Open with...")
                 mi.Visibility = FileListView.SelectedItem is FileItemViewModel { IsDirectory: false } openWithItem && !OpenWithHelper.IsNotApplicable(openWithItem.Name)
                     ? Visibility.Visible : Visibility.Collapsed;
 
             mi.IsEnabled = mi.Header switch
             {
                 "Open"       => hasSelection,
-                "Open With..." => FileListView.SelectedItems.Count == 1 && FileListView.SelectedItem is FileItemViewModel { IsDirectory: false },
+                "Open with..." => FileListView.SelectedItems.Count == 1 && FileListView.SelectedItem is FileItemViewModel { IsDirectory: false },
                 "Send to"    => hasSelection && !inArchive,
                 "Add to Bookmarks" => (!inArchive && (hasSelection || (hasFolder && System.IO.Directory.Exists(VM.CurrentPath))))
                                       || (hasFolder && WebFolder.IsWebPath(VM.CurrentPath)),   // a web folder is bookmarked as an Internet shortcut
                 "Open in Windows Explorer" => ListExplorerTarget() is { } explorerTarget
                                               && (System.IO.File.Exists(explorerTarget) || System.IO.Directory.Exists(explorerTarget)),
-                "Open in New Tab" => FileListView.SelectedItems.Count == 1 && FileListView.SelectedItem is FileItemViewModel { IsDirectory: true },
+                "Open in new tab" => FileListView.SelectedItems.Count == 1 && FileListView.SelectedItem is FileItemViewModel { IsDirectory: true },
                 "Cut"        => hasSelection && !inArchive,
                 "Copy"       => hasSelection,
                 "Paste"      => canPaste,
-                "Copy as Path" => hasSelection,
-                "Create Shortcut..." => hasSelection && !inArchive,   // a shortcut cannot point inside a compressed file
-                "Create Playlist..." => !inArchive && menuFolderOk,
-                "Mark as Read" or "Mark as Unread" => hasSelection,
+                "Copy as path" => hasSelection,
+                "Create shortcut..." => hasSelection && !inArchive,   // a shortcut cannot point inside a compressed file
+                "Create playlist..." => !inArchive && menuFolderOk,
+                "Mark as read" or "Mark as unread" => hasSelection,
                 "Rating..." or "Expectation..." => hasSelection || (_menuMode == ListMenuMode.Empty && hasFolder && !string.IsNullOrEmpty(VM.CurrentPath)),
-                "Delete" or "Remove from Playlist" => hasSelection && (!inArchive || VM.InPlaylist),
+                "Delete" or "Remove from playlist" => hasSelection && (!inArchive || VM.InPlaylist),
                 "Rename..."  => hasSelection && !inArchive,
                 "Hide" or "Unhide" => hasSelection && !inArchive && !VM.InPlaylist,
-                "Rename All Selected Music Files and Video Files Using Smart Rename" =>
+                "Rename all selected music files and video files using smart rename" =>
                     !inArchive && FileListView.SelectedItems.OfType<FileItemViewModel>().Any(i => !i.IsDirectory && !i.IsInArchive && SmartName.Applies(i.Name)),
-                "New Folder" => !inArchive && menuFolderOk,
-                "New Text Document..." => !inArchive && menuFolderOk && !FolderTabViewModel.IsUnderBookmarks(menuFolder),
-                "New File from Clipboard" => !inArchive && menuFolderOk
+                "New folder" => !inArchive && menuFolderOk,
+                "New text document..." => !inArchive && menuFolderOk && !FolderTabViewModel.IsUnderBookmarks(menuFolder),
+                "New file from clipboard" => !inArchive && menuFolderOk
                                              && !FolderTabViewModel.IsUnderBookmarks(menuFolder) && ClipboardFile.Detect() != ClipboardFile.Kind.None,
                 "Properties" => !inArchive && (hasSelection || hasFolder),
-                "Jump to Last Opened File" => hasFolder,
-                "More Options" => !inArchive && (hasSelection || (hasFolder && System.IO.Directory.Exists(VM.CurrentPath))),
+                "Jump to last opened file" => hasFolder,
+                "More options" => !inArchive && (hasSelection || (hasFolder && System.IO.Directory.Exists(VM.CurrentPath))),
                 _            => true
             };
 
             // Only the change that makes sense: unread files can be marked read, read files unread (both for a mixed selection).
             var files = FileListView.SelectedItems.OfType<FileItemViewModel>()
                 .Where(i => !i.IsDirectory && !ArchiveSupport.IsTreeArchiveName(i.Name)).ToList();
-            if (mi.Header is "Mark as Read")   mi.Visibility = files.Count == 0 || files.Any(i => i.IsUnread)  ? Visibility.Visible : Visibility.Collapsed;
-            if (mi.Header is "Mark as Unread") mi.Visibility = files.Count == 0 || files.Any(i => !i.IsUnread) ? Visibility.Visible : Visibility.Collapsed;
+            if (mi.Header is "Mark as read")   mi.Visibility = files.Count == 0 || files.Any(i => i.IsUnread)  ? Visibility.Visible : Visibility.Collapsed;
+            if (mi.Header is "Mark as unread") mi.Visibility = files.Count == 0 || files.Any(i => !i.IsUnread) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         // Eject and Look Up This Disc Again: only for the empty area (the folder shown) of an audio CD / a CD or DVD drive.
@@ -4616,7 +4616,7 @@ public partial class MainWindow : Window
         {
             if (mi.Header is "Eject")
                 mi.Visibility = discRoot != null && DriveEject.CanEject(discRoot) ? Visibility.Visible : Visibility.Collapsed;
-            if (mi.Header is "Look Up This Disc Again")
+            if (mi.Header is "Look up this disc again")
                 mi.Visibility = discRoot != null && CdDiscInfo.IsAudioCdFolder(discRoot) ? Visibility.Visible : Visibility.Collapsed;
         }
 
@@ -4624,7 +4624,7 @@ public partial class MainWindow : Window
         string? isoPath = FileListView.SelectedItems.Count == 1 && FileListView.SelectedItem is FileItemViewModel { IsDirectory: false, IsInArchive: false } isoItem
                           && DiscImage.IsIsoName(isoItem.Name) && System.IO.File.Exists(isoItem.FullPath) ? isoItem.FullPath : null;
         CtxMountItem.Visibility = isoPath != null ? Visibility.Visible : Visibility.Collapsed;
-        if (isoPath != null) CtxMountItem.Header = DiscImageMount.IsMounted(isoPath) ? "Eject Disc Image" : "Mount Disc Image";
+        if (isoPath != null) CtxMountItem.Header = DiscImageMount.IsMounted(isoPath) ? "Eject disc image" : "Mount disc image";
 
         // Search results: "Open File Location" shows the item in its own folder (a new tab). Not offered anywhere else.
         CtxOpenLocation.Visibility = VM.InSearch && _menuMode != ListMenuMode.Empty && FileListView.SelectedItems.Count == 1 ? Visibility.Visible : Visibility.Collapsed;
@@ -4662,7 +4662,7 @@ public partial class MainWindow : Window
         e.Handled = true;
         bigMenu.IsOpen = false;
 
-        var edit = new MenuItem { Header = "Edit Send To Menu" };
+        var edit = new MenuItem { Header = "Edit Send to menu" };
         edit.Click += (_, _) =>
         {
             var folder = Environment.GetFolderPath(Environment.SpecialFolder.SendTo);
@@ -4948,7 +4948,7 @@ public partial class MainWindow : Window
     {
         if (FileListView.SelectedItem is not FileItemViewModel { IsDirectory: false, IsInArchive: false } item || !DiscImage.IsIsoName(item.Name)) return;
         string iso = item.FullPath;
-        bool eject = CtxMountItem.Header as string == "Eject Disc Image";
+        bool eject = CtxMountItem.Header as string == "Eject disc image";
 
         Mouse.OverrideCursor = Cursors.Wait;
         string? root = null, error = null;
@@ -4985,7 +4985,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Settings > Folder Tree: a right-click on a folder selects it first (the list opens it), as a right-click on a file selects the file.
+    /// Settings > Folder tree: a right-click on a folder selects it first (the list opens it), as a right-click on a file selects the file.
     /// Quick Access and This PC have no menu and are left alone. With the setting off nothing happens here: the selection stays, and
     /// <see cref="NavigationTree_ContextMenuOpening"/> outlines the folder the menu is for.
     /// </summary>
@@ -5262,16 +5262,16 @@ public partial class MainWindow : Window
         {
             if (!entry.IsGroup && entry.Target != null && entry.Available && !entry.IsFile)
             {
-                var newTab = new MenuItem { Header = "Open in New Tab" };
+                var newTab = new MenuItem { Header = "Open in new tab" };
                 newTab.Click += (_, _) => VM.OpenNewTab(entry.Target, activate: false);
                 menu.Items.Add(newTab);
             }
 
-            var rename = new MenuItem { Header = entry.IsGroup ? "Rename Group..." : "Rename Bookmark...",
+            var rename = new MenuItem { Header = entry.IsGroup ? "Rename group..." : "Rename bookmark...",
                                         ToolTip = "Change the name of the bookmark. The folder it points to keeps its name." };
             rename.Click += (_, _) =>
             {
-                var dlg = new InputDialog("Rename Bookmark", "Name of the bookmark:", entry.Name,
+                var dlg = new InputDialog("Rename bookmark", "Name of the bookmark:", entry.Name,
                     hint: "This only changes the name of the bookmark (its shortcut), not the name of the folder or file it points to.")
                     { Owner = this, Width = 520 };
                 if (dlg.ShowDialog() != true) return;
@@ -5281,7 +5281,7 @@ public partial class MainWindow : Window
             };
             menu.Items.Add(rename);
 
-            var remove = new MenuItem { Header = entry.IsGroup ? "Remove Group" : "Remove Bookmark",
+            var remove = new MenuItem { Header = entry.IsGroup ? "Remove group" : "Remove bookmark",
                                         ToolTip = "Remove the bookmark. Its shortcut goes to the Recycle Bin; the folder it points to is not touched." };
             remove.Click += (_, _) => RemoveBookmark(entry);
             menu.Items.Add(remove);
@@ -5289,13 +5289,13 @@ public partial class MainWindow : Window
         }
         else
         {
-            var addCurrent = new MenuItem { Header = "Add This Folder to Bookmarks", InputGestureText = "Ctrl+D" };
+            var addCurrent = new MenuItem { Header = "Add this folder to Bookmarks", InputGestureText = "Ctrl+D" };
             addCurrent.Click += (_, _) => AddBookmarks(new[] { VM.CurrentPath });
             menu.Items.Add(addCurrent);
             menu.Items.Add(new Separator());
         }
 
-        var show = new MenuItem { Header = "Show Bookmarks Folder", ToolTip = "Open the folder where the shortcuts are kept, in a new tab" };
+        var show = new MenuItem { Header = "Show Bookmarks folder", ToolTip = "Open the folder where the shortcuts are kept, in a new tab" };
         show.Click += (_, _) =>
         {
             try { System.IO.Directory.CreateDirectory(BookmarkStore.Folder); } catch { /* shown as not found */ }
@@ -5623,31 +5623,31 @@ public partial class MainWindow : Window
         {
             mi.IsEnabled = mi.Header switch
             {
-                "Set as Tree Root"  => !(VM.HasTreeRoot && SharedState.Key(path).Equals(SharedState.Key(VM.TreeRootPath!), StringComparison.OrdinalIgnoreCase)),
-                "Reset Tree Root"    => VM.HasTreeRoot,
+                "Set as tree root"  => !(VM.HasTreeRoot && SharedState.Key(path).Equals(SharedState.Key(VM.TreeRootPath!), StringComparison.OrdinalIgnoreCase)),
+                "Reset tree root"    => VM.HasTreeRoot,
                 "Send to"    => canChange || fileNode,
                 "Open in Windows Explorer" => realFolder || System.IO.File.Exists(path),   // a packed file is shown selected in its folder
-                "Find Folder" => realFolder,
+                "Find folder" => realFolder,
                 "Add to Bookmarks" => realFolder || fileNode || WebFolder.IsWebPath(path),   // not inside a compressed file; a web folder becomes an Internet shortcut
-                "Set Tags..." => canChange,   // a folder on the disk, not a drive
+                "Set tags..." => canChange,   // a folder on the disk, not a drive
                 "Cut"        => canChange || fileNode,
-                "Create Shortcut..." => realFolder || fileNode,   // a drive too
-                "Create Playlist..." => realFolder,
+                "Create shortcut..." => realFolder || fileNode,   // a drive too
+                "Create playlist..." => realFolder,
                 "Paste"      => realFolder && (FileClipboard.HasFiles() || ClipboardFile.Detect() == ClipboardFile.Kind.Image),
                 "Delete"     => CanRenameOrDelete(path),
                 "Rename..."  => CanRenameOrDelete(path),
-                "New Folder" => realFolder,
-                "New Text Document..." => realFolder && !FolderTabViewModel.IsUnderBookmarks(path),
-                "New File from Clipboard" => realFolder && !FolderTabViewModel.IsUnderBookmarks(path) && ClipboardFile.Detect() != ClipboardFile.Kind.None,
+                "New folder" => realFolder,
+                "New text document..." => realFolder && !FolderTabViewModel.IsUnderBookmarks(path),
+                "New file from clipboard" => realFolder && !FolderTabViewModel.IsUnderBookmarks(path) && ClipboardFile.Detect() != ClipboardFile.Kind.None,
                 "Properties" => realFolder || System.IO.File.Exists(path),   // what is in an archive is not on the disk
-                "More Options" => realFolder || fileNode,
+                "More options" => realFolder || fileNode,
                 _            => true
             };
 
             // The state is known for the current folder only: there the useless one is hidden.
             bool isCurrent = string.Equals(SharedState.Key(path), SharedState.Key(VM.CurrentPath), StringComparison.OrdinalIgnoreCase);
-            if (mi.Header is "Mark as Read")   mi.Visibility = isCurrent && VM.FolderStatusText == "Status: Read"   ? Visibility.Collapsed : Visibility.Visible;
-            if (mi.Header is "Mark as Unread") mi.Visibility = isCurrent && VM.FolderStatusText == "Status: Unread" ? Visibility.Collapsed : Visibility.Visible;
+            if (mi.Header is "Mark as read")   mi.Visibility = isCurrent && VM.FolderStatusText == "Status: read"   ? Visibility.Collapsed : Visibility.Visible;
+            if (mi.Header is "Mark as unread") mi.Visibility = isCurrent && VM.FolderStatusText == "Status: unread" ? Visibility.Collapsed : Visibility.Visible;
 
             // A read-only disc (an audio CD ...): what writes is hidden, not only disabled.
             if (mi.Header is string h && WriteItems.Contains(h))
@@ -6078,10 +6078,10 @@ public partial class MainWindow : Window
         var result = ShortcutMaker.CreateAll(specs, folder, Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
             confirmOverwrite: lnk => MessageBox.Show(this,
                 $"A shortcut with this name already exists in this folder:\n\n{System.IO.Path.GetFileName(lnk)}\n\nDo you want to overwrite it?",
-                "Create Shortcut", MessageBoxButton.OKCancel, MessageBoxImage.Warning, MessageBoxResult.Cancel) == MessageBoxResult.OK,
+                "Create shortcut", MessageBoxButton.OKCancel, MessageBoxImage.Warning, MessageBoxResult.Cancel) == MessageBoxResult.OK,
             useDesktop: inFolder => MessageBox.Show(this,
                 $"You do not have permission to make a shortcut in this folder:\n\n{inFolder}\n\nDo you want to make it on the Desktop instead?",
-                "Create Shortcut", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes);
+                "Create shortcut", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes);
         var made = result.Made;
         var errors = result.Errors;
 
@@ -6100,7 +6100,7 @@ public partial class MainWindow : Window
         FlashTitle($"{BaseTitle} - {(made.Count == 1 ? "Shortcut made" : $"{made.Count} shortcuts made")}");
     }
 
-    // ── Create Shortcut to Workspace / Session ────────────────────────────────
+    // ── Create shortcut to workspace / Session ────────────────────────────────
 
     /// <summary>The item shows only when there is a workspace (opened or saved in this run) and says which.</summary>
     private void WorkspaceRoot_SubmenuOpened(object sender, RoutedEventArgs e)
@@ -6109,7 +6109,7 @@ public partial class MainWindow : Window
         var file = _lastWorkspaceFile;
         bool has = file != null && System.IO.File.Exists(file);
         WorkspaceShortcutItem.Visibility = has ? Visibility.Visible : Visibility.Collapsed;
-        if (has) WorkspaceShortcutItem.Header = $"Create Shortcut to Workspace \"{System.IO.Path.GetFileNameWithoutExtension(file!).Replace("_", "__")}\"...";
+        if (has) WorkspaceShortcutItem.Header = $"Create shortcut to workspace \"{System.IO.Path.GetFileNameWithoutExtension(file!).Replace("_", "__")}\"...";
         FillSavedList(WorkspaceRootMenu, StoreKind.Workspace, null);
     }
 
@@ -6120,7 +6120,7 @@ public partial class MainWindow : Window
         var file = VM.Session.FilePath;
         bool has = VM.Session.IsActive && file != null && System.IO.File.Exists(file);
         SessionShortcutItem.Visibility = has ? Visibility.Visible : Visibility.Collapsed;
-        if (has) SessionShortcutItem.Header = $"Create Shortcut to Session \"{(VM.Session.Name ?? "").Replace("_", "__")}\"...";
+        if (has) SessionShortcutItem.Header = $"Create shortcut to session \"{(VM.Session.Name ?? "").Replace("_", "__")}\"...";
         FillSavedList(SessionRootMenu, StoreKind.Session, VM.Session.IsActive ? VM.Session.Name : null);
     }
 
@@ -6177,7 +6177,7 @@ public partial class MainWindow : Window
     {
         bool archive  = IsArchiveFileOnDisk(node.FullPath);
         bool playlist = PlaylistFile.IsPlaylist(node.FullPath) || archive;   // a file: the extension has its own box
-        var dlg = new InputDialog(archive ? "Rename Compressed File" : playlist ? "Rename Playlist" : "Rename Folder", "Enter new name:", node.Name,
+        var dlg = new InputDialog(archive ? "Rename compressed file" : playlist ? "Rename playlist" : "Rename folder", "Enter new name:", node.Name,
             name => FolderTabViewModel.CheckNewName(node.FullPath, name), keepExtension: playlist, extensionReadOnly: playlist, currentName: node.Name) { Owner = this };
         if (dlg.ShowDialog() == true && !string.IsNullOrWhiteSpace(dlg.InputText))
             VM.RenameFolder(node.FullPath, dlg.InputText);
@@ -6426,9 +6426,9 @@ public partial class MainWindow : Window
         }
 
         var menu = new ContextMenu { Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint, PlacementTarget = this };
-        menu.Items.Add(Item("_Copy Here", canCopy, !moveIsDefault && canCopy, () => VM.DropFiles(folder, files, move: false)));
-        menu.Items.Add(Item("_Move Here", canMove, moveIsDefault, () => VM.DropFiles(folder, files, move: true)));
-        menu.Items.Add(Item("Create _Shortcut Here", canLink, false,
+        menu.Items.Add(Item("_Copy here", canCopy, !moveIsDefault && canCopy, () => VM.DropFiles(folder, files, move: false)));
+        menu.Items.Add(Item("_Move here", canMove, moveIsDefault, () => VM.DropFiles(folder, files, move: true)));
+        menu.Items.Add(Item("Create _shortcut here", canLink, false,
             () => CreateShortcutsIn(files.Select(f => new ShortcutSpec(f)).ToList(), folder)));
         menu.Items.Add(new Separator());
         menu.Items.Add(Item("Cancel", true, false, () => { }));
@@ -6704,7 +6704,7 @@ public partial class MainWindow : Window
         var name = suggested;
         for (int i = 2; System.IO.File.Exists(System.IO.Path.Combine(folder, name + ".url")); i++) name = $"{suggested} ({i})";
 
-        var dlg = new InputDialog("New Bookmark", "Enter a name for the bookmark:", name, typed =>
+        var dlg = new InputDialog("New bookmark", "Enter a name for the bookmark:", name, typed =>
         {
             var clean = BookmarkStore.CleanName(typed);
             if (clean.Length == 0) return "Type a name.";
@@ -6756,7 +6756,7 @@ public partial class MainWindow : Window
         string Real(string typed) => ShellExtensions.RestoreExtension(name, typed);   // a hidden extension is put back, as in Rename
 
         var shown = ShellExtensions.DisplayName(name);
-        var dlg = new InputDialog("New File from Clipboard", "Enter a name for the new file:", shown,
+        var dlg = new InputDialog("New file from clipboard", "Enter a name for the new file:", shown,
             typed => FolderTabViewModel.CheckNewName(path, Real(typed)),
             keepExtension: shown == name) { Owner = this };
 
@@ -6803,7 +6803,7 @@ public partial class MainWindow : Window
 
         var shown = ShellExtensions.DisplayName(name);
         var dummy = System.IO.Path.Combine(folder, "\0");   // CheckNewName compares with an existing item: there is none yet
-        var dlg = new InputDialog("New File from Clipboard", "Enter a name for the new file:", shown,
+        var dlg = new InputDialog("New file from clipboard", "Enter a name for the new file:", shown,
             typed => FolderTabViewModel.CheckNewName(dummy, Real(typed)),
             keepExtension: shown == name) { Owner = this };
         if (dlg.ShowDialog() != true || string.IsNullOrWhiteSpace(dlg.InputText)) return;
@@ -6831,7 +6831,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        const string baseName = "New Text Document";
+        const string baseName = "New text document";
         var name = baseName + ".txt";
         for (int n = 2; System.IO.File.Exists(System.IO.Path.Combine(folder, name)) || System.IO.Directory.Exists(System.IO.Path.Combine(folder, name)); n++)
             name = $"{baseName} ({n}).txt";
@@ -6840,7 +6840,7 @@ public partial class MainWindow : Window
 
         var shown = ShellExtensions.DisplayName(name);
         var dummy = System.IO.Path.Combine(folder, "\0");   // CheckNewName compares with an existing item: there is none yet
-        var dlg = new InputDialog("New Text Document", "Enter a name for the new file:", shown,
+        var dlg = new InputDialog("New text document", "Enter a name for the new file:", shown,
             typed => FolderTabViewModel.CheckNewName(dummy, Real(typed)),
             keepExtension: shown == name) { Owner = this };
         if (dlg.ShowDialog() != true || string.IsNullOrWhiteSpace(dlg.InputText)) return;
@@ -6888,9 +6888,9 @@ public partial class MainWindow : Window
     /// <summary>Asks for a new name. The title says what it is for: a new folder (just made, with a default name), a folder or a file.</summary>
     private void ShowRenameDialog(FileItemViewModel item, bool isNew = false)
     {
-        var (title, prompt) = isNew        ? ("New Folder",    "Enter a name for the new folder:")
-                            : item.IsDirectory ? ("Rename Folder", "Enter new name:")
-                            :                    ("Rename File",   "Enter new name:");
+        var (title, prompt) = isNew        ? ("New folder",    "Enter a name for the new folder:")
+                            : item.IsDirectory ? ("Rename folder", "Enter new name:")
+                            :                    ("Rename file",   "Enter new name:");
         // A file whose extension is not shown is renamed without it: the extension is put back (as Explorer does).
         string Real(string typed) => item.IsDirectory ? typed : ShellExtensions.RestoreExtension(item.Name, typed);
         // Smart name: only for a music or video file on the disk (not new, not in an archive), and only when it has a better name.

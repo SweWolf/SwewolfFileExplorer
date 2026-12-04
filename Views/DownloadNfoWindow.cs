@@ -15,11 +15,11 @@ public sealed class DownloadNfoWindow : Window
     private readonly TextBox _name = new();
     private readonly TextBox _year = new();
     private readonly RadioButton _movie = new() { Content = "Movie", GroupName = "kind", Margin = new Thickness(0, 0, 18, 0) };
-    private readonly RadioButton _tv = new() { Content = "TV Show", GroupName = "kind", Margin = new Thickness(0, 0, 18, 0) };
-    private readonly RadioButton _unknown = new() { Content = "Not Sure (Search Both)", GroupName = "kind" };
+    private readonly RadioButton _tv = new() { Content = "TV show", GroupName = "kind", Margin = new Thickness(0, 0, 18, 0) };
+    private readonly RadioButton _unknown = new() { Content = "Not sure (search both)", GroupName = "kind" };
 
     private readonly TextBox _id = new();
-    private readonly CheckBox _includeAdult = new() { Content = "Include Adult", ToolTip = "Also search adult titles (TMDB leaves them out otherwise)" };
+    private readonly CheckBox _includeAdult = new() { Content = "Include adult", ToolTip = "Also search adult titles (TMDB leaves them out otherwise)" };
 
     // The two ways to use the window: one title (the name, year and ID below), or everything in the folder that has no .nfo file yet.
     private readonly RadioButton _single = new() { GroupName = "scope", Margin = new Thickness(0, 0, 0, 4) };
@@ -45,7 +45,7 @@ public sealed class DownloadNfoWindow : Window
 
     public DownloadNfoWindow(string mediaPath)
     {
-        Title = "Download NFO File";
+        Title = "Download NFO file";
         Width = 520; SizeToContent = SizeToContent.Height; ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.CenterOwner; ShowInTaskbar = false;
         UseLayoutRounding = true;
@@ -58,7 +58,7 @@ public sealed class DownloadNfoWindow : Window
         // Radio buttons in a group need contiguous tab stops: each group's radios come together, the fields around them.
         var panel = new StackPanel { Margin = new Thickness(14) };
 
-        _single.Content = $"Look Up \"{Path.GetFileName(mediaPath)}\" on The Movie Database";
+        _single.Content = $"Look up \"{Path.GetFileName(mediaPath)}\" on The Movie Database";
         _single.IsChecked = true;
         panel.Children.Add(_single);
         panel.Children.Add(_all);   // its text depends on the type below (UpdateBatchText)
@@ -139,11 +139,11 @@ public sealed class DownloadNfoWindow : Window
     private void UpdateBatchText()
     {
         bool tv = _tv.IsChecked == true, movie = _movie.IsChecked == true;
-        string what = !_isFolder ? "Video Files"
+        string what = !_isFolder ? "Video files"
                     : tv ? "Folders"
-                    : movie ? "Video Files"
-                    : "Video Files and Folders";
-        _all.Content = $"Look Up All {what} in This Folder That Have No .nfo File Yet";
+                    : movie ? "Video files"
+                    : "Video files and folders";
+        _all.Content = $"Look up all {what} in this folder that have no .nfo file yet";
 
         if (_all.IsChecked != true)
         {
@@ -179,7 +179,7 @@ public sealed class PickTmdbResultWindow : Window
     {
         _results = results;
         _fileMinutes = fileMinutes;
-        Title = "Download NFO File";
+        Title = "Download NFO file";
         Width = 700; Height = 520; MinWidth = 440; MinHeight = 300; ResizeMode = ResizeMode.CanResizeWithGrip;
         WindowStartupLocation = WindowStartupLocation.CenterOwner; ShowInTaskbar = false;
         UseLayoutRounding = true;
@@ -191,7 +191,7 @@ public sealed class PickTmdbResultWindow : Window
             var text = new StackPanel { Margin = new Thickness(10, 0, 0, 0) };
             text.Children.Add(new TextBlock
             {
-                Text = $"{r.Title}{(r.Year != null ? $" ({r.Year})" : "")}  -  {(r.IsTv ? "TV Show" : "Movie")}",
+                Text = $"{r.Title}{(r.Year != null ? $" ({r.Year})" : "")}  -  {(r.IsTv ? "TV show" : "Movie")}",
                 FontWeight = FontWeights.SemiBold,
             });
 

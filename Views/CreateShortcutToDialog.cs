@@ -21,7 +21,7 @@ public sealed class CreateShortcutToDialog : Window
 
     public CreateShortcutToDialog(string what, string suggestedFolder)
     {
-        Title = "Create Shortcut";
+        Title = "Create shortcut";
         FontSize = 14;
         SizeToContent = SizeToContent.WidthAndHeight;
         MaxWidth = 900;

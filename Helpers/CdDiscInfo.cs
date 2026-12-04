@@ -422,7 +422,7 @@ public static partial class CdDiscInfo
         }
         catch (Exception ex)
         {
-            // A surprise (the answer looked different from what was expected): once in the log, so it can be looked at (Help > Open Log File).
+            // A surprise (the answer looked different from what was expected): once in the log, so it can be looked at (Help > Open log file).
             try { Log?.Invoke($"Audio CD lookup failed: {ex.Message}"); } catch { }
             return LookupResult.Failed;
         }

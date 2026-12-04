@@ -266,7 +266,7 @@ public static class WebMirror
         {
             sb.Append(Environment.NewLine).Append(Environment.NewLine).Append(r.Failed.Count == 1 ? "1 file could not be copied:" : $"{r.Failed.Count} files could not be copied:");
             foreach (var (name, reason) in r.Failed.Take(10)) sb.Append(Environment.NewLine).Append("  ").Append(name).Append(": ").Append(reason);
-            if (r.Failed.Count > 10) sb.Append(Environment.NewLine).Append($"  ... and {r.Failed.Count - 10} more (see Help > Open Log File).");
+            if (r.Failed.Count > 10) sb.Append(Environment.NewLine).Append($"  ... and {r.Failed.Count - 10} more (see Help > Open log file).");
         }
         if (askToOpen) sb.Append(Environment.NewLine).Append(Environment.NewLine).Append("Do you want to open the folder in a new tab?");
         return sb.ToString();

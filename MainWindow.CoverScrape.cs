@@ -62,7 +62,7 @@ public partial class MainWindow
             // Off because of a folder above: it can only be turned on again there.
             var answer = ChoiceDialog.Ask(this,
                 $"Looking up covers online is turned off in the folder \"{offIn}\", and that includes this folder.\n\nTo turn it on again, go to that folder.",
-                new[] { "Go to That Folder", "Cancel" }, defaultIndex: 0, cancelIndex: 1);
+                new[] { "Go to that folder", "Cancel" }, defaultIndex: 0, cancelIndex: 1);
             if (answer == 0) VM.Navigate(offIn);
             return;
         }

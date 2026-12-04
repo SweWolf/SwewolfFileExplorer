@@ -20,7 +20,7 @@ public sealed class StartProgramDialog : Window
     private readonly TextBlock _origin = new() { Opacity = 0.85, TextWrapping = TextWrapping.Wrap, MaxWidth = 640, Visibility = Visibility.Collapsed };
     private readonly TextBlock _details =new() { Opacity = 0.85, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0), MaxWidth = 640, Text = "Reading details..." };
     private readonly CheckBox _thisFile = new() { Margin = new Thickness(0, 14, 0, 0) };
-    private readonly CheckBox _anyFile = new() { Content = "Don't Ask Again for Any File", Margin = new Thickness(0, 6, 0, 0) };
+    private readonly CheckBox _anyFile = new() { Content = "Don't ask again for any file", Margin = new Thickness(0, 6, 0, 0) };
 
     private readonly CheckBox _fileType = new() { Margin = new Thickness(0, 6, 0, 0) };
 
@@ -45,7 +45,7 @@ public sealed class StartProgramDialog : Window
     {
         bool inArchive = archivePath != null;
         if (inArchive) DiskArchive = ArchiveSupport.DiskArchiveOf(archivePath!);
-        Title = "Security Check";
+        Title = "Security check";
         FontSize = 14;
         SizeToContent = SizeToContent.WidthAndHeight;
         MaxWidth = 760;
@@ -131,7 +131,7 @@ public sealed class StartProgramDialog : Window
             edit.Click += (_, _) =>
             {
                 try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(editor.Path) { ArgumentList = { program }, UseShellExecute = false }); }
-                catch (Exception ex) { MessageBox.Show(this, $"Cannot open the file in {editor.Name}: {ex.Message}", "Security Check", MessageBoxButton.OK, MessageBoxImage.Warning); }
+                catch (Exception ex) { MessageBox.Show(this, $"Cannot open the file in {editor.Name}: {ex.Message}", "Security check", MessageBoxButton.OK, MessageBoxImage.Warning); }
             };
             tools.Children.Add(edit);
             tools.Visibility = Visibility.Visible;
@@ -142,14 +142,14 @@ public sealed class StartProgramDialog : Window
         tools.Visibility = tools.Children.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         panel.Children.Add(tools);
 
-        _thisFile.Content = "Don't Ask Again for This File";
+        _thisFile.Content = "Don't ask again for this file";
         _thisFile.Margin = new Thickness(46, 14, 0, 0);
         panel.Children.Add(_thisFile);
         // "This file type" names the kind and its extensions exactly (the kinds of Settings > Security). Not for a program inside a compressed file:
         // the list is the same for programs on the disk, so a program from an archive is only stopped by its own choice or by its own setting.
         if (!inArchive && ProgramTypes.KindOf(program) is { } kind)
         {
-            _fileType.Content = "Don't Ask Again for " + kind.Label;
+            _fileType.Content = "Don't ask again for " + kind.Label;
             _fileType.ToolTip = "Takes " + string.Join(", ", kind.Extensions.Select(e => "." + e)) + " off the list of file types that count as programs. You can put them back in Tools > Settings > Security.";
             _fileType.Margin = new Thickness(46, 6, 0, 0);
             panel.Children.Add(_fileType);
@@ -157,13 +157,13 @@ public sealed class StartProgramDialog : Window
         // For a program inside a compressed file: "any program inside THIS compressed file", named by the packed file on the disk (in the middle, the user's idea).
         if (inArchive && DiskArchive != null)
         {
-            _thisArchive.Content = "Don't Ask Again for Any Program Inside " + Path.GetFileName(DiskArchive);
+            _thisArchive.Content = "Don't ask again for any program inside " + Path.GetFileName(DiskArchive);
             _thisArchive.ToolTip = "Programs inside " + DiskArchive + " start without this question from now on. You can undo it in Tools > Settings > Security (Ask Again About All Programs).";
             _thisArchive.Margin = new Thickness(46, 6, 0, 0);
             panel.Children.Add(_thisArchive);
         }
         _anyFile.Margin = new Thickness(46, 6, 0, 0);
-        if (inArchive) _anyFile.Content = "Don't Ask Again for Any Program Inside a Compressed File";
+        if (inArchive) _anyFile.Content = "Don't ask again for any program inside a compressed file";
         panel.Children.Add(_anyFile);
         // One short line for all of the boxes instead of a text after one of them.
         panel.Children.Add(new TextBlock

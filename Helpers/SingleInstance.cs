@@ -357,7 +357,7 @@ public static class SingleInstance
         catch (Exception ex) { reason = ex.Message; return false; }
     }
 
-    /// <summary>The running instance says in the log why it could not take a request (Help > Open Log File), so "it opened a new window" can be explained.</summary>
+    /// <summary>The running instance says in the log why it could not take a request (Help > Open log file), so "it opened a new window" can be explained.</summary>
     private static void LogBusy(string command, string reason)
     {
         try { LogFiles.AppendError($"Started again: this window answered \"busy\" to \"{command}\": {reason}."); } catch { }

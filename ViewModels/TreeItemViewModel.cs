@@ -25,7 +25,7 @@ public class TreeItemViewModel : INotifyPropertyChanged
 
     /// <summary>
     /// The text the tree shows. <see cref="Name"/> is the real name; a packed file or playlist is shown without its extension when
-    /// Settings > File Names > "Always Show Extensions for Files in the Folder Tree" is off and the list's rules hide that extension.
+    /// Settings > File names > "Always Show Extensions for Files in the Folder Tree" is off and the list's rules hide that extension.
     /// </summary>
     public string DisplayName =>
         (IsArchive || IsPlaylist) && !_keepExtension && !AppSettingsStore.Current.AlwaysShowExtensionsInTree
@@ -188,7 +188,7 @@ public class TreeItemViewModel : INotifyPropertyChanged
     private bool _isContextTarget;
 
     /// <summary>
-    /// The folder the right-click menu is open on, drawn with an outline (only when a right-click does not select it: Settings > Folder Tree).
+    /// The folder the right-click menu is open on, drawn with an outline (only when a right-click does not select it: Settings > Folder tree).
     /// </summary>
     public bool IsContextTarget
     {

@@ -40,7 +40,7 @@ public partial class MainWindow
         var dialog = new ChoiceDialog(
             $"\"{item.Name}\" is a {word} of {AppInfo.Name}.\n\nDo you want to open this {word} now?\n\n" +
             $"Open the {title} opens its tabs here. Open the File opens it in the program Windows uses for .json files.",
-            new[] { $"Open the {title}", "Open the File", "Cancel" }, 0, 2)
+            new[] { $"Open the {title}", "Open the file", "Cancel" }, 0, 2)
         {
             Title    = $"Open {title} - {System.IO.Path.GetFileNameWithoutExtension(item.Name)}",
             FontSize = 16,
@@ -84,9 +84,9 @@ public partial class MainWindow
                 (one ? $"\"{System.IO.Path.GetFileName(first.Key)}\" is a {word} of {AppInfo.Name}."
                      : $"{sets.Count} of the files are workspaces or sessions of {AppInfo.Name}.") +
                 $"\n\nWhat kind of shortcut do you want?\n\nA shortcut that opens it starts {AppInfo.Name} with the {word}.\nA plain shortcut only points to the file itself." + driveNote,
-                new[] { "Shortcut That Opens It", "Plain Shortcut to the File", "Cancel" }, 0, 2)
+                new[] { "Shortcut that opens it", "Plain shortcut to the file", "Cancel" }, 0, 2)
             {
-                Title    = "Create Shortcut",
+                Title    = "Create shortcut",
                 FontSize = 16,
                 MinWidth = 760,
                 Owner    = this,

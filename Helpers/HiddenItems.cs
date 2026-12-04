@@ -4,7 +4,7 @@ namespace SwewolfFileExplorer.Helpers;
 
 /// <summary>
 /// What counts as a hidden file: the Hidden or System attribute, or an extension from the user's list
-/// (Settings > Hidden Extensions; as in TeraTool, e.g. bup;ifo;db;!ut). One place, so the list, the
+/// (Settings > Hidden extensions; as in TeraTool, e.g. bup;ifo;db;!ut). One place, so the list, the
 /// "N hidden items" line and the read-state of a folder (hidden files are not counted) all agree.
 /// </summary>
 public static class HiddenItems
@@ -52,7 +52,7 @@ public static class HiddenItems
 
     /// <summary>
     /// A file inside a compressed file (zip, RAR ...) is hidden by the general list of extensions <b>or</b> by the
-    /// extra list for compressed files (Settings > Hidden Files), e.g. the nfo / txt files that come with a comic.
+    /// extra list for compressed files (Settings > Hidden files), e.g. the nfo / txt files that come with a comic.
     /// </summary>
     public static bool IsHiddenInArchive(string name)
     {

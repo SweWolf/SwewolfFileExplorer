@@ -179,7 +179,7 @@ public partial class MainWindow
             if (FileContextMenu.Items[i] is FrameworkElement { Tag: IconSortTag }) FileContextMenu.Items.RemoveAt(i);
         if (!_iconMode) return;
 
-        var sort = new MenuItem { Header = "Sort By", Tag = IconSortTag };
+        var sort = new MenuItem { Header = "Sort by", Tag = IconSortTag };
         foreach (var item in BuildSortItems()) sort.Items.Add(item);
 
         FileContextMenu.Items.Insert(0, sort);
@@ -192,9 +192,9 @@ public partial class MainWindow
         var items = new List<Control>();
         (string Name, SortColumn Column)[] columns =
         {
-            ("Name", SortColumn.Name), ("Date Modified", SortColumn.DateModified), ("Date Created", SortColumn.DateCreated),
-            ("Type", SortColumn.Type), ("Size", SortColumn.Size), ("Date Taken", SortColumn.DateTaken), ("Length", SortColumn.Length),
-            ("Dimensions", SortColumn.Dimensions), ("Artist", SortColumn.Artist), ("Title", SortColumn.Title), ("Track Number", SortColumn.TrackNumber),
+            ("Name", SortColumn.Name), ("Date modified", SortColumn.DateModified), ("Date created", SortColumn.DateCreated),
+            ("Type", SortColumn.Type), ("Size", SortColumn.Size), ("Date taken", SortColumn.DateTaken), ("Length", SortColumn.Length),
+            ("Dimensions", SortColumn.Dimensions), ("Artist", SortColumn.Artist), ("Title", SortColumn.Title), ("Track number", SortColumn.TrackNumber),
             ("Bitrate", SortColumn.Bitrate), ("Year", SortColumn.Year), ("Rating", SortColumn.Rating), ("Expectation", SortColumn.Expectation),
         };
         foreach (var (name, column) in columns)

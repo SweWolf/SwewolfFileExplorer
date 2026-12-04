@@ -16,7 +16,7 @@ public sealed class RipCdDialog : Window
     private readonly ComboBox _format  = new() { MinWidth = 300, HorizontalAlignment = HorizontalAlignment.Left };
     private TextBlock _qualityLabel = null!;
     private readonly ComboBox _quality = new() { MinWidth = 300, HorizontalAlignment = HorizontalAlignment.Left };
-    private readonly CheckBox _verify  = new() { Content = "Verify the Rip by Reading Each Track Twice", Margin = new Thickness(0, 16, 0, 0) };
+    private readonly CheckBox _verify  = new() { Content = "Verify the rip by reading each track twice", Margin = new Thickness(0, 16, 0, 0) };
     private readonly TextBox _folder   = new() { MinWidth = 440, Padding = new Thickness(6, 4, 6, 4), VerticalContentAlignment = VerticalAlignment.Center };
     private readonly TextBlock _hint   = new() { Opacity = 0.7, Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.Wrap, MinHeight = 20 };
 
@@ -46,7 +46,7 @@ public sealed class RipCdDialog : Window
     public RipCdDialog(string? disc, int total, int selected, System.Windows.Media.ImageSource? icon = null, string? fixedFolder = null)
     {
         _folderFixed = !string.IsNullOrEmpty(fixedFolder);
-        Title = "Rip Audio CD";
+        Title = "Rip audio CD";
         if (icon != null) Icon = icon;
         string allText = TracksText(total == 1 ? "the track" : $"all {total} tracks", disc);
         bool choice = selected > 0 && selected < total;   // with none or all selected there is nothing to choose
@@ -78,7 +78,7 @@ public sealed class RipCdDialog : Window
             panel.Children.Add(new TextBlock { Text = allText, TextWrapping = TextWrapping.Wrap, MaxWidth = 640, Margin = new Thickness(0, 0, 0, 14) });
 
         // File type and quality.
-        panel.Children.Add(Label("File Type:", _format));
+        panel.Children.Add(Label("File type:", _format));
         panel.Children.Add(_format);
         panel.Children.Add(_qualityLabel = Label("Quality:", _quality, top: 12));
         panel.Children.Add(_quality);
@@ -100,7 +100,7 @@ public sealed class RipCdDialog : Window
         });
 
         // Output folder.
-        panel.Children.Add(Label("Output Folder:", _folder, top: 16));
+        panel.Children.Add(Label("Output folder:", _folder, top: 16));
         var row = new DockPanel();
         var browse = new Button { Content = "Browse...", Padding = new Thickness(16, 5, 16, 5), Margin = new Thickness(8, 0, 0, 0) };
         DockPanel.SetDock(browse, Dock.Right);

@@ -17,10 +17,10 @@ public sealed class SearchWindow : Window
     private static SearchCriteria? _last;   // this run only
 
     private readonly TextBox _lookIn = new() { Padding = new Thickness(6, 4, 6, 4), VerticalContentAlignment = VerticalAlignment.Center };
-    private readonly CheckBox _subfolders = new() { Content = "Include Subfolders", IsChecked = true, Margin = new Thickness(0, 8, 0, 0) };
+    private readonly CheckBox _subfolders = new() { Content = "Include subfolders", IsChecked = true, Margin = new Thickness(0, 8, 0, 0) };
     private readonly CheckBox _approx = new()
     {
-        Content = "Approximate Matching",
+        Content = "Approximate matching",
         Margin = new Thickness(0, 8, 0, 0),
         ToolTip = "Capitals, accents (å = a, ß = s), spaces, dots, underscores and other punctuation are ignored, and a letter written twice counts once (Shuter Island finds Shutter Island). Digits count. " +
                   "A word with * or ? still has to fit the whole name, but *.jpg then also finds .jpeg (and htm / html, tif / tiff, mpg / mpeg and a few more). " +
@@ -38,7 +38,7 @@ public sealed class SearchWindow : Window
     };
     private readonly CheckBox _contentAllTypes = new()
     {
-        Content = "Look in All File Types", Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Collapsed,
+        Content = "Look in all file types", Margin = new Thickness(0, 8, 0, 0), Visibility = Visibility.Collapsed,
         ToolTip = "Without this, only known file types are looked into (text files such as txt, md, log, cs, xml, html, json, csv, ini, srt and nfo, Office / LibreOffice / RTF / PDF files and PNG pictures).\n" +
                   "With it every file that looks like text is read, which can take much longer.\n" +
                   "If the Name box names a file type (*.log, *.m*, ext:log), that type is looked into whatever this says (not for *.*)."
@@ -57,16 +57,16 @@ public sealed class SearchWindow : Window
 
     // Folders to leave out: the check box (remembered) and, while it is checked, the list (filled from Settings > Search; edits count for this search
     // only, unless "Save as My Standard List" is pressed).
-    private readonly CheckBox _skipExcluded = new() { Content = "Exclude Folders from the Search (list visible when checked)", Margin = new Thickness(0, 10, 0, 0),
+    private readonly CheckBox _skipExcluded = new() { Content = "Exclude folders from the search (list visible when checked)", Margin = new Thickness(0, 10, 0, 0),
         ToolTip = "Leave out the folders in the list that appears when this is checked.\nThe list starts as your standard list from Tools > Settings > Search. Changes made here count for this search only, unless you click Save as My Standard List." };
     private readonly TextBox _excluded = new() { AcceptsReturn = true, MinHeight = 66, MaxHeight = 120, Margin = new Thickness(0, 6, 0, 0), Padding = new Thickness(6, 4, 6, 4),
                                                  VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, TextWrapping = TextWrapping.NoWrap };
-    private readonly Button _addExcluded = new() { Content = "Add Folder...", Padding = new Thickness(14, 4, 14, 4) };
-    private readonly Button _saveExcluded = new() { Content = "Save as My Standard List", Padding = new Thickness(14, 4, 14, 4), Margin = new Thickness(8, 0, 0, 0) };
+    private readonly Button _addExcluded = new() { Content = "Add folder...", Padding = new Thickness(14, 4, 14, 4) };
+    private readonly Button _saveExcluded = new() { Content = "Save as my standard list", Padding = new Thickness(14, 4, 14, 4), Margin = new Thickness(8, 0, 0, 0) };
     private StackPanel? _excludedPanel;
 
     // Stop After Finding N Items: a check box and a whole number (this run only; unchecked = only the built-in limit of 50,000).
-    private readonly CheckBox _stopAfter = new() { Content = "Stop After Finding", VerticalAlignment = VerticalAlignment.Center };
+    private readonly CheckBox _stopAfter = new() { Content = "Stop after finding", VerticalAlignment = VerticalAlignment.Center };
     private readonly TextBox _stopAfterCount = new() { Text = "1000", Width = 80, Padding = new Thickness(6, 4, 6, 4), Margin = new Thickness(10, 0, 0, 0), VerticalContentAlignment = VerticalAlignment.Center };
     private static (bool On, string Text) _lastStop = (false, "1000");
     private int _kindsBeforeSize;   // what "Search for" was before a size forced Files Only
@@ -87,8 +87,8 @@ public sealed class SearchWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         UseLayoutRounding = true;
 
-        foreach (var s in new[] { "Files and Folders", "Files Only", "Folders Only" }) _kinds.Items.Add(s);
-        foreach (var s in new[] { "Visible Items Only", "Visible and Hidden Items", "Hidden Items Only" }) _hidden.Items.Add(s);
+        foreach (var s in new[] { "Files and folders", "Files only", "Folders only" }) _kinds.Items.Add(s);
+        foreach (var s in new[] { "Visible items only", "Visible and hidden items", "Hidden items only" }) _hidden.Items.Add(s);
         _kinds.SelectedIndex = 0;
         _hidden.SelectedIndex = 0;
         foreach (var d in new[] { _modFrom, _modTo, _creFrom, _creTo })
@@ -188,10 +188,10 @@ public sealed class SearchWindow : Window
         row++;
 
         // Dates
-        DateRow(grid, ref row, "Date Modified:", _modFrom, _modTo, 14);
-        DateRow(grid, ref row, "Date Created:", _creFrom, _creTo, 8);
+        DateRow(grid, ref row, "Date modified:", _modFrom, _modTo, 14);
+        DateRow(grid, ref row, "Date created:", _creFrom, _creTo, 8);
         // Size
-        foreach (var s in new[] { "Any Size", "At Least", "At Most", "Between" }) _sizeMode.Items.Add(s);
+        foreach (var s in new[] { "Any size", "At least", "At most", "Between" }) _sizeMode.Items.Add(s);
         foreach (var s in new[] { "KB", "MB", "GB" }) _sizeUnit.Items.Add(s);
         _sizeMode.SelectedIndex = 0;
         _sizeUnit.SelectedIndex = 1;
@@ -500,7 +500,7 @@ public sealed class SearchWindow : Window
         {
             if (!int.TryParse(_stopAfterCount.Text.Trim().Replace(" ", "").Replace(",", ""), out var n) || n < 1 || n > FileSearch.MaxResults)
             {
-                MessageBox.Show(this, $"Enter a whole number from 1 to {FileSearch.MaxResults:N0}, or uncheck Stop After Finding.", AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(this, $"Enter a whole number from 1 to {FileSearch.MaxResults:N0}, or uncheck Stop after finding.", AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Warning);
                 _stopAfterCount.Focus();
                 _stopAfterCount.SelectAll();
                 return;

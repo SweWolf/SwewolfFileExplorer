@@ -55,22 +55,22 @@
                 </ItemsPanelTemplate>
             </Menu.ItemsPanel>
             <MenuItem Header="_Tools">
-                <MenuItem Header="_Create Shortcut..." Click="MenuCreateShortcut_Click"/>
+                <MenuItem Header="_Create shortcut..." Click="MenuCreateShortcut_Click"/>
                 <MenuItem Header="_Settings" Click="MenuSettings_Click"/>
             </MenuItem>
 
             <!-- Workspace: folders the user saved by hand, opened again in tabs. -->
             <MenuItem x:Name="WorkspaceRootMenu" Header="_Workspace" SubmenuOpened="WorkspaceRoot_SubmenuOpened">
-                <MenuItem Header="_Save Current Tabs as Workspace..." Click="WorkspaceSave_Click"
+                <MenuItem Header="_Save current tabs as workspace..." Click="WorkspaceSave_Click"
                           ToolTip="Save the folders of the open tabs under a name"/>
                 <!-- Hidden for now (less clutter); the code is kept and may come back as a feature. A workspace file can
                      also be opened with the file as the program's command-line argument. -->
-                <MenuItem Header="Open Workspace from _File..." Click="WorkspaceOpenFile_Click" Visibility="Collapsed"
+                <MenuItem Header="Open workspace from _file..." Click="WorkspaceOpenFile_Click" Visibility="Collapsed"
                           ToolTip="Open a workspace file that is somewhere else, for example one you got from another computer"/>
                 <!-- Only there when a workspace was opened or saved in this run; its name is in the text (set in code). -->
-                <MenuItem x:Name="WorkspaceShortcutItem" Header="Create Shortcut to Workspace..." Click="WorkspaceShortcut_Click" Visibility="Collapsed"
+                <MenuItem x:Name="WorkspaceShortcutItem" Header="Create shortcut to workspace..." Click="WorkspaceShortcut_Click" Visibility="Collapsed"
                           ToolTip="Make a shortcut that starts this program and opens this workspace"/>
-                <MenuItem Header="Workspace _Manager" Click="WorkspaceManager_Click"
+                <MenuItem Header="Workspace _manager" Click="WorkspaceManager_Click"
                           ToolTip="Open, rename, delete or make a shortcut to a saved workspace"/>
                 <!-- The saved workspaces are listed below this line, directly (one click opens one); made in code when the menu opens. -->
                 <Separator/>
@@ -78,18 +78,18 @@
 
             <!-- Session: the open tabs, remembered all the time. -->
             <MenuItem x:Name="SessionRootMenu" Header="_Session" SubmenuOpened="SessionRoot_SubmenuOpened">
-                <MenuItem Header="_Start New Session..." Click="SessionStart_Click"
+                <MenuItem Header="_Start new session..." Click="SessionStart_Click"
                           ToolTip="Start remembering the open tabs, the folders and the selected files, under a name"/>
                 <!-- Hidden for now (less clutter); the code is kept and may come back as a feature. A session file can
                      also be opened with the file as the program's command-line argument. -->
-                <MenuItem Header="Open Session from _File..." Click="SessionOpenFile_Click" Visibility="Collapsed"
+                <MenuItem Header="Open session from _file..." Click="SessionOpenFile_Click" Visibility="Collapsed"
                           ToolTip="Open a session file that is somewhere else, for example one you got from another computer"/>
-                <MenuItem x:Name="SessionStopMenuItem" Header="S_top Session" Click="SessionStop_Click"
+                <MenuItem x:Name="SessionStopMenuItem" Header="S_top session" Click="SessionStop_Click"
                           ToolTip="Stop remembering the open tabs. The session file stays."/>
                 <!-- Only there while a session is on; its name is in the text (set in code). -->
-                <MenuItem x:Name="SessionShortcutItem" Header="Create Shortcut to Session..." Click="SessionShortcut_Click" Visibility="Collapsed"
+                <MenuItem x:Name="SessionShortcutItem" Header="Create shortcut to session..." Click="SessionShortcut_Click" Visibility="Collapsed"
                           ToolTip="Make a shortcut that starts this program and goes on with this session"/>
-                <MenuItem Header="Session _Manager" Click="SessionManager_Click"
+                <MenuItem Header="Session _manager" Click="SessionManager_Click"
                           ToolTip="Open, rename, delete or make a shortcut to a saved session"/>
                 <!-- The saved sessions are listed below this line, directly (one click opens one); made in code when the menu opens. -->
                 <Separator/>
@@ -98,14 +98,14 @@
             <MenuItem Header="_Help">
                 <MenuItem Header="SweWolf File Explorer _Help" InputGestureText="F1" Click="MenuHelp_Click"/>
                 <Separator/>
-                <MenuItem Header="Open _Log File"   Click="MenuOpenLogFile_Click"/>
-                <MenuItem Header="Open Log _Folder" Click="MenuOpenLogFolder_Click"/>
+                <MenuItem Header="Open _log file"   Click="MenuOpenLogFile_Click"/>
+                <MenuItem Header="Open log _folder" Click="MenuOpenLogFolder_Click"/>
                 <Separator/>
                 <MenuItem Header="_About" Click="MenuAbout_Click"/>
             </MenuItem>
 
             <!-- Only shown when the startup check (Settings > Updates) found a newer version; the text is set in code. -->
-            <MenuItem x:Name="NewVersionMenuItem" Header="New Version Available" Click="NewVersion_Click" Visibility="Collapsed"
+            <MenuItem x:Name="NewVersionMenuItem" Header="New version available" Click="NewVersion_Click" Visibility="Collapsed"
                       DockPanel.Dock="Right" Margin="0,0,8,0"
                       FontWeight="Bold" Foreground="{DynamicResource NewVersionBrush}" ToolTip="A newer version has been released. Click to open its page on GitHub."/>
 
@@ -117,7 +117,7 @@
             <StackPanel Orientation="Horizontal">
                 <!-- Only shown when the tabs do not fit (MainWindow.FitTabStrip) -->
                 <Button x:Name="TabScrollLeft" Content="&#x2039;" Click="TabScroll_Click" Tag="-1" Visibility="Collapsed"
-                        ToolTip="Scroll the Tabs to the Left" Margin="2,4,0,0" Padding="6,0,6,2" FontSize="18"
+                        ToolTip="Scroll the tabs to the left" Margin="2,4,0,0" Padding="6,0,6,2" FontSize="18"
                         Background="Transparent" BorderThickness="0" Focusable="False"/>
                 <ListBox x:Name="TabStrip"
                          Loaded="TabStrip_Loaded" PreviewMouseWheel="TabStrip_PreviewMouseWheel" SelectionChanged="TabStrip_SelectionChanged"
@@ -181,7 +181,7 @@
                                 <Button x:Name="CloseButton" DockPanel.Dock="Right" Content="&#x2715;" Margin="8,0,0,0" Padding="4,1" FontSize="10"
                                         Opacity="0.45"
                                         Background="Transparent" BorderThickness="0" Focusable="False"
-                                        ToolTip="Close Tab (Ctrl+W)"
+                                        ToolTip="Close tab (Ctrl+W)"
                                         Command="{Binding DataContext.CloseTabCommand,
                                                   RelativeSource={RelativeSource AncestorType=ListBox}}"
                                         CommandParameter="{Binding}"/>
@@ -202,7 +202,7 @@
                 </ListBox>
 
                 <Button x:Name="TabScrollRight" Content="&#x203A;" Click="TabScroll_Click" Tag="1" Visibility="Collapsed"
-                        ToolTip="Scroll the Tabs to the Right" Margin="0,4,0,0" Padding="6,0,6,2" FontSize="18"
+                        ToolTip="Scroll the tabs to the right" Margin="0,4,0,0" Padding="6,0,6,2" FontSize="18"
                         Background="Transparent" BorderThickness="0" Focusable="False"/>
 
                 <Button x:Name="NewTabButton" Content="+" Command="{Binding NewTabCommand}" ToolTip="New Tab (Ctrl+T). Right-click for your bookmarked folders"
@@ -211,7 +211,7 @@
                         Background="Transparent" BorderThickness="0" Focusable="False"/>
 
                 <Button x:Name="TabListButton" Content="&#xE70D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Click="TabList_Click" Visibility="Collapsed"
-                        ToolTip="List of All Tabs" Margin="0,4,4,0" Padding="8,4" FontSize="12"
+                        ToolTip="List of all tabs" Margin="0,4,4,0" Padding="8,4" FontSize="12"
                         Background="Transparent" BorderThickness="0" Focusable="False"/>
             </StackPanel>
         </Border>
@@ -302,12 +302,12 @@
                         Padding="6,4">
                     <Button.ContextMenu>
                         <ContextMenu Opened="GoMenu_Opened">
-                            <MenuItem x:Name="GoShowItemMenuItem" Header="Select This Item in Its Folder" Click="GoShowItem_Click" InputGestureText="Shift+Enter"
+                            <MenuItem x:Name="GoShowItemMenuItem" Header="Select this item in its folder" Click="GoShowItem_Click" InputGestureText="Shift+Enter"
                                       ToolTip="Open the folder of the file or folder in the address bar and select it there, without opening or playing it. A hidden item is shown too."/>
                             <Separator/>
-                            <MenuItem x:Name="GoSetRootMenuItem" Header="Set as Tree Root" Click="GoSetRoot_Click"
+                            <MenuItem x:Name="GoSetRootMenuItem" Header="Set as tree root" Click="GoSetRoot_Click"
                                       ToolTip="Make the folder in the address bar the top of the folder tree in this tab. Not remembered."/>
-                            <MenuItem x:Name="GoResetRootMenuItem" Header="Reset Tree Root" Click="GoResetRoot_Click"
+                            <MenuItem x:Name="GoResetRootMenuItem" Header="Reset tree root" Click="GoResetRoot_Click"
                                       ToolTip="Show the whole computer in the folder tree again"/>
                         </ContextMenu>
                     </Button.ContextMenu>
@@ -317,13 +317,13 @@
                 <Separator/>
 
                 <ToggleButton IsChecked="{Binding ShowTree}"
-                              ToolTip="Show the Folder Tree (F8)"
+                              ToolTip="Show the folder tree (F8)"
                               Padding="6,4">
                     <TextBlock Text="Tree" FontSize="12"/>
                 </ToggleButton>
 
                 <ToggleButton IsChecked="{Binding ShowFolders}"
-                              ToolTip="Show Folders in the List&#10;Right-click for more choices"
+                              ToolTip="Show folders in the list&#10;Right-click for more choices"
                               PreviewMouseRightButtonUp="FoldersButton_PreviewMouseRightButtonUp"
                               Padding="6,4">
                     <StackPanel Orientation="Horizontal">
@@ -334,7 +334,7 @@
 
                 <!-- Pressed = the extensions of known file types are shown (.txt, .jpg ...): Windows' "Hide extensions for known file types", the other way round -->
                 <ToggleButton IsChecked="{Binding ShowExtensions}"
-                              ToolTip="Show File Name Extensions (.txt, .jpg ...) of Known File Types&#10;Right-click for more choices"
+                              ToolTip="Show file name extensions (.txt, .jpg ...) of known file types&#10;Right-click for more choices"
                               PreviewMouseRightButtonUp="ExtButton_PreviewMouseRightButtonUp"
                               Padding="6,4">
                     <TextBlock Text=".ext" FontSize="12"/>
@@ -342,7 +342,7 @@
 
                 <!-- Sort: a menu with the columns and Ascending / Descending (the Icons view has no column headers to click). The arrow of the direction in use is lit. -->
                 <Button x:Name="SortButton" Click="SortButton_Click"
-                        ToolTip="Sort the List"
+                        ToolTip="Sort the list"
                         Padding="6,4">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock x:Name="SortUpArrow" Text="&#xE74A;" FontSize="12" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" VerticalAlignment="Center"/>
@@ -363,11 +363,11 @@
                 </ToggleButton>
 
                 <Button Command="{Binding NewFolderCommand}"
-                        ToolTip="New Folder (Ctrl+Shift+N)"
+                        ToolTip="New folder (Ctrl+Shift+N)"
                         Padding="6,4">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#x1F4C1;" FontSize="12" Margin="0,0,4,0"/>
-                        <TextBlock Text="New Folder" FontSize="12"/>
+                        <TextBlock Text="New folder" FontSize="12"/>
                     </StackPanel>
                 </Button>
 
@@ -375,7 +375,7 @@
 
                 <!-- Shows and hides the Play bar in the info panel (Ctrl+P): hidden when the program starts -->
                 <ToggleButton x:Name="PlayToggle" Click="PlayToggle_Click"
-                              ToolTip="Show the Play Bar: Continuous Play and Other Play Modes (Ctrl+P)"
+                              ToolTip="Show the play bar: continuous play and other play modes (Ctrl+P)"
                               Padding="6,4">
                     <StackPanel Orientation="Horizontal">
                         <Path Data="M0,0 L9.5,5.5 L0,11 Z" Width="9.5" Height="11" Stretch="Fill" SnapsToDevicePixels="True" VerticalAlignment="Center" Margin="0,0,5,0"
@@ -386,7 +386,7 @@
 
                 <!-- A bar above the list where the names can be filtered: only what contains the typed letters is listed -->
                 <ToggleButton x:Name="FilterToggle" Click="FilterToggle_Click"
-                              ToolTip="Filter the List by Name (Ctrl+F)"
+                              ToolTip="Filter the list by name (Ctrl+F)"
                               Padding="6,4">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#x1F50D;" FontSize="12" Margin="0,0,4,0"/>
@@ -396,7 +396,7 @@
 
                 <!-- Opens the Search window; OK there opens a new tab with the results (Ctrl+Shift+F) -->
                 <Button x:Name="SearchButton" Click="SearchButton_Click"
-                        ToolTip="Search for Files and Folders in Folders and Drives (Ctrl+Shift+F)"
+                        ToolTip="Search for files and folders in folders and drives (Ctrl+Shift+F)"
                         Padding="6,4">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE721;" FontSize="12" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,0,4,0" VerticalAlignment="Center"/>
@@ -406,7 +406,7 @@
 
                 <!-- Only while an audio CD is shown: rips the selected tracks (all when none is selected) to MP3, FLAC or M4A files. The symbol is a disc, drawn here. -->
                 <Button x:Name="RipButton" Click="RipButton_Click" Visibility="Collapsed"
-                        ToolTip="Rip the Selected Tracks (All Tracks if None Is Selected) of the Audio CD to Music Files"
+                        ToolTip="Rip the selected tracks (all tracks if none is selected) of the audio CD to music files"
                         Padding="6,4">
                     <StackPanel Orientation="Horizontal">
                         <Path Width="14" Height="14" Stretch="Uniform" SnapsToDevicePixels="True" VerticalAlignment="Center" Margin="0,0,5,0"
@@ -426,7 +426,7 @@
 
                 <!-- "..." as in Windows Explorer: Select All, Select None, Invert Selection (menu made in code) -->
                 <Button x:Name="MoreButton" Click="MoreButton_Click"
-                        ToolTip="More Options: Select All, Select None, Invert Selection"
+                        ToolTip="More options: select all, select none, invert selection"
                         Padding="6,4">
                     <TextBlock Text="&#xE712;" FontSize="12" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" VerticalAlignment="Center"/>
                 </Button>
@@ -460,13 +460,13 @@
                         </Grid.ColumnDefinitions>
 
                         <WrapPanel Grid.Column="0" VerticalAlignment="Center">
-                            <TextBlock Text="Sort By" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Sort by" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center"/>
                             <ComboBox Width="136" Margin="0,1,4,1" FontSize="12"
                                       ToolTip="Sort the subfolders of the current folder by"
                                       SelectedIndex="{Binding TreeSortIndex}">
                                 <ComboBoxItem Content="Name"/>
-                                <ComboBoxItem Content="Date Created"/>
-                                <ComboBoxItem Content="Date Modified"/>
+                                <ComboBoxItem Content="Date created"/>
+                                <ComboBoxItem Content="Date modified"/>
                             </ComboBox>
                             <!-- One square button: the filled triangle (the same character as in the list's column headers) shows the present direction. -->
                             <Button Width="32" Height="32" Margin="0,1,0,1" Padding="0" Click="TreeSortDirection_Click">
@@ -515,14 +515,14 @@
                                   Width="16" Height="16" Stretch="Uniform" SnapsToDevicePixels="True"/>
                         </ToggleButton>
                         <Button Width="28" Height="28" Margin="4,1,0,0" Padding="0" Click="FindFolderButton_Click"
-                                ToolTip="Find a Folder by Name">
+                                ToolTip="Find a folder by name">
                             <TextBlock Text="&#xE721;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Button>
 
                         <!-- Flat, and red under the mouse: a close button, as in Windows. -->
                         <Button Command="{Binding ToggleTreeCommand}"
-                                ToolTip="Hide the Folder Tree (F8)"
+                                ToolTip="Hide the folder tree (F8)"
                                 Padding="8,3" Margin="4,1,0,0" VerticalAlignment="Top" Focusable="False">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
@@ -579,19 +579,19 @@
                     <Grid Background="Transparent">
                         <Grid.ContextMenu>
                             <ContextMenu Opened="FolderPictureMenu_Opened">
-                                <MenuItem x:Name="FolderPicChooseItem" Header="Choose Folder Picture..." Click="FolderPictureChoose_Click"
+                                <MenuItem x:Name="FolderPicChooseItem" Header="Choose folder picture..." Click="FolderPictureChoose_Click"
                                           ToolTip="Pick a picture file for this folder (it is remembered in the library; no file is made or changed)"/>
-                                <MenuItem x:Name="FolderPicScrapeItem" Header="Scrape for Pictures..." Click="FolderPictureScrape_Click"
+                                <MenuItem x:Name="FolderPicScrapeItem" Header="Scrape for pictures..." Click="FolderPictureScrape_Click"
                                           ToolTip="Look for all the pictures the online sources have for this album folder and choose one"/>
-                                <MenuItem x:Name="FolderPicNoneItem" Header="No Folder Picture" Click="FolderPictureNone_Click"
+                                <MenuItem x:Name="FolderPicNoneItem" Header="No folder picture" Click="FolderPictureNone_Click"
                                           ToolTip="Show no picture for this folder"/>
-                                <MenuItem x:Name="FolderPicAutoItem" Header="Use Automatic Folder Picture" Click="FolderPictureAuto_Click"
+                                <MenuItem x:Name="FolderPicAutoItem" Header="Use automatic folder picture" Click="FolderPictureAuto_Click"
                                           ToolTip="Forget the choice: the program looks for a picture itself again"/>
                                 <Separator x:Name="FolderPicCoversSeparator"/>
-                                <MenuItem x:Name="FolderPicCoversItem" IsCheckable="True" Header="Look Up Covers Online for This Folder" Click="FolderPictureCoversOnline_Click"
+                                <MenuItem x:Name="FolderPicCoversItem" IsCheckable="True" Header="Look up covers online for this folder" Click="FolderPictureCoversOnline_Click"
                                           ToolTip="Look up missing album covers on the internet for the music in this folder and its subfolders.&#10;Uncheck it to stop that here. Scrape for Pictures still works."/>
                                 <Separator x:Name="FolderPicLookUpSeparator" Visibility="Collapsed"/>
-                                <MenuItem x:Name="FolderPicLookUpItem" Header="Look Up This Disc Again" Click="FolderPictureLookUp_Click" Visibility="Collapsed"
+                                <MenuItem x:Name="FolderPicLookUpItem" Header="Look up this disc again" Click="FolderPictureLookUp_Click" Visibility="Collapsed"
                                           ToolTip="Ask MusicBrainz again for the titles and the cover of this audio CD. What is new replaces what is kept on this computer."/>
                             </ContextMenu>
                         </Grid.ContextMenu>
@@ -601,7 +601,7 @@
                                MouseLeftButtonDown="FolderPicture_MouseLeftButtonDown"/>
                         <!-- The "x" that hides the picture (red under the mouse, as the one above the tree); the button in the status line brings it back -->
                         <Button Command="{Binding HideFolderPictureCommand}"
-                                ToolTip="Hide the Folder Picture (the button in the status line shows it again)"
+                                ToolTip="Hide the folder picture (the button in the status line shows it again)"
                                 Padding="8,3" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-2,-2,0" Focusable="False">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
@@ -658,7 +658,7 @@
                     <StackPanel Orientation="Horizontal">
                         <!-- Only while the folder picture is hidden: brings it back. A small picture (frame, hill, sun) says what it is. -->
                         <Button Command="{Binding ShowFolderPictureCommand}" Focusable="False" Padding="3" Margin="0,0,8,0" VerticalAlignment="Center"
-                                ToolTip="Show the Folder Picture">
+                                ToolTip="Show the folder picture">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="Visibility" Value="Visible"/>
@@ -729,8 +729,8 @@
                     <TreeView.ContextMenu>
                         <ContextMenu x:Name="TreeContextMenu" Opened="TreeContextMenu_Opened" Closed="TreeContextMenu_Closed">
                             <MenuItem Header="Open"            Click="TreeCtxOpen_Click"/>
-                            <MenuItem Header="Open in New Tab" Click="TreeCtxOpenInNewTab_Click"/>
-                            <MenuItem Header="Find Folder" Click="TreeCtxFindFolder_Click"
+                            <MenuItem Header="Open in new tab" Click="TreeCtxOpenInNewTab_Click"/>
+                            <MenuItem Header="Find folder" Click="TreeCtxFindFolder_Click"
                                       ToolTip="Find a folder by name below this folder"/>
                             <MenuItem Header="Open in Windows Explorer" Click="TreeCtxExplorer_Click"
                                       ToolTip="Open this folder in Windows' own File Explorer"/>
@@ -738,9 +738,9 @@
                                       ToolTip="Right-click to edit this menu"/>
                             <MenuItem Header="Add to Bookmarks" Click="TreeCtxBookmark_Click" InputGestureText="Ctrl+D"
                                       ToolTip="Keep a shortcut to this folder in the Bookmarks at the top of the tree"/>
-                            <MenuItem Header="Set as Tree Root" Click="TreeCtxSetRoot_Click"
+                            <MenuItem Header="Set as tree root" Click="TreeCtxSetRoot_Click"
                                       ToolTip="Make this folder the top of the folder tree in this tab. Not remembered."/>
-                            <MenuItem Header="Reset Tree Root" Click="TreeCtxResetRoot_Click"
+                            <MenuItem Header="Reset tree root" Click="TreeCtxResetRoot_Click"
                                       ToolTip="Show the whole computer in the folder tree again"/>
                             <!-- Send to VirusTotal: only for a packed file or playlist node, a group of its own -->
                             <Separator x:Name="TreeVirusTotalSeparator" Visibility="Collapsed"/>
@@ -751,34 +751,34 @@
                             <MenuItem Header="Copy"            Click="TreeCtxCopy_Click"  InputGestureText="Ctrl+C"/>
                             <MenuItem Header="Paste"           Click="TreeCtxPaste_Click" InputGestureText="Ctrl+V"
                                       ToolTip="Paste into this folder"/>
-                            <MenuItem Header="Copy as Path"    Click="TreeCtxCopyPath_Click" InputGestureText="Ctrl+Shift+C"
+                            <MenuItem Header="Copy as path"    Click="TreeCtxCopyPath_Click" InputGestureText="Ctrl+Shift+C"
                                       ToolTip="Copy the full path of this folder as text, in quotes"/>
-                            <MenuItem Header="Move/Copy to Folder..." Click="TreeCtxMoveCopyTo_Click" InputGestureText="Ctrl+M"
+                            <MenuItem Header="Move/Copy to folder..." Click="TreeCtxMoveCopyTo_Click" InputGestureText="Ctrl+M"
                                       ToolTip="Move or copy this folder to a folder you choose"/>
-                            <MenuItem Header="Create Shortcut..." Click="TreeCtxCreateShortcut_Click"
+                            <MenuItem Header="Create shortcut..." Click="TreeCtxCreateShortcut_Click"
                                       ToolTip="Make a shortcut to this folder in a folder you choose"/>
-                            <MenuItem Header="Create Playlist..." Click="TreeCtxCreatePlaylist_Click"
+                            <MenuItem Header="Create playlist..." Click="TreeCtxCreatePlaylist_Click"
                                       ToolTip="Make an M3U playlist in this folder, with all the files or none to start with"/>
-                            <MenuItem x:Name="TreeMirrorItem" Header="Mirror to Folder..." Click="TreeCtxMirror_Click"
+                            <MenuItem x:Name="TreeMirrorItem" Header="Mirror to folder..." Click="TreeCtxMirror_Click"
                                       ToolTip="Copy the files of this web folder to a folder on a drive or a network share"/>
                             <Separator/>
                             <MenuItem Header="Delete"          Click="TreeCtxDelete_Click" InputGestureText="Del"/>
                             <MenuItem Header="Rename..."       Click="TreeCtxRename_Click" InputGestureText="F2"/>
                             <Separator/>
-                            <MenuItem Header="Mark as Read"    Click="TreeCtxMarkRead_Click"
+                            <MenuItem Header="Mark as read"    Click="TreeCtxMarkRead_Click"
                                       ToolTip="Remember that every file in this folder and in all folders below it has been opened"/>
-                            <MenuItem Header="Mark as Unread"  Click="TreeCtxMarkUnread_Click"
+                            <MenuItem Header="Mark as unread"  Click="TreeCtxMarkUnread_Click"
                                       ToolTip="Forget that anything in this folder and in all folders below it has been opened"/>
-                            <MenuItem Header="Jump to Last Opened File" Click="TreeCtxJumpLast_Click"
+                            <MenuItem Header="Jump to last opened file" Click="TreeCtxJumpLast_Click"
                                       ToolTip="Go to this folder and select the file that was opened last in it"/>
                             <Separator/>
                             <MenuItem Header="Rating..."       Click="TreeCtxRating_Click"      InputGestureText="Ctrl+R"
                                       ToolTip="Your rating of this folder, 1 to 10. Leave it empty to remove it."/>
                             <MenuItem Header="Expectation..."  Click="TreeCtxExpectation_Click" InputGestureText="Ctrl+E"
                                       ToolTip="How good you expect this folder to be, 1 to 10 (decimals allowed). Leave it empty to remove it."/>
-                            <MenuItem Header="Set Tags..."     Click="TreeCtxTags_Click"
+                            <MenuItem Header="Set tags..."     Click="TreeCtxTags_Click"
                                       ToolTip="The tags of this folder, kept in its desktop.ini like Windows' Tags property. Leave it empty to remove them."/>
-                            <MenuItem x:Name="TreeCoversOnlineItem" IsCheckable="True" Header="Look Up Covers Online for This Folder" Click="TreeCtxCoversOnline_Click"
+                            <MenuItem x:Name="TreeCoversOnlineItem" IsCheckable="True" Header="Look up covers online for this folder" Click="TreeCtxCoversOnline_Click"
                                       ToolTip="Look up missing album covers on the internet for the music in this folder and its subfolders.&#10;Uncheck it to stop that here. Scrape for Pictures still works."/>
                             <!-- Open a terminal in this folder: which of the three are shown is set in Settings; one that is not
                                  installed is never shown. The icons are set in code. -->
@@ -790,18 +790,18 @@
                             <MenuItem x:Name="TreeCommandItem"    Header="Open in Command Prompt"  Tag="CommandPrompt"   Click="TreeCtxTerminal_Click" PreviewMouseRightButtonUp="TreeCtxTerminal_RightClick"
                                       ToolTip="Right-click to open it as the administrator"/>
                             <Separator/>
-                            <MenuItem Header="New Folder"      Click="TreeCtxNewFolder_Click" InputGestureText="Ctrl+Shift+N"
+                            <MenuItem Header="New folder"      Click="TreeCtxNewFolder_Click" InputGestureText="Ctrl+Shift+N"
                                       ToolTip="Make a new folder inside this folder"/>
-                            <MenuItem Header="New Text Document..." Click="TreeCtxNewTextDocument_Click"
+                            <MenuItem Header="New text document..." Click="TreeCtxNewTextDocument_Click"
                                       ToolTip="Make an empty text file (.txt) in this folder. Cancel makes no file."/>
-                            <MenuItem Header="New File from Clipboard" Click="TreeCtxNewFileFromClipboard_Click"
+                            <MenuItem Header="New file from clipboard" Click="TreeCtxNewFileFromClipboard_Click"
                                       ToolTip="Make a text file (.txt) of the text on the clipboard, or a picture file (.png) of the picture on it, in this folder. Cancel throws the file away."/>
                             <Separator/>
                             <MenuItem x:Name="TreeFileInfoItem" Header="File Info Viewer" Click="TreeCtxFileInfo_Click" Visibility="Collapsed"
                                       ToolTip="Show everything about this file in File Info Viewer"/>
                             <MenuItem x:Name="TreeDriveDataItem" Click="TreeCtxDriveData_Click" Visibility="Collapsed"/>
                             <MenuItem x:Name="TreeCleanUpItem" Click="TreeCtxCleanUp_Click" Visibility="Collapsed"/>
-                            <MenuItem x:Name="TreeLookUpDiscItem" Header="Look Up This Disc Again" Click="TreeCtxLookUpDisc_Click" Visibility="Collapsed"
+                            <MenuItem x:Name="TreeLookUpDiscItem" Header="Look up this disc again" Click="TreeCtxLookUpDisc_Click" Visibility="Collapsed"
                                       ToolTip="Ask MusicBrainz again for the titles and the cover of this audio CD. What is new replaces what is kept on this computer."/>
                             <Separator x:Name="TreeCleanUpSeparator" Visibility="Collapsed"/>
                             <MenuItem x:Name="TreeEjectItem" Header="Eject" Click="TreeCtxEject_Click" Visibility="Collapsed"
@@ -809,7 +809,7 @@
                             <Separator x:Name="TreeEjectSeparator" Visibility="Collapsed"/>
                             <MenuItem Header="Properties"      Click="TreeCtxProperties_Click" InputGestureText="Alt+Enter"/>
                             <Separator/>
-                            <MenuItem Header="More Options"    Click="TreeCtxMoreOptions_Click"
+                            <MenuItem Header="More options"    Click="TreeCtxMoreOptions_Click"
                                       ToolTip="The full Windows menu of this folder, with the add-ons. Shift + right-click opens it at once."/>
                         </ContextMenu>
                     </TreeView.ContextMenu>
@@ -817,7 +817,7 @@
                     <TreeView.Resources>
                         <HierarchicalDataTemplate DataType="{x:Type vm:TreeItemViewModel}"
                                                   ItemsSource="{Binding Children}">
-                            <!-- The outline of the folder a right-click menu is open on (Settings > Folder Tree: only when a right-click does not select it) -->
+                            <!-- The outline of the folder a right-click menu is open on (Settings > Folder tree: only when a right-click does not select it) -->
                             <Border BorderThickness="1" CornerRadius="2">
                                 <Border.Style>
                                     <Style TargetType="Border">
@@ -898,7 +898,7 @@
                 <DockPanel LastChildFill="True">
                     <Button x:Name="SearchCancelButton" DockPanel.Dock="Right" Content="Stop" FontSize="12" Padding="14,2" Margin="12,0,0,0"
                             ToolTip="Stop looking. What was found so far stays in the list." Click="SearchCancel_Click"/>
-                    <Button x:Name="SearchAgainButton" DockPanel.Dock="Right" Content="New Search..." FontSize="12" Padding="14,2" Margin="12,0,0,0"
+                    <Button x:Name="SearchAgainButton" DockPanel.Dock="Right" Content="New search..." FontSize="12" Padding="14,2" Margin="12,0,0,0"
                             ToolTip="Search again (Ctrl+Shift+F); the results open in another tab" Click="SearchButton_Click"/>
                     <TextBlock x:Name="SearchStatusText" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"/>
                 </DockPanel>
@@ -910,7 +910,7 @@
                     <TextBlock Text="Filter:" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="12"/>
                     <!-- Flat, and red under the mouse: a close button, as everywhere else. It hides the bar; Clear empties the fields. -->
                     <Button x:Name="FilterCloseButton" DockPanel.Dock="Right" TabIndex="8" Padding="8,3" Margin="10,0,0,0" Focusable="False"
-                            ToolTip="Close the Filter Bar (Ctrl+F)" Click="FilterClose_Click">
+                            ToolTip="Close the filter bar (Ctrl+F)" Click="FilterClose_Click">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
                                 <Border x:Name="Box" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
@@ -943,11 +943,11 @@
                     <ComboBox x:Name="RatingModeBox" DockPanel.Dock="Right" TabIndex="4" Width="120" FontSize="12" Margin="6,0,0,0" SelectedIndex="0"
                               ToolTip="Show only the items with a certain rating. Items with no rating are hidden by At Least, Exactly and At Most."
                               SelectionChanged="RatingFilter_Changed">
-                        <ComboBoxItem Content="Any Rating"/>
-                        <ComboBoxItem Content="At Least"/>
+                        <ComboBoxItem Content="Any rating"/>
+                        <ComboBoxItem Content="At least"/>
                         <ComboBoxItem Content="Exactly"/>
-                        <ComboBoxItem Content="At Most"/>
-                        <ComboBoxItem Content="Unrated Only"/>
+                        <ComboBoxItem Content="At most"/>
+                        <ComboBoxItem Content="Unrated only"/>
                     </ComboBox>
                     <TextBlock Text="Rating:" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="24,0,0,0" FontSize="12"/>
                     <!-- The date filter: between the name box and the rating. The date picker is only shown when a comparison is chosen. -->
@@ -963,9 +963,9 @@
                     <ComboBox x:Name="DateModeBox" DockPanel.Dock="Right" TabIndex="1" Width="120" FontSize="12" Margin="6,0,0,0" SelectedIndex="0"
                               ToolTip="Show only the items modified later or earlier than a date and time. An item modified at exactly that minute is included."
                               SelectionChanged="DateFilter_Changed">
-                        <ComboBoxItem Content="Any Date"/>
-                        <ComboBoxItem Content="Later Than"/>
-                        <ComboBoxItem Content="Earlier Than"/>
+                        <ComboBoxItem Content="Any date"/>
+                        <ComboBoxItem Content="Later than"/>
+                        <ComboBoxItem Content="Earlier than"/>
                     </ComboBox>
                     <TextBlock Text="Modified:" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="24,0,0,0" FontSize="12"/>
                     <CheckBox x:Name="FilterApproxBox" DockPanel.Dock="Right" TabIndex="7" Content="&#x2248;" FontSize="14" MinWidth="0" Margin="6,0,0,0" VerticalAlignment="Center"
@@ -1011,8 +1011,8 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
                         <GridViewColumn Header="Type" Width="130" DisplayMemberBinding="{Binding TypeName}"/>
-                        <GridViewColumn Header="File System" Width="110" DisplayMemberBinding="{Binding FileSystem}"/>
-                        <GridViewColumn Header="Total Size" Width="110">
+                        <GridViewColumn Header="File system" Width="110" DisplayMemberBinding="{Binding FileSystem}"/>
+                        <GridViewColumn Header="Total size" Width="110">
                             <GridViewColumn.HeaderTemplate>
                                 <DataTemplate><TextBlock Text="{Binding}" HorizontalAlignment="Right" TextAlignment="Right"/></DataTemplate>
                             </GridViewColumn.HeaderTemplate>
@@ -1020,7 +1020,7 @@
                                 <DataTemplate><TextBlock Text="{Binding TotalText}" TextAlignment="Right" Margin="0,0,11,0"/></DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="Free Space" Width="110">
+                        <GridViewColumn Header="Free space" Width="110">
                             <GridViewColumn.HeaderTemplate>
                                 <DataTemplate><TextBlock Text="{Binding}" HorizontalAlignment="Right" TextAlignment="Right"/></DataTemplate>
                             </GridViewColumn.HeaderTemplate>
@@ -1028,7 +1028,7 @@
                                 <DataTemplate><TextBlock Text="{Binding FreeText}" TextAlignment="Right" Margin="0,0,11,0"/></DataTemplate>
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
-                        <GridViewColumn Header="Tracking Data Location" Width="180" DisplayMemberBinding="{Binding TrackingText}"/>
+                        <GridViewColumn Header="Tracking data location" Width="180" DisplayMemberBinding="{Binding TrackingText}"/>
                     </GridView>
                 </ListView.View>
             </ListView>
@@ -1153,17 +1153,17 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
-                        <GridViewColumn Header="Date Modified" Width="150" x:Name="DateColumn"
+                        <GridViewColumn Header="Date modified" Width="150" x:Name="DateColumn"
                                         DisplayMemberBinding="{Binding DateModified, Converter={StaticResource DateTimeConverter}}"/>
 
                         <GridViewColumn Header="Location" Width="260" x:Name="LocationColumn"
                                         DisplayMemberBinding="{Binding Location}"/>
 
-                        <GridViewColumn Header="Date Created" Width="150" x:Name="CreatedColumn"
+                        <GridViewColumn Header="Date created" Width="150" x:Name="CreatedColumn"
                                         DisplayMemberBinding="{Binding DateCreated, Converter={StaticResource DateTimeConverter}}"/>
 
                         <!-- The EXIF date inside a picture (when the camera took it); read in the background with the other file facts. Hidden until chosen. -->
-                        <GridViewColumn Header="Date Taken" Width="150" x:Name="DateTakenColumn"
+                        <GridViewColumn Header="Date taken" Width="150" x:Name="DateTakenColumn"
                                         DisplayMemberBinding="{Binding DateTakenText}"/>
 
                         <GridViewColumn Header="Type" Width="130" x:Name="TypeColumn"
@@ -1214,20 +1214,20 @@
                         <GridViewColumn Header="Bitrate" Width="100" x:Name="BitrateColumn"
                                         DisplayMemberBinding="{Binding BitrateText}"/>
 
-                        <GridViewColumn Header="Video Bitrate" Width="110" x:Name="VideoBitrateColumn"
+                        <GridViewColumn Header="Video bitrate" Width="110" x:Name="VideoBitrateColumn"
                                         DisplayMemberBinding="{Binding VideoBitrateText}"/>
 
-                        <GridViewColumn Header="Audio Bitrate" Width="110" x:Name="AudioBitrateColumn"
+                        <GridViewColumn Header="Audio bitrate" Width="110" x:Name="AudioBitrateColumn"
                                         DisplayMemberBinding="{Binding AudioBitrateText}"/>
 
                         <GridViewColumn Header="Dimensions" Width="110" x:Name="DimensionsColumn"
                                         DisplayMemberBinding="{Binding DimensionsText}"/>
 
                         <!-- Of programs and libraries (exe, dll ...), from their version information, as in Explorer's Details. -->
-                        <GridViewColumn Header="Product Name" Width="150" x:Name="ProductNameColumn"
+                        <GridViewColumn Header="Product name" Width="150" x:Name="ProductNameColumn"
                                         DisplayMemberBinding="{Binding ProductName}"/>
 
-                        <GridViewColumn Header="Product Version" Width="120" x:Name="ProductVersionColumn"
+                        <GridViewColumn Header="Product version" Width="120" x:Name="ProductVersionColumn"
                                         DisplayMemberBinding="{Binding ProductVersion}"/>
 
                         <!-- The year of a video, from its .nfo file. Hidden until chosen. -->
@@ -1254,15 +1254,15 @@
                         <MenuItem Header="Edit" Click="CtxEdit_Click"/>
                         <MenuItem x:Name="ListEditInPlayerItem" Header="Edit with SweWolf Media Player" Click="CtxEditInPlayer_Click" Visibility="Collapsed"
                                   ToolTip="Open this video or music file in SweWolf Media Player's edit mode"/>
-                        <MenuItem Header="Open With..." Click="CtxOpenWith_Click"/>
-                        <MenuItem Header="Open in New Tab" Click="CtxOpenInNewTab_Click"/>
-                        <MenuItem x:Name="CtxOpenLocation" Header="Open File Location" Click="CtxOpenLocation_Click" Visibility="Collapsed"
+                        <MenuItem Header="Open with..." Click="CtxOpenWith_Click"/>
+                        <MenuItem Header="Open in new tab" Click="CtxOpenInNewTab_Click"/>
+                        <MenuItem x:Name="CtxOpenLocation" Header="Open file location" Click="CtxOpenLocation_Click" Visibility="Collapsed"
                                   ToolTip="Search results only: show this item in its own folder, in a new tab"/>
                         <MenuItem Header="Open in Windows Explorer" Click="CtxExplorer_Click"
                                   ToolTip="Open this folder in Windows' own File Explorer (a selected file is shown selected in its folder)"/>
                         <MenuItem Header="Send to"    x:Name="SendToMenu" PreviewMouseRightButtonUp="SendToMenu_RightClick"
                                   ToolTip="Right-click to edit this menu"/>
-                        <MenuItem Header="Mount Disc Image" x:Name="CtxMountItem" Click="CtxMount_Click" Visibility="Collapsed"
+                        <MenuItem Header="Mount disc image" x:Name="CtxMountItem" Click="CtxMount_Click" Visibility="Collapsed"
                                   ToolTip="Mount: the disc image (.iso) becomes a read-only DVD drive with a drive letter of its own, and opens in a new tab. Eject: take that drive away again."/>
                         <MenuItem Header="Add to Bookmarks" Click="CtxBookmark_Click" InputGestureText="Ctrl+D"
                                   ToolTip="Keep a shortcut to the selected folders and files (or to this folder) in the Bookmarks at the top of the tree"/>
@@ -1274,29 +1274,29 @@
                         <MenuItem Header="Cut"        Click="CtxCut_Click"       InputGestureText="Ctrl+X"/>
                         <MenuItem Header="Copy"       Click="CtxCopy_Click"      InputGestureText="Ctrl+C"/>
                         <MenuItem Header="Paste"      Click="CtxPaste_Click"     InputGestureText="Ctrl+V"/>
-                        <MenuItem Header="Copy as Path" Click="CtxCopyPath_Click" InputGestureText="Ctrl+Shift+C"
+                        <MenuItem Header="Copy as path" Click="CtxCopyPath_Click" InputGestureText="Ctrl+Shift+C"
                                   ToolTip="Copy the full path of the selected items as text, each in quotes"/>
-                        <MenuItem Header="Move/Copy to Folder..." Click="CtxMoveCopyTo_Click" InputGestureText="Ctrl+M"
+                        <MenuItem Header="Move/Copy to folder..." Click="CtxMoveCopyTo_Click" InputGestureText="Ctrl+M"
                                   ToolTip="Move or copy the selected items to a folder you choose"/>
-                        <MenuItem Header="Create Shortcut..." Click="CtxCreateShortcut_Click"
+                        <MenuItem Header="Create shortcut..." Click="CtxCreateShortcut_Click"
                                   ToolTip="Make a shortcut to the selected items in a folder you choose"/>
-                        <MenuItem Header="Create Playlist..." Click="CtxCreatePlaylist_Click"
+                        <MenuItem Header="Create playlist..." Click="CtxCreatePlaylist_Click"
                                   ToolTip="Make an M3U playlist in this folder, with all the files, the selected files or none to start with"/>
-                        <MenuItem x:Name="ListMirrorItem" Header="Mirror to Folder..." Click="CtxMirror_Click"
+                        <MenuItem x:Name="ListMirrorItem" Header="Mirror to folder..." Click="CtxMirror_Click"
                                   ToolTip="Copy the files of this web folder to a folder on a drive or a network share"/>
                         <Separator/>
                         <MenuItem Header="Delete"     Click="CtxDelete_Click"    InputGestureText="Del"/>
                         <MenuItem Header="Rename..."  Click="CtxRename_Click"    InputGestureText="F2"/>
-                        <MenuItem Header="Rename All Selected Music Files and Video Files Using Smart Rename" Click="CtxSmartRenameAll_Click"
+                        <MenuItem Header="Rename all selected music files and video files using smart rename" Click="CtxSmartRenameAll_Click"
                                   ToolTip="Every selected music file and video file gets the name that Rename suggests with Use Smart Name (Artist - Title, Title (Year), Title - s01e02). Asks first, and can be undone until another folder is shown."/>
                         <MenuItem Header="Hide" x:Name="CtxHideItem" Click="CtxHide_Click"
                                   ToolTip="Hide: give the selected files and folders the Hidden attribute, so the list no longer shows them (the hidden-items line under the list shows them again). Unhide: take the attribute away again. Both can be undone with Ctrl+Z."/>
                         <Separator/>
-                        <MenuItem Header="Mark as Read"   Click="CtxMarkRead_Click"
+                        <MenuItem Header="Mark as read"   Click="CtxMarkRead_Click"
                                   ToolTip="Remember that the selected files have been opened"/>
-                        <MenuItem Header="Mark as Unread" Click="CtxMarkUnread_Click"
+                        <MenuItem Header="Mark as unread" Click="CtxMarkUnread_Click"
                                   ToolTip="Forget that the selected files have been opened"/>
-                        <MenuItem Header="Jump to Last Opened File" Click="CtxJumpLast_Click"
+                        <MenuItem Header="Jump to last opened file" Click="CtxJumpLast_Click"
                                   ToolTip="Select the file that was opened last in this folder"/>
                         <Separator/>
                         <MenuItem Header="Rating..."      Click="CtxRating_Click"      InputGestureText="Ctrl+R"
@@ -1312,22 +1312,22 @@
                         <MenuItem x:Name="ListCommandItem"    Header="Open in Command Prompt"  Tag="CommandPrompt"   Click="CtxTerminal_Click" PreviewMouseRightButtonUp="CtxTerminal_RightClick"
                                   ToolTip="Right-click to open it as the administrator"/>
                         <Separator/>
-                        <MenuItem Header="New Folder" Click="CtxNewFolder_Click" InputGestureText="Ctrl+Shift+N"/>
-                        <MenuItem Header="New Text Document..." Click="CtxNewTextDocument_Click"
+                        <MenuItem Header="New folder" Click="CtxNewFolder_Click" InputGestureText="Ctrl+Shift+N"/>
+                        <MenuItem Header="New text document..." Click="CtxNewTextDocument_Click"
                                   ToolTip="Make an empty text file (.txt) in this folder. Cancel makes no file."/>
-                        <MenuItem Header="New File from Clipboard" Click="CtxNewFileFromClipboard_Click"
+                        <MenuItem Header="New file from clipboard" Click="CtxNewFileFromClipboard_Click"
                                   ToolTip="Make a text file (.txt) of the text on the clipboard, or a picture file (.png) of the picture on it. You can change the name; Cancel throws the file away."/>
                         <Separator/>
                         <MenuItem x:Name="ListFileInfoItem" Header="File Info Viewer" Click="CtxFileInfo_Click" Visibility="Collapsed"
                                   ToolTip="Show everything about the selected file in File Info Viewer"/>
-                        <MenuItem Header="Look Up This Disc Again" Click="CtxLookUpDisc_Click"
+                        <MenuItem Header="Look up this disc again" Click="CtxLookUpDisc_Click"
                                   ToolTip="Ask MusicBrainz again for the titles and the cover of this audio CD. What is new replaces what is kept on this computer."/>
                         <Separator/>
                         <MenuItem Header="Eject" Click="CtxEject_Click" ToolTip="Eject the disc from this drive."/>
                         <Separator/>
                         <MenuItem Header="Properties" Click="CtxProperties_Click" InputGestureText="Alt+Enter"/>
                         <Separator/>
-                        <MenuItem Header="More Options" Click="CtxMoreOptions_Click"
+                        <MenuItem Header="More options" Click="CtxMoreOptions_Click"
                                   ToolTip="The full Windows menu of the selected items (or of this folder when nothing is selected), with 7-Zip and the other add-ons. Shift + right-click opens it at once."/>
                     </ContextMenu>
                 </ListView.ContextMenu>
@@ -1404,14 +1404,14 @@
                                   ContextMenuOpening="PlotArea_ContextMenuOpening">
                                 <Grid.ContextMenu>
                                     <ContextMenu>
-                                        <MenuItem Header="Edit Plot..." Click="PlotEdit_Click"
+                                        <MenuItem Header="Edit plot..." Click="PlotEdit_Click"
                                                   ToolTip="Change the plot of this file, which is kept in its .nfo file (a double-click does the same)"/>
-                                        <MenuItem x:Name="PlotEditNfoItem" Header="View/Edit NFO File" Click="PlotEditNfo_Click" Visibility="Collapsed"
+                                        <MenuItem x:Name="PlotEditNfoItem" Header="View/Edit NFO file" Click="PlotEditNfo_Click" Visibility="Collapsed"
                                                   ToolTip="Open the .nfo file of this video or music file in the text editor"/>
-                                        <MenuItem x:Name="PlotViewNfoPageItem" Header="View NFO File as a Web Page" Click="PlotViewNfoPage_Click" Visibility="Collapsed"
+                                        <MenuItem x:Name="PlotViewNfoPageItem" Header="View NFO file as a web page" Click="PlotViewNfoPage_Click" Visibility="Collapsed"
                                                   ToolTip="Show the details of the .nfo file as a web page in your browser, with links for the trailer, IMDb and other addresses. The .nfo file is not changed."/>
                                         <Separator/>
-                                        <MenuItem Header="Download NFO File..." Click="PlotDownloadNfo_Click"
+                                        <MenuItem Header="Download NFO file..." Click="PlotDownloadNfo_Click"
                                                   ToolTip="Look up this movie or TV show on The Movie Database and save its details as a hidden .nfo file (needs a free TMDB API key in Tools > Settings > Scrapers)"/>
                                     </ContextMenu>
                                 </Grid.ContextMenu>
@@ -1444,22 +1444,22 @@
                                         <ContextMenu>
                                             <MenuItem Header="Copy" InputGestureText="Ctrl+C" Click="AiCopySelected_Click"
                                                       ToolTip="Copies all the text when nothing is selected"/>
-                                            <MenuItem Header="Copy All Text" Click="AiCopyAll_Click"/>
+                                            <MenuItem Header="Copy all text" Click="AiCopyAll_Click"/>
                                             <Separator/>
-                                            <MenuItem Header="Select All Files with This Prompt" Click="AiSelectSamePrompt_Click"
+                                            <MenuItem Header="Select all files with this prompt" Click="AiSelectSamePrompt_Click"
                                                       ToolTip="Selects the files of the same type in this folder whose prompt has the same letters (spaces, punctuation and case are ignored)"/>
                                         </ContextMenu>
                                     </TextBox.ContextMenu>
                                 </TextBox>
 
-                                <TextBlock Grid.Column="2" FontSize="12" FontWeight="Bold" Text="Negative Prompt" Margin="0,0,0,2"/>
+                                <TextBlock Grid.Column="2" FontSize="12" FontWeight="Bold" Text="Negative prompt" Margin="0,0,0,2"/>
                                 <TextBox x:Name="AiNegativeBox" Grid.Column="2" Grid.Row="1" IsReadOnly="True" TextWrapping="Wrap" FontSize="13"
                                          VerticalScrollBarVisibility="Auto" Background="Transparent" Padding="2" BorderThickness="0" PreviewKeyDown="AiTextBox_PreviewKeyDown">
                                     <TextBox.ContextMenu>
                                         <ContextMenu>
                                             <MenuItem Header="Copy" InputGestureText="Ctrl+C" Click="AiCopySelected_Click"
                                                       ToolTip="Copies all the text when nothing is selected"/>
-                                            <MenuItem Header="Copy All Text" Click="AiCopyAll_Click"/>
+                                            <MenuItem Header="Copy all text" Click="AiCopyAll_Click"/>
                                         </ContextMenu>
                                     </TextBox.ContextMenu>
                                 </TextBox>
@@ -1528,7 +1528,7 @@
                                 </TextBox>
 
                                 <!-- Audio Source: the page of a music file (the WOAS tag of an MP3, or the song id in a Suno WAV's comment; AudioSourceReader). -->
-                                <TextBlock x:Name="AudioSourceLabel" Grid.Row="5" Grid.Column="0" FontSize="12" FontWeight="Bold" Text="Audio Source"
+                                <TextBlock x:Name="AudioSourceLabel" Grid.Row="5" Grid.Column="0" FontSize="12" FontWeight="Bold" Text="Audio source"
                                            VerticalAlignment="Top" Margin="0,5,10,0" Visibility="Collapsed"/>
                                 <TextBox x:Name="AudioSourceBox" Grid.Row="5" Grid.Column="1" IsReadOnly="True" TextWrapping="NoWrap" FontSize="13"
                                          Height="26" VerticalAlignment="Top" VerticalContentAlignment="Top" Visibility="Collapsed"
@@ -1554,7 +1554,7 @@
                                         <MenuItem Header="Show on HERE WeGo" Tag="here" Click="GpsSite_Click"/>
                                         <MenuItem Header="Show on MapQuest" Tag="mapquest" Click="GpsSite_Click"/>
                                         <Separator/>
-                                        <MenuItem Header="Copy Coordinates" Click="GpsCopy_Click"/>
+                                        <MenuItem Header="Copy coordinates" Click="GpsCopy_Click"/>
                                     </ContextMenu>
                                 </Border.ContextMenu>
                                 <TextBlock Text="&#xE707;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="26"
@@ -1569,19 +1569,19 @@
                                     ContextMenuOpening="PreviewBox_ContextMenuOpening">
                                 <Border.ContextMenu>
                                     <ContextMenu>
-                                        <MenuItem x:Name="PreviewCopyTextItem" Header="Copy Contents" Click="PreviewCopyText_Click"
+                                        <MenuItem x:Name="PreviewCopyTextItem" Header="Copy contents" Click="PreviewCopyText_Click"
                                                   ToolTip="Copy the whole text of this file to the clipboard (the text, not the file)"/>
-                                        <MenuItem x:Name="PreviewChooseItem" Header="Choose Preview Picture..." Click="PreviewChoose_Click"/>
-                                        <MenuItem x:Name="PreviewScrapeItem" Header="Scrape for Pictures..." Click="PreviewScrape_Click"
+                                        <MenuItem x:Name="PreviewChooseItem" Header="Choose preview picture..." Click="PreviewChoose_Click"/>
+                                        <MenuItem x:Name="PreviewScrapeItem" Header="Scrape for pictures..." Click="PreviewScrape_Click"
                                                   ToolTip="Look for all the pictures the online sources have for this song (its single and its album) and choose one"/>
-                                        <MenuItem x:Name="PreviewNoneItem"   Header="No Preview Picture"        Click="PreviewNone_Click"/>
-                                        <MenuItem x:Name="PreviewAutoItem"   Header="Use Automatic Preview Picture" Click="PreviewAuto_Click"/>
+                                        <MenuItem x:Name="PreviewNoneItem"   Header="No preview picture"        Click="PreviewNone_Click"/>
+                                        <MenuItem x:Name="PreviewAutoItem"   Header="Use automatic preview picture" Click="PreviewAuto_Click"/>
                                         <Separator x:Name="PreviewSaveSeparator"/>
-                                        <MenuItem x:Name="PreviewSaveItem"   Header="Save Preview Picture As..." Click="PreviewSave_Click"/>
+                                        <MenuItem x:Name="PreviewSaveItem"   Header="Save preview picture as..." Click="PreviewSave_Click"/>
                                         <Separator x:Name="FolderPictureSeparator"/>
-                                        <MenuItem x:Name="FolderPictureSetItem"  Header="Set as Folder Picture" Click="FolderPictureSet_Click"
+                                        <MenuItem x:Name="FolderPictureSetItem"  Header="Set as folder picture" Click="FolderPictureSet_Click"
                                                   ToolTip="Show this picture under the folder tree for this folder. Only its name is kept in the library; no file is made."/>
-                                        <MenuItem x:Name="FolderPictureAutoItem" Header="Use Automatic Folder Picture" Click="FolderPictureAuto_Click"
+                                        <MenuItem x:Name="FolderPictureAutoItem" Header="Use automatic folder picture" Click="FolderPictureAuto_Click"
                                                   ToolTip="Forget the chosen picture of this folder: the program looks for one itself again"/>
                                     </ContextMenu>
                                 </Border.ContextMenu>
@@ -1594,13 +1594,13 @@
                                                TextWrapping="NoWrap" TextTrimming="None" Margin="3,2,0,0" IsHitTestVisible="False"/>
                                     <!-- Shown instead of the picture for a video or music file that has none (or is set to none),
                                          so the user sees where to right-click -->
-                                    <TextBlock x:Name="PreviewEmptyText" Text="No Preview Picture" Visibility="Collapsed"
+                                    <TextBlock x:Name="PreviewEmptyText" Text="No preview picture" Visibility="Collapsed"
                                                FontSize="12" TextWrapping="Wrap" TextAlignment="Center"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"
                                                Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                                                IsHitTestVisible="False"/>
                                     <!-- Shown while the preview of the selected item is being read (after a short delay) -->
-                                    <TextBlock x:Name="PreviewLoadingText" Text="Loading Preview Picture..." Visibility="Collapsed"
+                                    <TextBlock x:Name="PreviewLoadingText" Text="Loading preview picture..." Visibility="Collapsed"
                                                FontSize="12" TextWrapping="Wrap" TextAlignment="Center"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"
                                                Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
@@ -1611,7 +1611,7 @@
                         <!-- The "x" far right, beyond the seed: hides the whole panel under the info line (the preview picture, the details, the
                              plot ...). A small button at the right end of the info line brings it back (as for the folder picture under the tree). -->
                         <Button x:Name="InfoCloseButton" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Right" Focusable="False" Padding="6,2" Margin="8,0,0,0"
-                                ToolTip="Hide the Details Pane (a button at the right end of the line above shows it again)" Click="InfoClose_Click">
+                                ToolTip="Hide the details pane (a button at the right end of the line above shows it again)" Click="InfoClose_Click">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
                                     <Border x:Name="Box" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
@@ -1688,16 +1688,16 @@
 
                         <!-- The playlist buttons: only while a playlist is shown (MainWindow.Playlist.cs) -->
                         <StackPanel x:Name="PlaylistBar" Orientation="Horizontal" Margin="130,0,0,0" VerticalAlignment="Top" Visibility="Collapsed">
-                            <Button x:Name="PlaylistAddButton" Content="Add Files..." Height="20" MinHeight="0" Padding="9,0" FontSize="12" Margin="0,0,6,0"
+                            <Button x:Name="PlaylistAddButton" Content="Add files..." Height="20" MinHeight="0" Padding="9,0" FontSize="12" Margin="0,0,6,0"
                                     Click="PlaylistAdd_Click"
                                     ToolTip="Add files to the playlist, after the selected one. Copying files and pasting them here (Ctrl+V) does the same."/>
                             <Button x:Name="PlaylistUpButton" Content="&#x25B2;" FontFamily="Segoe UI Symbol" Height="20" MinHeight="0" MinWidth="30" Padding="6,0" FontSize="11" Margin="0,0,3,0"
-                                    Click="PlaylistUp_Click" ToolTip="Move Up (the selected files one place up in the playlist)"/>
+                                    Click="PlaylistUp_Click" ToolTip="Move up (the selected files one place up in the playlist)"/>
                             <Button x:Name="PlaylistDownButton" Content="&#x25BC;" FontFamily="Segoe UI Symbol" Height="20" MinHeight="0" MinWidth="30" Padding="6,0" FontSize="11" Margin="0,0,12,0"
-                                    Click="PlaylistDown_Click" ToolTip="Move Down (the selected files one place down in the playlist)"/>
-                            <Button x:Name="PlaylistSaveButton" Content="Save Playlist" Height="20" MinHeight="0" Padding="9,0" FontSize="12" Margin="0,0,6,0"
+                                    Click="PlaylistDown_Click" ToolTip="Move down (the selected files one place down in the playlist)"/>
+                            <Button x:Name="PlaylistSaveButton" Content="Save playlist" Height="20" MinHeight="0" Padding="9,0" FontSize="12" Margin="0,0,6,0"
                                     Click="PlaylistSave_Click" ToolTip="Save the playlist (Ctrl+S)"/>
-                            <Button x:Name="PlaylistSaveAsButton" Content="Save Playlist As..." Height="20" MinHeight="0" Padding="9,0" FontSize="12" Margin="0,0,0,0"
+                            <Button x:Name="PlaylistSaveAsButton" Content="Save playlist as..." Height="20" MinHeight="0" Padding="9,0" FontSize="12" Margin="0,0,0,0"
                                     Click="PlaylistSaveAs_Click" ToolTip="Save the playlist as another file"/>
                         </StackPanel>
                     </StackPanel>
@@ -1706,22 +1706,22 @@
                     <StackPanel x:Name="ScrollButtons" Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,2,0">
                         <Button x:Name="NewFileButton" Content="N" FontWeight="Bold" FontSize="12" Height="20" MinHeight="0" MinWidth="34" Padding="6,0" Margin="0,0,3,0"
                                 Focusable="False" Click="NewFile_Click"
-                                ToolTip="Go to the Next New File (the unread file created right after the newest file you have already read)"/>
+                                ToolTip="Go to the next new file (the unread file created right after the newest file you have already read)"/>
                         <Button x:Name="JumpLastButton" Content="J" FontWeight="Bold" FontSize="12" Height="20" MinHeight="0" MinWidth="34" Padding="6,0" Margin="0,0,20,0"
-                                Focusable="False" Click="JumpLastButton_Click" ToolTip="Jump to Last Opened File"/>
+                                Focusable="False" Click="JumpLastButton_Click" ToolTip="Jump to last opened file"/>
                         <Button x:Name="ScrollTopButton" Height="20" MinHeight="0" MinWidth="34" Padding="6,0" Margin="0,0,3,0"
-                                Focusable="False" Click="ScrollTop_Click" ToolTip="Scroll the List to the Top">
+                                Focusable="False" Click="ScrollTop_Click" ToolTip="Scroll the list to the top">
                             <Path Width="10" Height="10" Stretch="Fill" Data="M0,0 H10 V1.5 H0 Z M5,3.5 L10,10 H0 Z"
                                   Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                         </Button>
                         <Button x:Name="ScrollBottomButton" Height="20" MinHeight="0" MinWidth="34" Padding="6,0"
-                                Focusable="False" Click="ScrollBottom_Click" ToolTip="Scroll the List to the Bottom">
+                                Focusable="False" Click="ScrollBottom_Click" ToolTip="Scroll the list to the bottom">
                             <Path Width="10" Height="10" Stretch="Fill" Data="M0,8.5 H10 V10 H0 Z M0,0 H10 L5,6.5 Z"
                                   Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                         </Button>
                     </StackPanel>
 
-                    <!-- Cut, Copy, Paste, Rename and Delete as small icon buttons, centered in the info line (Settings > General > File Buttons) -->
+                    <!-- Cut, Copy, Paste, Rename and Delete as small icon buttons, centered in the info line (Settings > General > File buttons) -->
                     <StackPanel x:Name="FileButtons" Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top">
                         <Button Content="&#xE8C6;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" Height="20" MinHeight="0" MinWidth="30" Padding="6,0" Margin="0,0,3,0"
                                 Focusable="False" Command="{Binding CutCommand}" ToolTip="Cut (Ctrl+X)"/>
@@ -1739,7 +1739,7 @@
                          above the preview picture; wraps onto a second line in a narrow window. Phase 1 plays pictures (see docs/slideshow-and-play-modes-plan.md). -->
                     <!-- Only there while the panel under this line is hidden: shows it again -->
                     <Button x:Name="InfoPanelShowButton" HorizontalAlignment="Right" VerticalAlignment="Center" Focusable="False" Padding="6,2" Margin="0,0,2,0"
-                            Visibility="Collapsed" ToolTip="Show the Details Pane under This Line (the preview picture and the details)" Click="InfoPanelShow_Click">
+                            Visibility="Collapsed" ToolTip="Show the details pane under this line (the preview picture and the details)" Click="InfoPanelShow_Click">
                         <TextBlock Text="&#xE946;" FontSize="13" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"/>
                     </Button>
 
@@ -1748,7 +1748,7 @@
                         <!-- The "x" at the far right (the first right-docked item is the outermost): hides the Play bar, like the toolbar's Play
                              button and Ctrl+P. Red under the mouse, as the other close buttons. -->
                         <Button x:Name="PlayBarCloseButton" DockPanel.Dock="Right" VerticalAlignment="Center" Focusable="False" Padding="6,2" Margin="8,0,0,0"
-                                ToolTip="Hide the Play Bar (the Play button in the toolbar or Ctrl+P shows it again)" Click="PlayBarClose_Click">
+                                ToolTip="Hide the play bar (the Play button in the toolbar or Ctrl+P shows it again)" Click="PlayBarClose_Click">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
                                     <Border x:Name="Box" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
@@ -1781,40 +1781,40 @@
                                 <Path Data="M0,0 H11 V11 H0 Z" Width="11" Height="11" Stretch="Fill" SnapsToDevicePixels="True"
                                       Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                             </Button>
-                            <Button x:Name="PlayPreviousButton" Click="PlayPrevious_Click" ToolTip="Previous File" Padding="12,0" Height="{Binding ActualHeight, ElementName=PlayButton}" Margin="0,2,4,2">
+                            <Button x:Name="PlayPreviousButton" Click="PlayPrevious_Click" ToolTip="Previous file" Padding="12,0" Height="{Binding ActualHeight, ElementName=PlayButton}" Margin="0,2,4,2">
                                 <Path Data="M0,0 H2.5 V12 H0 Z M2.5,6 L13,0 V12 Z" Width="13" Height="12" Stretch="Fill" SnapsToDevicePixels="True"
                                       Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                             </Button>
-                            <Button x:Name="PlayNextButton" Click="PlayNext_Click" ToolTip="Next File" Padding="12,0" Height="{Binding ActualHeight, ElementName=PlayButton}" Margin="0,2,0,2">
+                            <Button x:Name="PlayNextButton" Click="PlayNext_Click" ToolTip="Next file" Padding="12,0" Height="{Binding ActualHeight, ElementName=PlayButton}" Margin="0,2,0,2">
                                 <Path Data="M10.5,0 H13 V12 H10.5 Z M10.5,6 L0,0 V12 Z" Width="13" Height="12" Stretch="Fill" SnapsToDevicePixels="True"
                                       Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                             </Button>
 
-                            <TextBlock Text="Play Mode" FontSize="12" Margin="12,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Play mode" FontSize="12" Margin="12,0,6,0" VerticalAlignment="Center"/>
                             <ComboBox x:Name="PlayModeBox" Width="146" FontSize="12" Margin="0,2,0,2" SelectionChanged="PlaySetting_Changed"
                                       ToolTip="Continuous Play (Slide Show): the next file comes by itself.&#10;&#10;Single Play: the file opens and stays.&#10;&#10;Repeat: the same music or video plays again and again.&#10;&#10;Demo Play: each music or video file plays for the time below, from 1 minute in.&#10;&#10;Intro Play: the same, from the start.&#10;&#10;Random Order: Play puts the files in a random order and plays them from the top.">
-                                <ComboBoxItem Content="Continuous Play"/>
-                                <ComboBoxItem Content="Single Play"/>
+                                <ComboBoxItem Content="Continuous play"/>
+                                <ComboBoxItem Content="Single play"/>
                                 <ComboBoxItem Content="Repeat"/>
-                                <ComboBoxItem Content="Demo Play"/>
-                                <ComboBoxItem Content="Intro Play"/>
-                                <ComboBoxItem Content="Random Order"/>
+                                <ComboBoxItem Content="Demo play"/>
+                                <ComboBoxItem Content="Intro play"/>
+                                <ComboBoxItem Content="Random order"/>
                             </ComboBox>
 
-                            <TextBlock Text="Time per File (s)" FontSize="12" Margin="12,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Time per file (s)" FontSize="12" Margin="12,0,6,0" VerticalAlignment="Center"/>
                             <TextBox x:Name="PlaySecondsBox" Width="80" MinWidth="80" FontSize="12" Margin="0,2,0,2" MaxLength="4" TextAlignment="Right"
                                      PreviewTextInput="PlayNumber_PreviewTextInput" LostFocus="PlayNumber_LostFocus"
                                      ToolTip="How many seconds each picture stays in a slide show, and how long each music or video file plays in Demo Play and Intro Play (10 if this is not a positive number)"/>
 
-                            <TextBlock Text="End of List Action" FontSize="12" Margin="12,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="End of list action" FontSize="12" Margin="12,0,6,0" VerticalAlignment="Center"/>
                             <ComboBox x:Name="PlayEndBox" Width="160" FontSize="12" Margin="0,2,0,2" SelectionChanged="PlaySetting_Changed"
                                       ToolTip="What a slide show does after the last picture">
-                                <ComboBoxItem Content="Go to Next Folder"/>
-                                <ComboBoxItem Content="Start from Beginning"/>
+                                <ComboBoxItem Content="Go to next folder"/>
+                                <ComboBoxItem Content="Start from beginning"/>
                                 <ComboBoxItem Content="Close"/>
                             </ComboBox>
 
-                            <CheckBox x:Name="PlayAskBox" Content="Ask First" FontSize="12" Margin="10,0,0,0" VerticalAlignment="Center"
+                            <CheckBox x:Name="PlayAskBox" Content="Ask first" FontSize="12" Margin="10,0,0,0" VerticalAlignment="Center"
                                       Checked="PlaySetting_Changed" Unchecked="PlaySetting_Changed"
                                       ToolTip="Ask at the end of the list what to do. The action above is taken by itself when the time-out is over."/>
                             <TextBlock Text="Time-out (s)" FontSize="12" Margin="10,0,6,0" VerticalAlignment="Center"/>

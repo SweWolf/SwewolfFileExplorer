@@ -1,7 +1,7 @@
 <Window x:Class="SwewolfFileExplorer.Views.PictureViewerWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Picture Viewer"
+        Title="Picture viewer"
         Icon="pack://application:,,,/Resourses/fluent_file_explorer.ico"
         Background="Black"
         WindowStyle="None"
@@ -25,23 +25,23 @@
             <ContextMenu Opened="Menu_Opened" Closed="Menu_Closed">
                 <MenuItem Header="Close" InputGestureText="Esc" Click="MenuClose_Click"/>
                 <Separator/>
-                <MenuItem Header="Rotate Clockwise" InputGestureText="Ctrl+K" Click="MenuRotateClockwise_Click"/>
-                <MenuItem Header="Rotate Counterclockwise" InputGestureText="Ctrl+L" Click="MenuRotateCounterclockwise_Click"/>
+                <MenuItem Header="Rotate clockwise" InputGestureText="Ctrl+K" Click="MenuRotateClockwise_Click"/>
+                <MenuItem Header="Rotate counterclockwise" InputGestureText="Ctrl+L" Click="MenuRotateCounterclockwise_Click"/>
                 <Separator/>
-                <MenuItem Header="Toggle Fullscreen" InputGestureText="F11" Click="MenuFullscreen_Click"/>
-                <MenuItem Header="Normal Size" InputGestureText="Numpad /" Click="MenuNormalSize_Click"/>
+                <MenuItem Header="Toggle fullscreen" InputGestureText="F11" Click="MenuFullscreen_Click"/>
+                <MenuItem Header="Normal size" InputGestureText="Numpad /" Click="MenuNormalSize_Click"/>
                 <MenuItem Header="Stretch" InputGestureText="Numpad *" Click="MenuStretch_Click"/>
                 <Separator/>
-                <MenuItem x:Name="NewestMenuItem" Header="Show Newest Picture Automatically" IsCheckable="True" Click="MenuNewest_Click"/>
-                <MenuItem x:Name="HostUrlMenuItem" Header="Show Host URL" IsCheckable="True" Click="MenuHostUrl_Click"/>
+                <MenuItem x:Name="NewestMenuItem" Header="Show newest picture automatically" IsCheckable="True" Click="MenuNewest_Click"/>
+                <MenuItem x:Name="HostUrlMenuItem" Header="Show host URL" IsCheckable="True" Click="MenuHostUrl_Click"/>
                 <Separator/>
-                <MenuItem x:Name="RatingModeMenuItem" Header="Rating Mode" InputGestureText="Shift+R" IsCheckable="True" Click="MenuRatingMode_Click"/>
+                <MenuItem x:Name="RatingModeMenuItem" Header="Rating mode" InputGestureText="Shift+R" IsCheckable="True" Click="MenuRatingMode_Click"/>
                 <MenuItem Header="Rating..." InputGestureText="R" Click="MenuRating_Click"/>
                 <Separator/>
                 <MenuItem Header="Copy" InputGestureText="Ctrl+C" Click="MenuCopy_Click" ToolTip="Copy the picture to the clipboard"/>
-                <MenuItem Header="Move/Copy to Folder..." InputGestureText="M" Click="MenuMoveCopy_Click"/>
-                <MenuItem Header="Move to Trash Folder" InputGestureText="T" Click="MenuTrash_Click"/>
-                <MenuItem x:Name="UndoTrashMenuItem" Header="Take Back from Trash Folder" InputGestureText="Ctrl+Z" Click="MenuUndoTrash_Click"/>
+                <MenuItem Header="Move/Copy to folder..." InputGestureText="M" Click="MenuMoveCopy_Click"/>
+                <MenuItem Header="Move to trash folder" InputGestureText="T" Click="MenuTrash_Click"/>
+                <MenuItem x:Name="UndoTrashMenuItem" Header="Take back from trash folder" InputGestureText="Ctrl+Z" Click="MenuUndoTrash_Click"/>
                 <Separator/>
                 <MenuItem Header="Delete" InputGestureText="Del" Click="MenuDelete_Click"/>
             </ContextMenu>

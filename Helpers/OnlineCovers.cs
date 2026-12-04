@@ -11,7 +11,7 @@ namespace SwewolfFileExplorer.Helpers;
 /// Album covers from the internet for ordinary music files (mp3, flac ...) that have no picture inside them and no Folder.jpg beside them
 /// (plan: D:\Dev\dev-notes\FileExplorer-online-album-covers-plan.md; the pattern is <see cref="CdDiscInfo"/>'s).
 ///
-/// Sources, in the order of Settings > Scrapers > Album Covers (default: Cover Art Archive, iTunes, Discogs):
+/// Sources, in the order of Settings > Scrapers > Album covers (default: Cover Art Archive, iTunes, Discogs):
 ///   caa      MusicBrainz finds the release (an exact one when the file has a MUSICBRAINZ_ALBUMID tag, else a search by artist and album),
 ///            the Cover Art Archive has the picture. No key.
 ///   itunes   Apple's iTunes Search API (artworkUrl100 with the size changed to 1000x1000). No key.
@@ -191,7 +191,7 @@ public static partial class OnlineCovers
     }
 
     /// <summary>
-    /// The lookup of the song's own single (Settings > Scrapers > Album Covers > Covers of Singles), or null when it does not apply:
+    /// The lookup of the song's own single (Settings > Scrapers > Album covers > Covers of Singles), or null when it does not apply:
     /// 0 never; 1 for every song with an artist and a title; 2 only when the song's folder is not one album (<see cref="QueryForFolder"/> gives null).
     /// Compilations (Various Artists) are skipped: the track artist is not known here.
     /// </summary>

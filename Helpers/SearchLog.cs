@@ -7,7 +7,7 @@ namespace SwewolfFileExplorer.Helpers;
 /// search.log (Settings > Troubleshooting > Log Searches, off by default): what the last search did, folder by folder, to find out why a
 /// search is slow. The file is made new for every search (it can be several MB for a big drive): what was asked, one line per folder
 /// ("milliseconds&lt;TAB&gt;entries&lt;TAB&gt;path", in the order the folders were finished), then the 25 slowest folders and the totals.
-/// Find it with Help > Open Log Folder. Never throws: a log must not stop a search.
+/// Find it with Help > Open log folder. Never throws: a log must not stop a search.
 /// </summary>
 internal sealed class SearchLog : IDisposable
 {

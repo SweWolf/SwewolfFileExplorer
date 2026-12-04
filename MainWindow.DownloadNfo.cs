@@ -25,7 +25,7 @@ public partial class MainWindow
         if (Tmdb.GetApiKey() == null)
         {
             if (MessageBox.Show(this, "Downloading an NFO file needs your own free TMDB API key." + Environment.NewLine + Environment.NewLine
-                    + "Do you want to open Tools > Settings > Scrapers to add it?", "Download NFO File", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                    + "Do you want to open Tools > Settings > Scrapers to add it?", "Download NFO file", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 MenuSettings_Click(this, new RoutedEventArgs());
             return;
         }
@@ -44,16 +44,16 @@ public partial class MainWindow
         if (ask.ImdbId != null)
         {
             // An IMDb ID: TMDB finds the movie or TV show that has it.
-            var found = WaitWindow.Run(this, "Download NFO File", "Looking up the IMDb ID on The Movie Database...", ask.ImdbId, async ct =>
+            var found = WaitWindow.Run(this, "Download NFO file", "Looking up the IMDb ID on The Movie Database...", ask.ImdbId, async ct =>
             {
                 try { return new NfoOutcome(null, null, new List<Tmdb.Result?> { await Tmdb.FindByImdbAsync(ask.ImdbId, ask.Kind, ct) }.OfType<Tmdb.Result>().ToList()); }
                 catch (InvalidOperationException ex) { return new NfoOutcome(ex.Message, null, null); }
             });
             if (found == null) return;   // canceled
-            if (found.Error != null) { MessageBox.Show(this, found.Error, "Download NFO File", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+            if (found.Error != null) { MessageBox.Show(this, found.Error, "Download NFO file", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
             if (found.Hits!.Count == 0)
             {
-                MessageBox.Show(this, $"TMDB does not know the IMDb ID {ask.ImdbId}.", "Download NFO File", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(this, $"TMDB does not know the IMDb ID {ask.ImdbId}.", "Download NFO file", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             chosen = found.Hits[0];
@@ -66,7 +66,7 @@ public partial class MainWindow
         else
         {
             // 1. Search.
-            var search = WaitWindow.Run(this, "Download NFO File", "Searching The Movie Database...", ask.ShowName, async ct =>
+            var search = WaitWindow.Run(this, "Download NFO file", "Searching The Movie Database...", ask.ShowName, async ct =>
             {
                 try
                 {
@@ -76,13 +76,13 @@ public partial class MainWindow
                 catch (InvalidOperationException ex) { return new NfoOutcome(ex.Message, null, null); }
             });
             if (search == null) return;   // canceled
-            if (search.Error != null) { MessageBox.Show(this, search.Error, "Download NFO File", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+            if (search.Error != null) { MessageBox.Show(this, search.Error, "Download NFO file", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
 
             var hits = search.Hits!;
             if (hits.Count == 0)
             {
                 MessageBox.Show(this, $"TMDB found nothing for \"{ask.ShowName}\"{(ask.Year.Length > 0 ? $" ({ask.Year})" : "")}." + Environment.NewLine
-                    + "Try another spelling, no year, or the other type.", "Download NFO File", MessageBoxButton.OK, MessageBoxImage.Information);
+                    + "Try another spelling, no year, or the other type.", "Download NFO file", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -102,11 +102,11 @@ public partial class MainWindow
         if (folder) { target = System.IO.Path.Combine(path, chosen.IsTv ? "tvshow.nfo" : "movie.nfo"); exists = File.Exists(target); }
         else target = NfoWriter.TargetFile(path, out exists);
         if (exists && MessageBox.Show(this, $"\"{System.IO.Path.GetFileName(target)}\" already exists. Do you want to replace it?",
-                "Download NFO File", MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.Cancel) != MessageBoxResult.OK) return;
+                "Download NFO file", MessageBoxButton.OKCancel, MessageBoxImage.Question, MessageBoxResult.Cancel) != MessageBoxResult.OK) return;
 
         // 3. Details and save.
         var episode = chosen.IsTv && !folder ? Tmdb.EpisodeOf(System.IO.Path.GetFileNameWithoutExtension(path)) : null;
-        var built = WaitWindow.Run(this, "Download NFO File", "Getting the details from The Movie Database...", chosen.Title, async ct =>
+        var built = WaitWindow.Run(this, "Download NFO file", "Getting the details from The Movie Database...", chosen.Title, async ct =>
         {
             try { return new NfoOutcome(null, await Tmdb.BuildNfoAsync(chosen, episode, ct), null); }
             catch (InvalidOperationException ex) { return new NfoOutcome(ex.Message, null, null); }
@@ -114,10 +114,10 @@ public partial class MainWindow
         if (built == null) return;
         if (built.Error != null && byId && built.Error.StartsWith("TMDB has no entry"))
             built = new NfoOutcome($"TMDB has no {(chosen.IsTv ? "TV show" : "movie")} with the ID {chosen.Id}. Movies and TV shows have separate numbers: check the type too.", null, null);
-        if (built.Error != null) { MessageBox.Show(this, built.Error, "Download NFO File", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        if (built.Error != null) { MessageBox.Show(this, built.Error, "Download NFO file", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
 
         try { Tmdb.WriteNfo(target, built.Xml!, replace: exists); }
-        catch (InvalidOperationException ex) { MessageBox.Show(this, ex.Message, "Download NFO File", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        catch (InvalidOperationException ex) { MessageBox.Show(this, ex.Message, "Download NFO file", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
 
         // A folder (a TV show) also gets its poster, as a hidden poster.jpg in it: the picture under the tree shows it.
         string? posterProblem = null;
@@ -138,7 +138,7 @@ public partial class MainWindow
         if (folder) VM.RefreshFolderPicture();
         FlashTitle($"{BaseTitle} - Saved {System.IO.Path.GetFileName(target)}");
         if (posterProblem != null)
-            MessageBox.Show(this, $"\"{System.IO.Path.GetFileName(target)}\" was saved, but the poster was not: {posterProblem}", "Download NFO File", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, $"\"{System.IO.Path.GetFileName(target)}\" was saved, but the poster was not: {posterProblem}", "Download NFO file", MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 
     /// <summary>
@@ -160,15 +160,15 @@ public partial class MainWindow
         if (items.Count == 0)
         {
             MessageBox.Show(this, "There is nothing to look up: everything of that kind in this folder has an .nfo file already.",
-                            "Download NFO Files", MessageBoxButton.OK, MessageBoxImage.Information);
+                            "Download NFO files", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
-        var outcome = WaitWindow.RunWithProgress(this, "Download NFO Files", "Looking up on The Movie Database...", items.Count, "items",
+        var outcome = WaitWindow.RunWithProgress(this, "Download NFO files", "Looking up on The Movie Database...", items.Count, "items",
             (ct, progress, _) => TmdbBatch.RunAsync(items, kind, includeAdult, progress, ct));
         if (outcome == null)
         {
-            MessageBox.Show(this, "The lookup stopped unexpectedly.", "Download NFO Files", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, "The lookup stopped unexpectedly.", "Download NFO files", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
@@ -181,7 +181,7 @@ public partial class MainWindow
         UpdateInfoPanel();
         if (outcome.Posters > 0) VM.RefreshFolderPicture();
 
-        MessageBox.Show(this, TmdbBatch.SummaryText(outcome, items.Count), "Download NFO Files", MessageBoxButton.OK,
+        MessageBox.Show(this, TmdbBatch.SummaryText(outcome, items.Count), "Download NFO files", MessageBoxButton.OK,
                         outcome.Fatal != null ? MessageBoxImage.Warning : MessageBoxImage.Information);
     }
 }

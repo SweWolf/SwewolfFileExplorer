@@ -38,7 +38,7 @@ public partial class PictureViewerWindow : Window
     private LoadedPicture? _picture;
     private int _loadVersion;                // a picture loads in the background: only the last one asked for is shown
     private double _zoom = 1;                // on top of the size that fits the window
-    private bool _normalSize;                // "Normal Size": fit the window, but never enlarge past 100 %
+    private bool _normalSize;                // "Normal size": fit the window, but never enlarge past 100 %
     private int _quarterTurns;               // rotation clockwise; a JPEG or PNG on the disk can be saved (SaveRotation)
     private double _offsetX, _offsetY;       // panning, in device-independent pixels
 
@@ -315,7 +315,7 @@ public partial class PictureViewerWindow : Window
     /// <summary>The title is not visible in full screen, but shows in the taskbar and when the window is not full screen.</summary>
     private void UpdateTitle()
     {
-        if (_picture == null) { Title = "Picture Viewer"; return; }
+        if (_picture == null) { Title = "Picture viewer"; return; }
 
         string size = $"{_picture.Width}x{_picture.Height} pixels";
         long percent = (long)Math.Round(CurrentScale * 100);
@@ -503,7 +503,7 @@ public partial class PictureViewerWindow : Window
         {
             if (IsPlaylist)
             {
-                var ask = new ChoiceDialog("This is the last picture in the playlist.", new[] { "Start from Beginning", "Close" },
+                var ask = new ChoiceDialog("This is the last picture in the playlist.", new[] { "Start from beginning", "Close" },
                                            defaultIndex: defaultIndex == (int)EndOfListAction.StartOver ? 0 : 1, cancelIndex: 1)
                 {
                     Owner = this,
@@ -537,7 +537,7 @@ public partial class PictureViewerWindow : Window
 
             var dialog = new ChoiceDialog(
                 done ? textFor(found) : $"{Intro}\n\nLooking for the next folder...",
-                new[] { "Go to Next Folder", "Start from Beginning", "Close" },
+                new[] { "Go to next folder", "Start from beginning", "Close" },
                 defaultIndex: defaultIndex, cancelIndex: 2)
             {
                 Owner = this,

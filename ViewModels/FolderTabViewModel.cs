@@ -353,7 +353,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
                                             _ => _selectedItems.Count > 0);
         ToggleTreeHiddenCommand = new RelayCommand(_ => ToggleTreeHidden());
 
-        CurrentItems.CollectionChanged += (_, _) => OnPropertyChanged(nameof(FolderStatusLine));   // "Empty Folder"
+        CurrentItems.CollectionChanged += (_, _) => OnPropertyChanged(nameof(FolderStatusLine));   // "Empty folder"
         InitializeTree();
         RegisterTab(this);
         if (startPath != null) Navigate(startPath);
@@ -519,7 +519,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         try
         {
             return LibraryStore.GetDriveDataKind(root) is LibraryStore.DriveDataKind.OnDriveByChoice or LibraryStore.DriveDataKind.OnDriveAlways
-                ? "This Drive" : "This Computer";
+                ? "This drive" : "This Computer";
         }
         catch { return ""; }
     }
@@ -2932,7 +2932,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         if (OpenFile(path, item.IsInArchive ? item.FullPath : null))
         {
             MarkRead(new[] { item }, read: true);
-            LibraryService.SetLastOpened(item.FullPath);   // "Jump to Last Opened File" finds it
+            LibraryService.SetLastOpened(item.FullPath);   // "Jump to last opened file" finds it
         }
         else if (!item.IsInArchive && !File.Exists(path))
         {
@@ -3014,7 +3014,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
     }
 
     /// <summary>What the line under the tree says: "Empty Folder" when nothing is in the folder (no files, folders, archive files or hidden items), else the status.</summary>
-    public string FolderStatusLine => IsEmptyFolder ? "Empty Folder" : _folderStatusText;
+    public string FolderStatusLine => IsEmptyFolder ? "Empty folder" : _folderStatusText;
 
     private bool IsEmptyFolder =>
         HasFolder && _treeCounts is { Folders: 0, Archives: 0, HiddenFolders: 0, HiddenArchives: 0 } && CurrentItems.Count == 0 && _hiddenCount == 0;
@@ -3146,9 +3146,9 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
 
         FolderStatusText = info.State switch
         {
-            FolderState.Unread     => "Status: Unread",
-            FolderState.PartlyRead => "Status: Partly Read",
-            FolderState.Read       => "Status: Read",
+            FolderState.Unread     => "Status: unread",
+            FolderState.PartlyRead => "Status: partly read",
+            FolderState.Read       => "Status: read",
             _                      => "",
         };
     }
@@ -3478,9 +3478,9 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
                                          skipped.Select(s => Path.GetFileName(s.From)).ToList());
 
         string verb  = rename ? "rename" : copy ? "copy" : "move";
-        string title = rename ? (media.Count == 1 ? "Rename File" : "Multiple Rename")
-                     : copy   ? (media.Count == 1 ? "Copy File" : "Copy Files")
-                     : media.Count == 1 ? "Move File" : "Move Files";
+        string title = rename ? (media.Count == 1 ? "Rename file" : "Multiple rename")
+                     : copy   ? (media.Count == 1 ? "Copy file" : "Copy files")
+                     : media.Count == 1 ? "Move file" : "Move files";
         string head  = media.Count == 1
             ? $"You are {verb.TrimEnd('e')}ing \"{Path.GetFileName(media[0].Media)}\"" +
               (rename ? $" to \"{Path.GetFileName(media[0].NewMedia)}\"." : $" to \"{Path.GetDirectoryName(media[0].NewMedia)}\".")
@@ -3506,7 +3506,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         string question = $"{head}\n\n{ask}\n\n{list}\n\n" +
                           $"Yes: {char.ToUpper(verb[0])}{verb[1..]} them too.\n" +
                           $"No: {char.ToUpper(verb[0])}{verb[1..]} only the video or music file.\n" +
-                          "Cancel: Change nothing.";
+                          "Cancel: change nothing.";
 
         int answer = Ask(owner, title, question, new[] { "Yes", "No", "Cancel" }, 0, 2);
         if (answer == 2) return false;
@@ -3574,8 +3574,8 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         if (notDone.Count > 15) lines.Add($"    ... and {notDone.Count - 15} more");
 
         var owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow;
-        Ask(owner, title ?? (rename ? "Rename File" : "Move File"),
-            $"These files were not {verb}:\n\n{string.Join("\n", lines)}\n\nThe other files were {verb}. Details are in the log file (Help > Open Log File).",
+        Ask(owner, title ?? (rename ? "Rename file" : "Move file"),
+            $"These files were not {verb}:\n\n{string.Join("\n", lines)}\n\nThe other files were {verb}. Details are in the log file (Help > Open log file).",
             new[] { "OK" }, 0, -1);
         return done;
     }
@@ -3615,7 +3615,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         var lines = failed.Take(15).Select(n => $"    {Path.GetFileName(n.From)}  ({n.Reason})").ToList();
         if (failed.Count > 15) lines.Add($"    ... and {failed.Count - 15} more");
         var window = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow;
-        Ask(window, "Copy File", $"These files were not copied:\n\n{string.Join("\n", lines)}\n\nThe other files were copied. Details are in the log file (Help > Open Log File).",
+        Ask(window, "Copy file", $"These files were not copied:\n\n{string.Join("\n", lines)}\n\nThe other files were copied. Details are in the log file (Help > Open log file).",
             new[] { "OK" }, 0, -1);
     }
 
@@ -3690,7 +3690,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
 
             if (plan.Candidates == 0)
             {
-                Ask(owner, "Multiple Rename", "None of the selected files is a music file or a video file.", new[] { "OK" }, 0, -1);
+                Ask(owner, "Multiple rename", "None of the selected files is a music file or a video file.", new[] { "OK" }, 0, -1);
                 return renamed;
             }
             if (plan.Renames.Count == 0)
@@ -3698,7 +3698,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
                 string why = plan.Left.Count > 0
                     ? $"\n\n{plan.Left.Count} {(plan.Left.Count == 1 ? "file has a better name, which is" : "files have better names, which are")} taken by other files."
                     : "";
-                Ask(owner, "Multiple Rename", "None of the selected music files and video files has a better name than it has now." + why,
+                Ask(owner, "Multiple rename", "None of the selected music files and video files has a better name than it has now." + why,
                     new[] { "OK" }, 0, -1);
                 if (plan.Left.Count > 0) LogNotDone(plan.Left, rename: true);
                 return renamed;
@@ -3709,7 +3709,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
                               $"{n} {(n == 1 ? "file gets" : "files get")} a new name." +
                               (plan.Left.Count > 0 ? $"\n{plan.Left.Count} {(plan.Left.Count == 1 ? "file is" : "files are")} left as {(plan.Left.Count == 1 ? "it is" : "they are")} (the new name is taken)." : "") +
                               (plan.Candidates > n + plan.Left.Count ? "\nThe others have no better name." : "");
-            if (Ask(owner, "Multiple Rename", question, new[] { "OK", "Cancel" }, 1, 1) != 0) return renamed;
+            if (Ask(owner, "Multiple rename", question, new[] { "OK", "Cancel" }, 1, 1) != 0) return renamed;
 
             // The files that belong to them (subtitles, poster ...): asked once for all of them, before anything changes.
             var media = plan.Renames.Select(r => (r.Item.FullPath, Path.Combine(Path.GetDirectoryName(r.Item.FullPath)!, r.NewName))).ToList();
@@ -3745,7 +3745,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
 
             // A related file only follows a file whose own rename worked.
             var doneFrom    = new HashSet<string>(done.Select(d => d.From), StringComparer.OrdinalIgnoreCase);
-            var relatedDone = MoveRelated(related.Where(r => doneFrom.Contains(r.Owner)).ToList(), notDone, rename: true, title: "Multiple Rename");   // tells about everything that was not done
+            var relatedDone = MoveRelated(related.Where(r => doneFrom.Contains(r.Owner)).ToList(), notDone, rename: true, title: "Multiple rename");   // tells about everything that was not done
 
             FileUndo.Set(new PairsUndo("Rename", done.Concat(relatedDone).ToList()));
             Refresh();
@@ -3817,7 +3817,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         if (!entry.ShowsOwnProgress) Mouse.OverrideCursor = Cursors.Wait;
 
         UndoReport report;
-        var title = entry.Text.Split(':', '(')[0].Trim();   // "Undo Delete"
+        var title = entry.Text.Split(':', '(')[0].Trim();   // "Undo delete"
         try { report = await entry.UndoAsync(); }
         catch (Exception ex)
         {
@@ -3856,7 +3856,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
             if (report.Problems.Count > 15) lines.Add($"    ... and {report.Problems.Count - 15} more");
             var owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow;
             Ask(owner, title, "These could not be undone, so they were left as they are:\n\n" + string.Join("\n", lines) +
-                "\n\nDetails are in the log file (Help > Open Log File).", new[] { "OK" }, 0, -1);
+                "\n\nDetails are in the log file (Help > Open log file).", new[] { "OK" }, 0, -1);
         }
     }
 
@@ -3958,7 +3958,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
                 // Another program has it open: the user may be able to close it, so Try Again runs the whole rename once more.
                 var again = Ask(Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow, AppInfo.Name,
                     $"'{item.Name}' could not be renamed, because another program has it open.{who}{Environment.NewLine}{Environment.NewLine}" +
-                    "If you close the program, choose Try Again.", new[] { "Try Again", "Cancel" }, 0, 1);
+                    "If you close the program, choose Try again.", new[] { "Try again", "Cancel" }, 0, 1);
                 if (again == 0) RenameItem(item, newName);
                 return;
             }
@@ -4030,12 +4030,12 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
     /// <summary>Makes a new folder in <paramref name="parent"/> (the current folder, or a folder of the tree) and asks for its name.</summary>
     public async void CreateNewFolderIn(string parent)
     {
-        var baseName = "New Folder";
+        var baseName = "New folder";
         var path     = Path.Combine(parent, baseName);
         int i        = 1;
 
         while (Directory.Exists(path))
-            path = Path.Combine(parent, $"New Folder ({i++})");
+            path = Path.Combine(parent, $"New folder ({i++})");
 
         try
         {
@@ -4609,8 +4609,8 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         var owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow;
         var answer = Ask(owner, AppInfo.Name,
             $"{(locked.Count == 1 ? "This item was" : "These items were")} not {verb}, because another program has {(locked.Count == 1 ? "it" : "them")} open:{nl2}{names}{who}" +
-            $"{nl2}If you close the program, choose Try Again. Choose Skip to leave {(locked.Count == 1 ? "it" : "them")} as {(locked.Count == 1 ? "it is" : "they are")}.",
-            new[] { "Try Again", "Skip" }, 0, 1);
+            $"{nl2}If you close the program, choose Try again. Choose Skip to leave {(locked.Count == 1 ? "it" : "them")} as {(locked.Count == 1 ? "it is" : "they are")}.",
+            new[] { "Try again", "Skip" }, 0, 1);
         return answer == 0 ? (locked, new List<string>()) : (new List<string>(), locked);   // Skip: the user knows, so it is no error afterwards
     }
 
@@ -4782,7 +4782,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// After a video file was renamed with "Use Smart Name" (and Settings > File Names > Auto-Suggest File Move When Renaming Video
+    /// After a video file was renamed with "Use Smart Name" (and Settings > File names > Auto-Suggest File Move When Renaming Video
     /// Files is on): offers to move it to <c>Videos\Movies</c> or <c>Videos\TV Shows\Show Name</c>, as TeraTool did. The user
     /// can change the folder; a folder that is not there is made. Nothing is offered when the file already is in the Videos folder, or
     /// when the new name has neither a year nor an episode. The move is the same as a Cut and Paste (progress window, related files,
@@ -5021,7 +5021,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
     }
 
     /// <summary>"Refresh "C64Music" (F5)".</summary>
-    public string RefreshTip => _searchMode ? "Run This Search Again (F5)" : HasFolder && !string.IsNullOrEmpty(_currentPath) ? $"Refresh \"{NameForTip(_currentPath)}\" (F5)" : "Refresh (F5)";
+    public string RefreshTip => _searchMode ? "Run this search again (F5)" : HasFolder && !string.IsNullOrEmpty(_currentPath) ? $"Refresh \"{NameForTip(_currentPath)}\" (F5)" : "Refresh (F5)";
 
     /// <summary>
     /// A folder's name for a tooltip: the last part of its path; a drive as the tree calls it ("New D (D:)", from the drives under This PC:
@@ -5046,7 +5046,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
     protected void OnPropertyChanged([CallerMemberName] string? name = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-        if (name == nameof(HasHiddenItems))   // "Empty Folder" depends on the hidden items too
+        if (name == nameof(HasHiddenItems))   // "Empty folder" depends on the hidden items too
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(FolderStatusLine)));
     }
 }

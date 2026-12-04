@@ -10,7 +10,7 @@ archives like folders, and shows a preview, a plot or the prompt of an AI pictur
 - [Getting Started](#getting-started)
 - [The Main Window](#the-main-window)
 - [Tabs](#tabs)
-- [The Folder Tree](#the-folder-tree)
+- [The Folder tree](#the-folder-tree)
 - [This PC and Drives](#this-pc-and-drives)
 - [The File List](#the-file-list)
   - [Columns](#columns)
@@ -29,7 +29,7 @@ archives like folders, and shows a preview, a plot or the prompt of an AI pictur
 - [Right-Click Menus](#right-click-menus)
 - [Copying, Moving and Deleting](#copying-moving-and-deleting)
   - [Undo](#undo)
-  - [Folders That Need Administrator Permission](#folders-that-need-administrator-permission)
+  - [Folders That Need Administrator permission](#folders-that-need-administrator-permission)
 - [Renaming](#renaming)
 - [Creating Things](#creating-things)
 - [Shortcuts](#shortcuts)
@@ -37,13 +37,13 @@ archives like folders, and shows a preview, a plot or the prompt of an AI pictur
 - [Playlists](#playlists)
 - [Bookmarks](#bookmarks)
 - [Workspaces and Sessions](#workspaces-and-sessions)
-- [The Picture Viewer](#the-picture-viewer)
+- [The Picture viewer](#the-picture-viewer)
 - [The Play Bar](#the-play-bar)
 - [What You Have Read, Ratings and Tags](#what-you-have-read-ratings-and-tags)
 - [Dragging and Dropping](#dragging-and-dropping)
-- [Starting Programs](#starting-programs)
+- [Starting programs](#starting-programs)
 - [Settings](#settings)
-  - [Your Own File Type Names and Icons](#your-own-file-type-names-and-icons)
+  - [Your Own File type Names and Icons](#your-own-file-type-names-and-icons)
 - [Starting from the Command Line](#starting-from-the-command-line)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
 - [Log Files](#log-files)
@@ -77,8 +77,8 @@ menu item still shows; clicking it says where to download the program (https://g
 3. Click **Folders** in the toolbar if you also want to see the folders in the list. They are
    always in the tree. With **Folders** off, compressed files (`.zip` and others) and playlists
    (`.m3u`) are left out of the list too; a link under the list shows them for that folder. To keep
-   them in the list all the time, right-click **Folders** *(new in version 1.4.0)* and check **Always Show Compressed Files**
-   and/or **Always Show Playlists**.
+   them in the list all the time, right-click **Folders** *(new in version 1.4.0)* and check **Always show compressed files**
+   and/or **Always show playlists**.
 4. Right-click a file or folder to see what you can do with it.
 
 ## The Main Window
@@ -88,15 +88,15 @@ From top to bottom:
 - **The menu bar:** Tools, Workspace, Session and Help.
 - **The tab strip:** one tab per folder you have open.
 - **The toolbar:** Back, Forward, Up, the address bar, **Go**, Refresh, and the buttons
-  **Tree**, **Folders**, **.ext**, **Sort** (new in version 1.4.0), **Icons** (new in version 1.1.0), **New Folder**, **Play**, **Filter**, **Search** and **...** (new in version 1.2.0).
-- **The folder tree** on the left, with its own header (Sort By, and an **x** that hides the tree).
+  **Tree**, **Folders**, **.ext**, **Sort** (new in version 1.4.0), **Icons** (new in version 1.1.0), **New folder**, **Play**, **Filter**, **Search** and **...** (new in version 1.2.0).
+- **The folder tree** on the left, with its own header (Sort by, and an **x** that hides the tree).
 - **The file list** in the middle.
 - **The details pane** under the list: the line "File 14/17", and below it details, a preview picture and more.
 
 The window always starts maximized. The tree and the details pane can be made bigger or smaller by
 dragging the line next to them.
 
-### The Address Bar
+### The Address bar
 
 Type or paste a path and press **Enter**. Quotes around a path are ignored, so you can paste a
 path copied from Windows Explorer as it is. You can also type:
@@ -113,7 +113,7 @@ backslash and press Tab: the box shows the first folder that starts with them. P
 one, **Shift+Tab** to go back; after the last one it starts again from the first. Only folders are suggested
 (not files, compressed files or playlists). Letters with no backslash are looked up in the folder you are in.
 Press **Enter** to go to the folder. If you would rather have Tab move to the next control, turn off
-**Tools > Settings > General > Address Bar > Use the Tab Key in the Address Bar to Suggest Folders**.
+**Tools > Settings > General > Address bar > Use the tab key in the address bar to suggest folders**.
 
 ### Font Size
 
@@ -124,32 +124,32 @@ separate sizes, and both are remembered.
 
 ## Tabs
 
-- **Ctrl+T** or the **+** button opens a new tab. A new tab always starts on **This PC**. **Ctrl+N** opens a new window instead, whatever **When the Program Is Started Again** is set to.
+- **Ctrl+T** or the **+** button opens a new tab. A new tab always starts on **This PC**. **Ctrl+N** opens a new window instead, whatever **When the program is started again** is set to.
 - **Ctrl+W** or **Ctrl+F4** closes the tab. **Ctrl+Shift+T** brings back the last closed tab, with its history.
 - **Ctrl+Tab** and **Ctrl+Shift+Tab** move to the next and previous tab.
 - A middle-click on a tab closes it. A middle-click on a folder opens it in a new tab.
 - Right-click a tab, or press **F2** with a tab selected, to give it a name of your own with
-  **Rename Tab...**. This changes only the text on the tab. **Reset Tab Name** brings back the
+  **Rename tab...**. This changes only the text on the tab. **Reset tab name** brings back the
   name of the folder.
-- The right-click menu of a tab also has **Close Tab**, **Close Other Tabs**, **Close Tabs to the Left**,
-  **Close Tabs to the Right** and **Duplicate Tab**. The tab you clicked stays and becomes the active one;
-  **Ctrl+Shift+T** brings the closed tabs back, one at a time. **Duplicate Tab** opens the same folder (with the
+- The right-click menu of a tab also has **Close tab**, **Close other tabs**, **Close tabs to the left**,
+  **Close tabs to the right** and **Duplicate tab**. The tab you clicked stays and becomes the active one;
+  **Ctrl+Shift+T** brings the closed tabs back, one at a time. **Duplicate tab** opens the same folder (with the
   same tree root and tab name) in a new tab next to it.
 - Right-click the **+** button (new in version 1.2.0) to see your bookmarked folders, listed by their full path in alphabetical order.
   Click one to open it in a new tab. A folder that is not available (for example a disk that is not connected) is grey.
-  The last item, **Bookmark the Current Folder**, adds the folder of the active tab to your bookmarks (**Ctrl+D** does the same).
+  The last item, **Bookmark the current folder**, adds the folder of the active tab to your bookmarks (**Ctrl+D** does the same).
 
 The active tab is shown in bold, with a colored line on top.
 
-*(New in version 1.4.0.)* With many tabs, or a narrow window, the tabs get narrower (the long names first) and the titles are cut with "...". When even that is not enough, the strip scrolls: turn the mouse wheel over it, or use the **<** and **>** buttons at its ends. The **List of All Tabs** button after the **+** button shows every tab in a menu; click one to go to it. The three buttons only show while the tabs do not fit, and the active tab is always kept in view.
+*(New in version 1.4.0.)* With many tabs, or a narrow window, the tabs get narrower (the long names first) and the titles are cut with "...". When even that is not enough, the strip scrolls: turn the mouse wheel over it, or use the **<** and **>** buttons at its ends. The **List of all tabs** button after the **+** button shows every tab in a menu; click one to go to it. The three buttons only show while the tabs do not fit, and the active tab is always kept in view.
 
-## The Folder Tree
+## The Folder tree
 
 The tree starts with **Bookmarks**, **Quick Access** (Desktop, Downloads, Documents, Pictures,
 Music and Videos) and **This PC**.
 
 - Click a folder to open it. The tree follows you when you open a folder in any other way.
-- **Sort By** sorts the subfolders of the folder you are in (Name, Date Created, Date Modified,
+- **Sort by** sorts the subfolders of the folder you are in (Name, Date created, Date modified,
   ascending or descending). The triangle button next to it turns the order around. The choice is
   remembered for each folder.
 - Folders with the Hidden or System attribute are not listed. A line under the tree says "N hidden
@@ -157,12 +157,12 @@ Music and Videos) and **This PC**.
 - Under the tree you see the **Status** of the folder (see
   [What You Have Read](#what-you-have-read-ratings-and-tags)), its **Rating** and **Expectation**
   when it has them, its **Tags**, and a picture of the folder when it has one. Right-click the folder
-  picture for **Choose Folder Picture...**, **No Folder Picture** or **Use Automatic Folder Picture**. Its small **x** hides it,
+  picture for **Choose folder picture...**, **No folder picture** or **Use automatic folder picture**. Its small **x** hides it,
   and a small button brings it back. While the picture is hidden, or the whole tree is hidden, and nothing is selected
   in the file list, the folder picture is shown in the details pane instead, where the preview of a file goes. Click it to
   open it in the picture viewer.
-- **Set as Tree Root:** right-click a folder in the tree to make it the top of the tree (also
-  possible for an archive). Up and Backspace then stop there. **Reset Tree Root** brings back the normal tree.
+- **Set as tree root:** right-click a folder in the tree to make it the top of the tree (also
+  possible for an archive). Up and Backspace then stop there. **Reset tree root** brings back the normal tree.
 - Press **F8**, or click **Tree** in the toolbar, to hide and show the tree.
 - **Hide parents** *(new in version 1.3.0)*: the tree icon above the tree, next to the magnifier, is pressed by default: the tree shows
   everything, as always. Click it to turn it off, and the tree shows only a few folders: the top of the
@@ -172,35 +172,35 @@ Music and Videos) and **This PC**.
   a double-click) and it becomes the top; close the top and its parent becomes the top. Clicking a folder or
   using the up and down arrow keys in the tree hides nothing. The **Up** button also shows the parent again, and
   at the top of a drive it goes to This PC, which shows the full tree. Press the icon again to see everything.
-  **Tools > Settings > Menus > Folder Tree > Start with the Full Folder Tree** decides how the icon starts
-  the next time the program opens. A tree root you set yourself (**Set as Tree Root**) wins over this.
+  **Tools > Settings > Menus > Folder tree > Start with the Full Folder tree** decides how the icon starts
+  the next time the program opens. A tree root you set yourself (**Set as tree root**) wins over this.
 
 Typing a letter in the tree selects the next visible folder that starts with it.
 
 ### Finding a Folder
 
 Click the magnifier button in the tree's header, or right-click a folder in the tree and choose
-**Find Folder** *(new in version 1.3.0)*, to find a folder by its name. A small window opens beside the main window and
+**Find folder** *(new in version 1.3.0)*, to find a folder by its name. A small window opens beside the main window and
 starts reading the folders below the folder you are in (or the one you right-clicked). It keeps
 what it reads in memory only, and you can start typing at once.
 
 - **Name:** the grid shows the folders whose names fit, and gets shorter as you type. Several words
   must all be in the name, in any order; quotes keep words together, and a capital OR between words
   finds either. A word without a star is looked for anywhere in the name; `lisa*` finds names that
-  start with it, `*lisa` names that end with it, and `?` is any one letter. **Approximate Matching**
+  start with it, `*lisa` names that end with it, and `?` is any one letter. **Approximate matching**
   ignores capitals, accents and punctuation, also with a star (`lisato*` finds "Lisa Tonn").
 - **Name / Tags** *(new in version 1.4.0)*: the box next to the text box chooses whether you search by the name of a folder or by
-  its tags (the tags you set with **Set Tags...**). **Exclude Folders from the Search** leaves out the folders of your list from
+  its tags (the tags you set with **Set tags...**). **Exclude folders from the search** leaves out the folders of your list from
   **Tools > Settings > Search**.
 - **Look in:** the folder to look in. Type a folder and press Enter, or use the three dots. The
   button next to it reads the folders again (F5).
 - **Open a folder:** double-click it, or press Enter (with nothing selected, Enter takes the first
   folder in the grid). The tab you are in goes there and the tree follows. **Ctrl+Enter**, or
-  **Open in New Tab** in the right-click menu, opens it in a new tab. **Set as Tree Root** and **Open in New Tab as Tree Root**
+  **Open in new tab** in the right-click menu, opens it in a new tab. **Set as tree root** and **Open in new tab as tree root**
   (right-click menu) also make the folder the top of the tree. The window closes when the
-  folder opens; check **Keep This Window Open After Opening a Folder** (under the grid) if you want
+  folder opens; check **Keep this window open after opening a folder** (under the grid) if you want
   to try another folder at once. Esc closes it.
-- **More Options:** whether hidden folders are shown, and a date range for the date a folder was
+- **More options:** whether hidden folders are shown, and a date range for the date a folder was
   **created** or **modified**. The date columns show by themselves when you use a date; **Show Date
   Columns** turns them on or off. A folder's modified date changes only when something directly inside it
   is added, removed or renamed, so the created date is usually the more useful one.
@@ -213,13 +213,13 @@ what it reads in memory only, and you can start typing at once.
 ## This PC and Drives
 
 Click **This PC** in the tree to see your drives in a list of their own, as in Windows Explorer:
-**Name**, **Type**, **File System**, **Total Size**, **Free Space** and **Tracking Data Location**
-(see below). Double-click a drive to open it. Right-click a drive for **Open**, **Open in New Tab**, **Open in Windows
-Explorer**, the two tracking data items (**Store Tracking Data (Read Marks, Folder Options, Ratings...) Locally on This Drive** and **Clean Up Tracking Data**), **Properties** and **More Options**. A drive that you connect or remove
+**Name**, **Type**, **File system**, **Total size**, **Free space** and **Tracking data location**
+(see below). Double-click a drive to open it. Right-click a drive for **Open**, **Open in new tab**, **Open in Windows
+Explorer**, the two tracking data items (**Store tracking data (read marks, folder options, ratings...) locally on this drive** and **Clean up tracking data**), **Properties** and **More options**. A drive that you connect or remove
 shows up or goes by itself within a couple of seconds; **F5** does it at once and also reads the free space again.
 
 **CD and DVD drives** (new in version 1.1.0) have **Eject** in their right-click menu (in the tree and in this list). On an audio CD,
-**Look Up This Disc Again** asks MusicBrainz for the titles and the cover again. A disc is also checked again by itself once a
+**Look up this disc again** asks MusicBrainz for the titles and the cover again. A disc is also checked again by itself once a
 day when you use it. Nothing that writes (cut, delete, rename, paste, new folder) is shown in the menus for a disc, because it is
 read-only.
 
@@ -227,12 +227,12 @@ read-only.
 
 What the program remembers about your files (read marks, ratings, sort orders, column choices and so on, see
 [What You Have Read](#what-you-have-read-ratings-and-tags)) is kept in one database on this computer. The column
-**Tracking Data Location** says where it is kept for each drive: **This Computer** or **This Drive**.
+**Tracking data location** says where it is kept for each drive: **This Computer** or **This drive**.
 
 - A **USB drive, memory card or other removable drive** always keeps it on the drive itself, in the hidden folder
   `.SweWolfFileExplorerData`, so it follows the drive to other computers. The item is shown checked and greyed.
 - For any other drive, right-click it and choose **Store Tracking Data (Read Marks, Folder Options, Ratings...)
-  Locally on This Drive**. You are asked first. **Yes** moves what is remembered for the drive to the drive, **No**
+  Locally on This drive**. You are asked first. **Yes** moves what is remembered for the drive to the drive, **No**
   keeps new data on the drive but leaves the old data on this computer (it is not used for the drive any more), and
   **Cancel** changes nothing.
 - Choose the item again to go back. The data is then moved back to this computer (it is stored there with the drive
@@ -242,7 +242,7 @@ What the program remembers about your files (read marks, ratings, sort orders, c
 ### Cleaning Up the Tracking Data of a Drive
 
 If you delete, rename or move files and folders outside this program (for example in Windows Explorer), what the
-program remembers about them stays behind. Right-click a drive and choose **Clean Up Tracking Data** to remove it.
+program remembers about them stays behind. Right-click a drive and choose **Clean up tracking data** to remove it.
 You are asked to confirm first. The program then looks at everything it remembers for that drive and removes the
 records of files and folders that no longer exist. Files that are still there are never touched, and neither are
 the files and folders themselves. The ratings and read marks of a file that you moved or renamed outside the program
@@ -268,30 +268,30 @@ file in the folder, the list follows, and your selection stays.
 
 ### Columns
 
-Right-click a column header to choose which columns are shown: Name, Date Modified, Date Created,
+Right-click a column header to choose which columns are shown: Name, Date modified, Date created,
 Type, Size, and more. **More...** opens a window where you can also set the order and widths.
 
 Some columns are hidden until you choose them:
 
-- **Artist, Title and # (Track Number)** of music files. The track numbers are right-aligned.
+- **Artist, Title and # (Track number)** of music files. The track numbers are right-aligned.
 - **Length, Bitrate and Dimensions** of music, videos and pictures.
-- **Video Bitrate and Audio Bitrate** *(new in version 1.4.0)* of videos. The audio bitrate is that of the audio, and the video bitrate is the rest of the file (the whole file minus the audio).
-- **Date Taken** of pictures: the date and time the camera or phone stored inside the picture. Unlike Date Modified it does not change when you edit or copy the file. Pictures that have none (screenshots, pictures edited by some programs, pictures sent by messaging apps) show nothing. The **Details** block under the list shows it too, above Date Modified.
-- **Product Name and Product Version** of programs and libraries.
-- **Rating and Expectation** (they appear when you set a value).
+- **Video bitrate and Audio bitrate** *(new in version 1.4.0)* of videos. The audio bitrate is that of the audio, and the video bitrate is the rest of the file (the whole file minus the audio).
+- **Date taken** of pictures: the date and time the camera or phone stored inside the picture. Unlike Date modified it does not change when you edit or copy the file. Pictures that have none (screenshots, pictures edited by some programs, pictures sent by messaging apps) show nothing. The **Details** block under the list shows it too, above Date modified.
+- **Product name and Product version** of programs and libraries.
+- **Rating and expectation** (they appear when you set a value).
 
 Dates and times are written the way your Windows regional settings say.
 
-The columns fit their text by themselves. Right-click a column header and choose **Size All Columns to Fit** to fit them again after you have dragged a width.
+The columns fit their text by themselves. Right-click a column header and choose **Size all columns to fit** to fit them again after you have dragged a width.
 
 *(New in version 1.4.0.)* The **Sort** button in the toolbar (left of **Icons**) opens a menu with the columns and **Ascending** / **Descending**. It is the way to sort in the Icons view, which has no column headers. Press **Ctrl+Num \*** (the asterisk on the numeric keypad) to make every column as wide as its text.
 
 The columns and the order are remembered **for each folder**, and a folder without its own choice
 uses the one of the nearest folder above it that has one. In the column menu:
 
-- **Forget the Columns of This Folder** removes the choice of the folder.
-- **Use These Columns as the Default** uses the shown columns for every folder that has no choice of its own.
-- **Use These Columns and Sort Order in All Subfolders** gives all folders below this one the same.
+- **Forget the columns of this folder** removes the choice of the folder.
+- **Use these columns as the default** uses the shown columns for every folder that has no choice of its own.
+- **Use these columns and sort order in all subfolders** gives all folders below this one the same.
 
 ### Sorting
 
@@ -306,7 +306,7 @@ so a folder with thousands of files opens at once. Everything else works as in t
 drag and drop and the details pane.
 
 - **Size:** hold **Ctrl** and turn the mouse wheel over the list, or press **Ctrl+Plus**, **Ctrl+Minus** and **Ctrl+0**. The size is remembered.
-- **Sorting:** there are no column headers in this view, so the right-click menu of the list starts with **Sort By**.
+- **Sorting:** there are no column headers in this view, so the right-click menu of the list starts with **Sort by**.
 - **Arrow keys, Home, End, Page Up and Page Down** move between the tiles.
 
 Press **Icons** again to go back to the list.
@@ -326,13 +326,13 @@ as in the Search window: `cat OR dog` shows names with either word, and `ext:jpg
 right of the text box turns on approximate matching, as in the Search window: capitals, accents, spaces
 and punctuation are ignored and a doubled letter counts once, so `shuter island` finds `Shutter Island.mkv`.
 
-The bar also has a **Modified** choice: **Later Than** or **Earlier Than** shows a date box and a time box
+The bar also has a **Modified** choice: **Later than** or **Earlier than** shows a date box and a time box
 (hours and minutes, written as Windows writes the time, with AM or PM if your settings use it). The
 list shows only the items modified after or before that moment; an item modified at exactly that
-minute is included. Later Than starts at 00:00 and Earlier Than at 23:59, so the whole chosen day is
+minute is included. Later than starts at 00:00 and Earlier than at 23:59, so the whole chosen day is
 included until you change the time. In the time box the Up and Down arrows or the mouse wheel change
-the minutes, and Page Up and Page Down the hours. **Any Date** turns the date filter off. The **Rating** choice filters by your rating: **Any Rating**, **At Least**, **Exactly**,
-**At Most** or **Unrated Only**, with a number box (1 to 10). All the filters work together.
+the minutes, and Page Up and Page Down the hours. **Any date** turns the date filter off. The **Rating** choice filters by your rating: **Any rating**, **At least**, **Exactly**,
+**At most** or **Unrated only**, with a number box (1 to 10). All the filters work together.
 
 ### Searching
 
@@ -340,47 +340,47 @@ the minutes, and Page Up and Page Down the hours. **Any Date** turns the date fi
 above only works on the folder you are in.) The Search window asks:
 
 - **Look in:** the folder to search. It starts with the folder you are in. Leave it empty to search all
-  local drives, and separate several folders with a semicolon (;). **Include Subfolders** is checked by default.
+  local drives, and separate several folders with a semicolon (;). **Include subfolders** is checked by default.
 - **Name:** every word must be in the name, in any order and in any case. A word with `*` or `?` must fit
   the whole name, as in Windows (`*.ico` finds names that end in .ico, `alpha*` names that start with alpha, `*alpha*` names that
   have it anywhere). Quotes (`"summer holiday"`) keep words together as a phrase. Only names are searched, not what is inside the files.
   *(New in version 1.2.0.)* As in Windows Explorer, **OR** (in capitals, on its own) finds names that fit either side: `cat OR dog`, and `big cat OR dog` means
   "big and cat" or "dog". **ext:** finds files with that extension (`ext:jpg`, also `ext:.jpg`), and folders never match it, so
-  `holiday ext:jpg OR ext:png` finds the pictures with holiday in the name. With Approximate Matching on, `ext:jpg` also finds `.jpeg`.
+  `holiday ext:jpg OR ext:png` finds the pictures with holiday in the name. With Approximate matching on, `ext:jpg` also finds `.jpeg`.
   A lowercase `or`, or `OR` and `ext:` inside quotes, are ordinary text.
 - **Content** *(new in version 1.3.0)*: words that must be inside the file, in any order and in any case. **OR** and quotes work as in the Name box
   (`cat OR dog`, `"summer holiday"`); `*` and `?` are ordinary characters here. A content search finds files only, so **Search for** is
-  locked to Files Only. It reads **text files**, **Word, Excel and PowerPoint files** (docx, xlsx, pptx and their macro and template forms) and
+  locked to Files only. It reads **text files**, **Word, Excel and PowerPoint files** (docx, xlsx, pptx and their macro and template forms) and
   **LibreOffice and OpenOffice files** (odt, ods, odp, odg, their templates, the flat XML forms fodt, fods, fodp and fodg, and the old sxw, sxc and sxi), **RTF files** (rtf), **PDF files** (text that the PDF holds, and its title, author, subject and keywords), and **the prompt, negative prompt and seed of AI pictures and videos** (PNG from ComfyUI, Automatic1111, Forge and
   Fooocus; MP4 from Wan2GP). Without anything else only the known types (text files such as txt, md, log, cs, xml, html, json, csv,
   ini, srt and nfo, the Office, LibreOffice, RTF and PDF files and PNG pictures) are looked into. In an Office file the text of the document, its headers, footers and notes is read
   (an Excel sheet: its text cells, not its numbers), and the words may be in different parts of the file. Old Word, Excel and PowerPoint files (doc, xls, ppt)
-  and password-protected files are not read. Check **Look in All File Types** (it shows when the box has text) to read every file that looks like
+  and password-protected files are not read. Check **Look in all file types** (it shows when the box has text) to read every file that looks like
   text, or name the file type in the Name box: `*.mp3`, `*.m*` and `ext:log` all do (`*.*` does not, as it means every type). Letters like å, ä and ö are found however the file codes them: UTF-8,
   UTF-16, old ANSI files, `&aring;` and `&#229;` in HTML and XML, `å` in JSON, and å written as a plus a ring. Files over 50 MB and cloud files that are not
   on this computer are not read (the status line says how many). A search by content can take a long time on a big drive, so narrow it with a folder,
   a file type or a date. A PDF that is only scanned pictures has no text to find (there is no text recognition), and a password-protected PDF cannot be read. Not searched yet: the tags and comments of music and video files, and what is inside archives.
-- **Approximate Matching** (under the Name box, it also applies to Content): capitals, accents (å, ä, ö, é become a, a, o, e; the German ß becomes s), spaces, dots, underscores and other
+- **Approximate matching** (under the Name box, it also applies to Content): capitals, accents (å, ä, ö, é become a, a, o, e; the German ß becomes s), spaces, dots, underscores and other
   punctuation are ignored, and a letter written twice or more in a row counts once, so `shuter island` finds `Shutter Island (2010).mkv` and
   `svenska alvar` finds `Svenska Älvar.txt`. Digits count as they are. Only the name is compared, never the extension. A word with `*` or `?` still has to
   fit the whole name, but `*.jpg` then also finds `.jpeg` (and `htm` / `html`, `tif` / `tiff`, `mpg` / `mpeg`, `mid` / `midi`, `yml` / `yaml`,
   `aif` / `aiff`); so `mis *.jpg` means "approximately mis, and a JPEG". Letters of other alphabets (Japanese, Cyrillic ...) are not handled.
-- **Search for:** **Files and Folders**, **Files Only** or **Folders Only**; and **Visible Items Only**,
-  **Visible and Hidden Items** or **Hidden Items Only**. A hidden folder is not entered unless hidden items are included.
-- **Date Modified** and **Date Created**: a **From** and a **To** date. Leave one empty for no limit on that side; the last day is included.
-- **Size:** **At Least**, **At Most** or **Between** (two numbers), with the unit KB, MB or GB. A decimal such as 1.5 works,
+- **Search for:** **Files and folders**, **Files only** or **Folders only**; and **Visible items only**,
+  **Visible and hidden items** or **Hidden items only**. A hidden folder is not entered unless hidden items are included.
+- **Date modified** and **Date created**: a **From** and a **To** date. Leave one empty for no limit on that side; the last day is included.
+- **Size:** **At least**, **At most** or **Between** (two numbers), with the unit KB, MB or GB. A decimal such as 1.5 works,
   and the unit can also be typed after the number (`1.5GB`). Both ends are included, and 1 MB is 1,048,576 bytes, as Windows counts.
-  A folder has no size, so with a size set only files are searched ("Search for" is locked to **Files Only**; **Any Size** unlocks it).
-  **At Most** 0 KB finds empty files.
+  A folder has no size, so with a size set only files are searched ("Search for" is locked to **Files only**; **Any size** unlocks it).
+  **At most** 0 KB finds empty files.
 
-- **Exclude Folders from the Search:** leaves folders out of the search, which can make a search on a big drive much faster (a Python
+- **Exclude folders from the search:** leaves folders out of the search, which can make a search on a big drive much faster (a Python
   environment or a folder with hundreds of thousands of small files can take minutes). When it is checked, a list shows with the folders
   to skip, one per line: a **full path** (`C:\MyFolder`: that folder and everything below it) or just a **name** (`node_modules`:
   every folder with that name, anywhere). The list starts as it is in **Tools > Settings > Search**. You can edit it for this search only, or
-  press **Save as My Standard List** to keep your changes there. **Add Folder...** picks a folder with the folder dialog. The folder you search in is
+  press **Save as my standard list** to keep your changes there. **Add folder...** picks a folder with the folder dialog. The folder you search in is
   never skipped, only what lies below it. The search bar says how many excluded folders were skipped.
 
-- **Stop After Finding [number] Items:** ends the search when that many items are found. They are the first ones found,
+- **Stop after finding [number] Items:** ends the search when that many items are found. They are the first ones found,
   not the best ones, so it is for a quick look ("is there anything like this?") and not for "the 1,000 newest". The search bar says
   "Stopped after N items". Without it a search still ends at 50,000 items.
 
@@ -397,9 +397,9 @@ Open, rename, copy, rate, drag, preview and everything else works as in a folder
 
 - **Delete always asks first** in search results, whatever "Don't ask again" says.
 - Opening a folder in the results opens it in another tab, so the results stay.
-- **Open File Location** in the right-click menu shows an item in its own folder, in a new tab.
-- Paste and New Folder are off (there is no folder). Click a folder in the tree to leave the results.
-- **F5** (or the Refresh button) runs the same search again in the same tab: the list is cleared and filled again, and a search that is still going is restarted. **New Search...** in the bar above the list starts another search in a new tab.
+- **Open file location** in the right-click menu shows an item in its own folder, in a new tab.
+- Paste and New folder are off (there is no folder). Click a folder in the tree to leave the results.
+- **F5** (or the Refresh button) runs the same search again in the same tab: the list is cleared and filled again, and a search that is still going is restarted. **New search...** in the bar above the list starts another search in a new tab.
 
 ### Typing a Name
 
@@ -417,7 +417,7 @@ every selected item is hidden already. **Ctrl+Z** takes it back.
 
 When you select every file shown (**Ctrl+A**) and the folder has hidden items that are not shown, a red
 **Warning: N hidden items not selected** appears next to that link: a copy or move of the selection leaves
-those items out. Show the hidden items first if you want them included. **Tools > Settings > Files > Hidden Files**
+those items out. Show the hidden items first if you want them included. **Tools > Settings > Files > Hidden files**
 can turn the warning off.
 
 ### Selecting Files
@@ -426,8 +426,8 @@ can turn the warning off.
 The line under the list says what is selected: "File 14/17" for one item, and for several "7 of 62 files selected"
 (or "items", when the list also has folders).
 
-*(New in version 1.2.0.)* The **...** button at the right end of the toolbar has **Select All**, **Select None** and
-**Invert Selection**, as in Windows Explorer.
+*(New in version 1.2.0.)* The **...** button at the right end of the toolbar has **Select all**, **Select none** and
+**Invert selection**, as in Windows Explorer.
 
 ### File Name Extensions
 
@@ -482,11 +482,11 @@ Below it:
 - **The plot** of a video or music file, when a `.nfo` file next to it has one.
 - **The prompt, negative prompt and seed** of an AI picture made by ComfyUI, Automatic1111 (also
   Forge and SD.Next) or Wan2GP. Right-click a box for **Copy** (the selected text, or all of it when nothing is
-  selected) and **Copy All Text**. The **Prompt** box also has **Select All Files with This Prompt**: it selects the files of the
+  selected) and **Copy all text**. The **Prompt** box also has **Select all Files with This Prompt**: it selects the files of the
   same type in the list that have the same prompt (spaces, punctuation and digits are ignored).
 - **Where a file came from:** the Zone ID, Host URL and Referrer URL that your web browser saved
   with a downloaded file. They are also remembered, so they show even when the file has lost them.
-- **Audio Source:** the web page of a music file, shown under the Referrer URL. It is read from the
+- **Audio source:** the web page of a music file, shown under the Referrer URL. It is read from the
   file's own "audio source" tag (an MP3 from Suno has one). A Suno WAV has no such tag, but its
   comment holds the song's ID, and the page address is made from that. A Suno MP4 video has neither,
   but the song's ID is stored in its provenance data, which is used the same way. Double-click it, or
@@ -496,9 +496,9 @@ Below it:
 
 **File buttons** *(new in version 1.3.0)*: in the middle of the info line sit five small buttons, **Cut**, **Copy**,
 **Paste**, **Rename** and **Delete**. They do the same as the keys and the right-click menu. They hide by themselves when the
-window is too narrow for the info line. Right-click a button for **Hide File Buttons**; **Paste** also has **View Clipboard
+window is too narrow for the info line. Right-click a button for **Hide file buttons**; **Paste** also has **View Clipboard
 Contents...** and **Delete** has **Open Recycle Bin**, which shows the Recycle Bin in Windows Explorer. To show the buttons again
-use **Tools > Settings > General > File Buttons**.
+use **Tools > Settings > General > File buttons**.
 
 The line between the list and the pane can be dragged to make the pane taller. The **x** at the
 far right hides the whole pane, and the small **i** button in the info line brings it back.
@@ -508,48 +508,48 @@ far right hides the whole pane, and the small **i** button in the info line brin
 For a video or music file, the preview is the first of these that exists: the picture you chose
 yourself, a picture inside the file, a picture file next to it (`name-poster.jpg`, `name.jpg`
 ...), a poster named in its `.nfo` file, the picture Windows shows for it, a frame of the video.
-Right-click the preview to **Choose Preview Picture...**, to choose **No Preview Picture**, to
-**Use Automatic Preview Picture** again, or to **Save Preview Picture As...**.
+Right-click the preview to **Choose preview picture...**, to choose **No preview picture**, to
+**Use automatic preview picture** again, or to **Save preview picture as...**.
 
-*(New in version 1.3.0.)* For a music file, **Scrape for Pictures...** (just below **Choose Preview Picture...**) asks every online source
+*(New in version 1.3.0.)* For a music file, **Scrape for pictures...** (just below **Choose preview picture...**) asks every online source
 (Cover Art Archive, iTunes and, with your token, Discogs) for all the pictures it has for the song's single and its
 album. The artist and title come from the tags; what the tags lack is taken from the file name when it reads
 `Artist - Title` (a dash with a space on each side; a track number in front, as in `01 - Artist - Title`, is skipped). This
 guess is only made here, never by the automatic lookup. A window opens at once and fills while the pictures arrive; each one shows its title, which source found it
-and its size in pixels. Click a picture and then **Use This Picture** (or double-click it); right-click a picture and choose **View in Normal Size** to see it in the picture viewer, maximized with its title bar and at normal size (a small picture looks small). To stretch it to fill the window, press the numpad `*` or right-click the picture and choose **Stretch**; press F11 for full screen. The picture is saved as a
+and its size in pixels. Click a picture and then **Use this picture** (or double-click it); right-click a picture and choose **View in normal size** to see it in the picture viewer, maximized with its title bar and at normal size (a small picture looks small). To stretch it to fill the window, press the numpad `*` or right-click the picture and choose **Stretch**; press F11 for full screen. The picture is saved as a
 hidden file with the song's own name (`Song.jpg` beside `Song.mp3`); a picture that is there already is replaced
-after you say yes (the old one goes to the Recycle Bin). If **Keep the Covers** is set to **In My User Account**,
+after you say yes (the old one goes to the Recycle Bin). If **Keep the covers** is set to **In my user account**,
 you are asked first whether to write into the folder of the audio file anyway. Right-click the folder picture under the
-tree and choose **Scrape for Pictures...** to do the same for an album folder; the picture is saved as a hidden
+tree and choose **Scrape for pictures...** to do the same for an album folder; the picture is saved as a hidden
 `Folder.jpg`. This only works for a folder where every music file has the same artist and album.
 
 To stop the automatic lookup for one folder (for example a folder of music you made yourself), right-click the folder
-picture under the tree, or the folder in the tree, and uncheck **Look Up Covers Online for This Folder**. That
+picture under the tree, or the folder in the tree, and uncheck **Look up covers online for this folder**. That
 includes all the folders below it. Pictures inside the files, pictures in the folder, the ones you chose and **Scrape
 for Pictures...** still work. To turn it on again, check the item in the same folder again; in a folder below it the
 item tells you which folder to go to. The tree's item can be hidden in **Tools > Settings > Menus**.
 
-For a picture file, right-click the preview and choose **Set as Folder Picture** to make it the picture of the folder.
-**Use Automatic Folder Picture** is there too when the folder has a choice, and takes it away.
+For a picture file, right-click the preview and choose **Set as folder picture** to make it the picture of the folder.
+**Use automatic folder picture** is there too when the folder has a choice, and takes it away.
 
 ### The Plot
 
-Double-click the plot area of a video or music file, or right-click it and choose **Edit Plot...**, to
+Double-click the plot area of a video or music file, or right-click it and choose **Edit plot...**, to
 write or change the plot. The text is saved in the `.nfo` file next to the file, which is made
 when it does not exist. An existing `.nfo` file is changed carefully: only the plot changes.
 
-When the `.nfo` file exists, the right-click menu of the plot area also has **View/Edit NFO File**, which
-opens the whole file in the text editor, as a double-click on the `.nfo` file does, and **View NFO File as a Web Page**
+When the `.nfo` file exists, the right-click menu of the plot area also has **View/Edit NFO file**, which
+opens the whole file in the text editor, as a double-click on the `.nfo` file does, and **View NFO file as a web page**
 (new in version 1.1.0), which shows its details (title, year, ratings, poster, cast, links, file information and everything else
 in it) as a page in your web browser. The `.nfo` file itself is never changed.
 
-**Download NFO File...** (new in version 1.1.0) is in the same menu. It looks up a movie or TV show on The Movie Database (TMDB)
+**Download NFO file...** (new in version 1.1.0) is in the same menu. It looks up a movie or TV show on The Movie Database (TMDB)
 and saves its details as a hidden `.nfo` file next to your video; for a TV show it also saves `tvshow.nfo` and a poster. You
 need your own free TMDB API key, which you enter in **Tools > Settings > Scrapers**; if it is missing, the program offers to open
-that tab. The window asks for the name, the year and the type, or you can give an IMDb ID. **Include Adult** is off unless you
+that tab. The window asks for the name, the year and the type, or you can give an IMDb ID. **Include adult** is off unless you
 check it.
 
-*(New in version 1.2.0.)* Besides the single lookup, the window offers **Look Up All Video Files in This Folder That Have No .nfo File Yet**
+*(New in version 1.2.0.)* Besides the single lookup, the window offers **Look Up All Video files in This Folder That Have No .nfo File Yet**
 (for TV shows: all the folders in this folder), which does the whole folder in one go. Only a certain answer is saved: exactly
 one hit on TMDB must have the same title (and the same year, when the name has one; a year off by one is accepted, and the
 length settles a tie). Everything else is skipped and listed afterwards. Subfolders are not searched. The pick list now also
@@ -565,7 +565,7 @@ shows the poster, the original title, the language and the length.
 - **Everything else** opens in the program Windows has for it, started in the folder of the file.
 - A `.nfo` file opens in a text editor (Visual Studio Code if you have it, otherwise Notepad).
 
-**Open With...** in the right-click menu lets you choose another program. It is not shown for
+**Open with...** in the right-click menu lets you choose another program. It is not shown for
 programs and scripts, or for folders. **Edit** is shown for the types that have an edit command
 (for example `.bat` and `.cmd` files), and opens the file in its editor.
 
@@ -576,10 +576,10 @@ It copies the tracks of the disc to music files on your disk.
 
 1. **Select the tracks** you want in the list. If no track is selected, all tracks are ripped, from top to bottom.
 2. Click **Rip**. A window asks:
-   - **File Type**: **MP3**, **FLAC (Lossless)** or **M4A (AAC)**, and the **Quality** of that type.
-   - **Verify the Rip by Reading Each Track Twice**: slower (about twice as long), but it finds read problems on
+   - **File type**: **MP3**, **FLAC (lossless)** or **M4A (AAC)**, and the **Quality** of that type.
+   - **Verify the rip by reading each track twice**: slower (about twice as long), but it finds read problems on
      scratched discs. It is checked by default.
-   - **Output Folder**: type a folder or use **Browse...**. A folder that does not exist yet is made.
+   - **Output folder**: type a folder or use **Browse...**. A folder that does not exist yet is made.
 
    - When only some of the tracks are selected, two buttons let you choose between **all tracks** of the disc and **the selected tracks**
      (the selected ones are chosen to begin with).
@@ -602,14 +602,14 @@ The program reads the audio from the disc itself and uses **FFmpeg** to make the
 the program or in a folder in your PATH. Without it the **Rip** button tells you so.
 
 **Copying tracks to a folder:** a track of an audio CD cannot be copied as a file (it is only a pointer to the audio). If you copy, drag
-or send (**Move/Copy to Folder**) tracks of an audio CD to a folder, the same questions appear, and the files are ripped to that folder
-(it cannot be changed in the window). Moving works as copying: nothing is removed from the disc. When it is done, a message tells how it went; the folder is not offered in a new tab, but with **Move/Copy to Folder** the box **Open This Folder in a New Tab When Finished** is used.
+or send (**Move/Copy to folder**) tracks of an audio CD to a folder, the same questions appear, and the files are ripped to that folder
+(it cannot be changed in the window). Moving works as copying: nothing is removed from the disc. When it is done, a message tells how it went; the folder is not offered in a new tab, but with **Move/Copy to folder** the box **Open this folder in a new tab when finished** is used.
 
 ## Right-Click Menus
 
 Right-click a file or a folder in the list, or a folder in the tree. The menus have the same
 groups, in this order: opening, cut / copy / paste and shortcuts, delete and rename, read marks, rating,
-terminals, new files, properties and **More Options**.
+terminals, new files, properties and **More options**.
 
 The menu of the list depends on where you click:
 
@@ -621,7 +621,7 @@ The menu of the list depends on where you click:
   folder shown (terminals, New items, Paste, Properties and so on). Use the info line when the list is so full
   that there is no empty part left.
 
-**More Options** (or **Shift + right-click**) shows the real Windows menu, with everything that
+**More options** (or **Shift + right-click**) shows the real Windows menu, with everything that
 other programs have added to it (7-Zip, PowerRename and so on). The first time can take a few seconds.
 
 **Send to** works like in Windows Explorer. Right-click **Send to** and choose **Edit Send To
@@ -636,19 +636,19 @@ them in **Tools > Settings**.
 Use **Ctrl+C**, **Ctrl+X** and **Ctrl+V**, the menus, or drag and drop. The clipboard is the one of Windows, so you can copy
 files between this program and Windows Explorer.
 
-- **Move/Copy to Folder...** (**Ctrl+M**) is in the right-click menus of the list and the tree. A window asks where to: type
-  or browse for a folder, or take one from your own list (**Add Folder**, **Remove From List**, and arrows to put it in order).
+- **Move/Copy to folder...** (**Ctrl+M**) is in the right-click menus of the list and the tree. A window asks where to: type
+  or browse for a folder, or take one from your own list (**Add folder**, **Remove from list**, and arrows to put it in order).
   **Move** is chosen when it opens. It then works like Paste, with the same progress window and questions.
-  Check **Open This Folder in a New Tab When Finished** to see the result: when the move or copy is done, the folder opens
+  Check **Open this folder in a new tab when finished** to see the result: when the move or copy is done, the folder opens
   in a new tab with the moved or copied items selected. If a tab already shows that folder, the program switches to that
   tab instead. The program remembers the checkbox. Nothing opens if you cancel. (The picture viewer's window has no such checkbox.)
 - **Long copies run in the background** with a progress window and a **Cancel** button. Files
   that were finished stay; the one that was being copied is removed again.
-- **When a name is taken**, you are asked: **Replace**, **Keep Both**, **Keep Both, Rename Old**, **Skip**
-  or **Cancel**. "Do This for All Conflicts" uses your answer for the rest.
-  - **Replace** puts the old file in the Recycle Bin (a drive without one says "Replace Permanently").
-  - **Keep Both** gives the new file a number: `Name (1).txt`.
-  - **Keep Both, Rename Old** gives the new file the name and renames the old one to `Name (old 1).txt`.
+- **When a name is taken**, you are asked: **Replace**, **Keep both**, **Keep both, rename old**, **Skip**
+  or **Cancel**. "Do this for all conflicts" uses your answer for the rest.
+  - **Replace** puts the old file in the Recycle Bin (a drive without one says "Replace permanently").
+  - **Keep both** gives the new file a number: `Name (1).txt`.
+  - **Keep both, rename old** gives the new file the name and renames the old one to `Name (old 1).txt`.
 - **Delete** moves to the Recycle Bin, with a progress window for many files. Items that cannot go to the Recycle Bin
   (a network drive, a very big file) are listed in the question first.
   **Shift+Delete** deletes for good.
@@ -661,7 +661,7 @@ Cut, paste, delete and rename keep your read marks and ratings with the files.
 ### Undo
 
 Right after you delete, rename, move or copy something, or make a new folder or file, a button in the info line
-(next to "File 3/14") says what can be undone, for example **Undo Delete (3 items)**. Click it, or press **Ctrl+Z**.
+(next to "File 3/14") says what can be undone, for example **Undo delete (3 items)**. Click it, or press **Ctrl+Z**.
 Point at the button to see the names.
 
 - **Only the last step can be undone**, for the whole program (not one per tab). The next thing you do replaces it, and
@@ -671,41 +671,41 @@ Point at the button to see the names.
   a drive without a Recycle Bin) cannot come back. Ratings and read marks are not brought back.
 - **Rename and move:** the items get their old names and places back (a move only within one drive).
 - **Copy:** what the copy made is moved to the Recycle Bin, but only while it is unchanged. A file you edited since is kept.
-- **New Folder, New Text Document:** removed again, but only while still empty or unchanged.
+- **New folder, New text document:** removed again, but only while still empty or unchanged.
 - Nothing is overwritten and nothing is guessed. If something cannot be undone (it is gone, its old name is taken
   again, the Recycle Bin has been emptied) it is left as it is and listed afterwards.
-- A paste where a name was taken (Replace, Keep Both) or that included a folder merge cannot be undone.
+- A paste where a name was taken (Replace, Keep both) or that included a folder merge cannot be undone.
 
-### Folders That Need Administrator Permission
+### Folders That Need Administrator permission
 
 *(New in version 1.1.0.)* In a folder such as one under `C:\Program Files`, Windows refuses copy, delete and rename for an ordinary
 program. When that happens, the program offers to do just those items as the administrator. Windows asks for your permission
 (the shield question), and the work runs in a second copy of the program with the usual progress window and **Cancel**.
 
-- It works for **Paste**, drag and drop, **Move/Copy to Folder**, **Delete**, **Rename**, **New Folder**, **New Text Document**
-  and **New File from Clipboard** (that one asks for the name first). A paste from a remote desktop clipboard is first saved in a
+- It works for **Paste**, drag and drop, **Move/Copy to folder**, **Delete**, **Rename**, **New folder**, **New text document**
+  and **New file from clipboard** (that one asks for the name first). A paste from a remote desktop clipboard is first saved in a
   temporary folder and then moved in the same way.
 - The administrator step never overwrites: a name that is taken gets a number. **Undo** is not offered after it.
 - If you answer no to Windows' question, nothing is done and the items are listed as not copied or deleted.
-- **Tools > Settings > Security > Administrator Permission** has a check box that shows a message box of the program first, before
+- **Tools > Settings > Security > Administrator permission** has a check box that shows a message box of the program first, before
   Windows asks. It is off: Windows' own question is the only one.
-- A file that another program has open is not an administrator problem: the program names that program and offers **Try Again** or
+- A file that another program has open is not an administrator problem: the program names that program and offers **Try again** or
   **Skip**. A move to another drive checks this before it copies, so no stray copy is left behind.
 
 ## Renaming
 
 **F2** or **Rename...** renames the selected item. For a file, the name and the extension have
-separate boxes, so you do not change the extension by accident. The buttons **Upper Case**, **Lower Case**
-and **Proper Case** change the name.
+separate boxes, so you do not change the extension by accident. The buttons **Upper case**, **Lower case**
+and **Proper case** change the name.
 
 ### Smart Rename
 
-For a music or video file, **Use Smart Name** suggests a better name:
+For a music or video file, **Use smart name** suggests a better name:
 
 - Music with tags: `Artist - Title`.
 - Video: `Title (Year)`, and `Title - s01e02` for episodes of a series.
 
-Untick the box to get your own name back. **Rename All Selected Music Files and Video Files Using
+Untick the box to get your own name back. **Rename All Selected Music Files and Video files Using
 Smart Rename** does this for all selected files at once. The **Undo** button in the info line takes
 a rename back (see [Undo](#undo)).
 
@@ -714,22 +714,22 @@ a rename back (see [Undo](#undo)).
 When you rename or move a video or music file, the files that belong to it by name (`Movie.srt`,
 `Movie.nfo`, `Movie-poster.jpg`) can follow. You are asked first, with the list of the files.
 
-**Tools > Settings > File Names** can also offer to move a renamed video to your
+**Tools > Settings > File names** can also offer to move a renamed video to your
 `Videos\Movies` or `Videos\TV Shows` folder.
 
 ## Creating Things
 
-- **New Folder** (button, menu, or **Ctrl+Shift+N**).
-- **New Text Document...** asks for a name first. Nothing is made if you cancel.
-- **New File from Clipboard** makes a text file or a picture (PNG) from what is on the clipboard.
+- **New folder** (button, menu, or **Ctrl+Shift+N**).
+- **New text document...** asks for a name first. Nothing is made if you cancel.
+- **New file from clipboard** makes a text file or a picture (PNG) from what is on the clipboard.
   **Ctrl+V** with no files on the clipboard but a picture or text offers the same.
-- **Create Playlist...** makes a playlist (see [Playlists](#playlists)).
+- **Create playlist...** makes a playlist (see [Playlists](#playlists)).
 
 ## Shortcuts
 
-**Create Shortcut...** in the right-click menus makes a shortcut (`.lnk`) to the selected items in
+**Create shortcut...** in the right-click menus makes a shortcut (`.lnk`) to the selected items in
 a folder that you choose. The shortcut is named after the file; a program is named by its product name.
-**Tools > Create Shortcut...** makes a shortcut to SweWolf File Explorer itself on the Desktop or in the Start menu.
+**Tools > Create shortcut...** makes a shortcut to SweWolf File Explorer itself on the Desktop or in the Start menu.
 
 ## Archives
 
@@ -752,8 +752,8 @@ the image as the root of the tree; this also works from search results. A video 
 comes from its `.nfo` file, a poster beside it is its preview picture, the details pane shows video details, and its related
 files follow a rename or move.
 
-**Mount Disc Image** in the right-click menu of an `.iso` file makes Windows show it as a drive, which opens in a new tab.
-For a mounted image the item says **Eject Disc Image**, which removes the drive again.
+**Mount disc image** in the right-click menu of an `.iso` file makes Windows show it as a drive, which opens in a new tab.
+For a mounted image the item says **Eject disc image**, which removes the drive again.
 
 ## Playlists
 
@@ -762,13 +762,13 @@ shown in the list, in the order of the playlist. A file that is missing is dimme
 
 While a playlist is shown, buttons appear in the info line:
 
-- **Add Files...** adds files after the selected entry.
-- **Move Up** and **Move Down** move the selected entries.
-- **Save Playlist** (**Ctrl+S**) and **Save Playlist As...** save your changes. You are asked before you leave a playlist with unsaved changes.
-- **Delete** (or **Remove from Playlist**) takes the selected entries out of the list. The files themselves are never touched.
+- **Add files...** adds files after the selected entry.
+- **Move up** and **Move down** move the selected entries.
+- **Save playlist** (**Ctrl+S**) and **Save playlist as...** save your changes. You are asked before you leave a playlist with unsaved changes.
+- **Delete** (or **Remove from playlist**) takes the selected entries out of the list. The files themselves are never touched.
 - **Ctrl+V** adds the files on the clipboard.
 
-**Create Playlist...** in the right-click menu of a folder makes a new playlist in it, with all
+**Create playlist...** in the right-click menu of a folder makes a new playlist in it, with all
 files, the selected files or none to start with.
 
 ## Bookmarks
@@ -782,8 +782,8 @@ Explorer. Folders in it are groups.
 - Paste (**Ctrl+V**) or drop files, folders or a web address into the Bookmarks folder or a group to
   make bookmarks. A web address becomes an Internet shortcut with the title and icon of the page.
 - A bookmark of a video or music file can start at a time. SweWolf Media Player can make such a bookmark.
-- Right-click a bookmark, a group or the **Bookmarks** node for **Open in New Tab**, **Rename Bookmark...** (or **Rename Group...**),
-  **Remove Bookmark** (or **Remove Group**), **Add This Folder to Bookmarks** and **Show Bookmarks Folder**, as far as they fit what
+- Right-click a bookmark, a group or the **Bookmarks** node for **Open in new tab**, **Rename bookmark...** (or **Rename group...**),
+  **Remove bookmark** (or **Remove group**), **Add this folder to Bookmarks** and **Show Bookmarks folder**, as far as they fit what
   you clicked. Removing a bookmark never touches the file or folder it points to, and does not ask.
 - After **Ctrl+D**, a note with the link **Go to Bookmarks now?** appears in the info line.
 
@@ -792,34 +792,34 @@ Explorer. Folders in it are groups.
 A **workspace** is a set of folders that you save by hand. A **session** is your open tabs,
 remembered all the time.
 
-- **Workspace > Save Current Tabs as Workspace...** saves the open tabs. Every saved workspace is listed at the bottom of the
+- **Workspace > Save current tabs as workspace...** saves the open tabs. Every saved workspace is listed at the bottom of the
   **Workspace** menu: click one to open it in new tabs. You can close the current tabs first, or keep them.
-- **Session > Start New Session...** starts remembering your tabs under a name. The window title
-  then shows the session. **Stop Session** stops remembering. Saved sessions are listed at the bottom of the **Session** menu (the
+- **Session > Start new session...** starts remembering your tabs under a name. The window title
+  then shows the session. **Stop session** stops remembering. Saved sessions are listed at the bottom of the **Session** menu (the
   one in use has a check mark): click one to bring it back.
-- **Workspace Manager** and **Session Manager** open a window with all the saved ones (see below).
-- **Create Shortcut to Workspace "Name"...** is in the Workspace menu once you have opened or saved a workspace, and
-  **Create Shortcut to Session "Name"...** is in the Session menu while a session is on. The shortcut starts the program with it.
+- **Workspace manager** and **Session manager** open a window with all the saved ones (see below).
+- **Create shortcut to workspace "Name"...** is in the Workspace menu once you have opened or saved a workspace, and
+  **Create shortcut to Session "Name"...** is in the Session menu while a session is on. The shortcut starts the program with it.
 
 Each workspace and session is one small file that you can copy to another computer. A folder
 that is not available (a drive that is not connected) is kept and shown as "(unavailable)"; press **F5** to try again.
 
-### The Workspace Manager and the Session Manager
+### The Workspace manager and the Session manager
 
 The window lists the saved ones (the session in use is marked "(in use)") with these buttons: **Open**, **Rename...**, **Delete**,
-**Create Shortcut...** and **Move to Volume...**. A double-click or Enter opens one, **F2** renames and **Delete** deletes. The **Advanced**
-check box also shows the number of tabs and when each was last changed, and an **Open Folder** button that opens the folder of the
+**Create shortcut...** and **Move to volume...**. A double-click or Enter opens one, **F2** renames and **Delete** deletes. The **Advanced**
+check box also shows the number of tabs and when each was last changed, and an **Open folder** button that opens the folder of the
 files in a new tab.
 
-**Move to Volume...** moves the file to a folder you choose, for example on a USB stick, to use it on another computer. The folders on the
+**Move to volume...** moves the file to a folder you choose, for example on a USB stick, to use it on another computer. The folders on the
 drive of the file are saved without the drive letter, so they still work when the stick has another letter there. Tabs on other drives keep
 their full path (you are warned first). The program does not remember where the file went: open it by starting the program with it (see
-[Starting from the Command Line](#starting-from-the-command-line)) or with a shortcut made by **Create Shortcut...**.
+[Starting from the Command Line](#starting-from-the-command-line)) or with a shortcut made by **Create shortcut...**.
 
-A workspace or session file shown in the list asks **Do you want to open this session now?** when you open it: **Open the Session**,
-**Open the File** or **Cancel**.
+A workspace or session file shown in the list asks **Do you want to open this session now?** when you open it: **Open the session**,
+**Open the file** or **Cancel**.
 
-## The Picture Viewer
+## The Picture viewer
 
 Open a picture to see it full screen. The viewer goes through the pictures of the list, in
 the order of the list.
@@ -841,38 +841,38 @@ the order of the list.
 
 ### The Right-Click Menu of the Viewer
 
-- **Close**, **Rotate Clockwise**, **Rotate Counterclockwise**, **Toggle Fullscreen**, **Normal Size** and **Stretch** do what the keys above do.
-- **Show Newest Picture Automatically** watches the folder of the picture on show. When another program makes a picture
+- **Close**, **Rotate clockwise**, **Rotate counterclockwise**, **Toggle fullscreen**, **Normal size** and **Stretch** do what the keys above do.
+- **Show newest picture automatically** watches the folder of the picture on show. When another program makes a picture
   there (an image generator, a scanner, a phone that syncs) the viewer waits until the file can be read and shows it. Turning
   it on shows the newest picture of the folder at once. It is off every time the viewer opens.
-- **Show Host URL** shows the web address the picture was downloaded from in the upper left corner, only the address.
+- **Show host URL** shows the web address the picture was downloaded from in the upper left corner, only the address.
   Click it to open it in your default browser; right-click it to choose another browser or to copy it. Pictures with no known address
   show nothing. The choice is kept for the tab you opened the viewer from, until you close the program.
-- **Rating Mode** (**Shift+R**): the number keys rate the picture on show: **2** to **9** at once, **1** waits two seconds
+- **Rating mode** (**Shift+R**): the number keys rate the picture on show: **2** to **9** at once, **1** waits two seconds
   for a **0** (**1** then **0** is 10), and a **0** on its own removes the rating. The rating is shown, and a second later the viewer goes on to the next
   picture. A picture that already has a rating shows "Current rating: 5" when it comes up. **Rating...** (**R**) opens the rating box.
 - **Copy** (**Ctrl+C**) puts the picture on the clipboard, as it is shown (a turn you have not saved is included), so it can be pasted
   into Paint, Word or a chat. When the picture is an unturned file on the disk, the file itself goes on the clipboard too, so pasting
   into a folder gives you the file.
-- **Move/Copy to Folder...** (**M**) opens the same window as in the explorer. After a **move** the viewer goes on to the next
+- **Move/Copy to folder...** (**M**) opens the same window as in the explorer. After a **move** the viewer goes on to the next
   picture; after a **copy** it stays on the same one.
-- **Move to Trash Folder** (**T**) moves the picture into a hidden folder called `Trash` next to it and goes on to the next
-  picture. Nothing is deleted. **Take Back from Trash Folder** (**Ctrl+Z**) puts the pictures back, the last one first, as long
+- **Move to trash folder** (**T**) moves the picture into a hidden folder called `Trash` next to it and goes on to the next
+  picture. Nothing is deleted. **Take back from trash folder** (**Ctrl+Z**) puts the pictures back, the last one first, as long
   as the viewer is open.
 - **Delete** (**Del**) moves the picture to the Recycle Bin, after a question.
 
 When files belong to the picture (`photo.xmp`, `photo.aae`, `photo.jpg.json`, or the RAW file of a JPEG and the other way round),
-**Move/Copy to Folder** and **Move to Trash Folder** ask whether they go along: **Yes** takes them too, **No** only the picture,
+**Move/Copy to folder** and **Move to trash folder** ask whether they go along: **Yes** takes them too, **No** only the picture,
 **Cancel** nothing. The viewer does not move pictures inside an archive or a playlist.
 
 **Turning a picture:** after **Ctrl+K** or **Ctrl+L** a panel in the lower right corner asks **Do you want to save the turned picture?**
 (**Yes**: Y, **No**: N or Enter, **Cancel**: Esc). A JPEG is turned without losing quality (only its orientation value changes), and a PNG keeps
-its prompt and other data. For other kinds (WebP, RAW, Photoshop, SVG, JPEG XL, a file in an archive) the panel offers **Save Copy...**
+its prompt and other data. For other kinds (WebP, RAW, Photoshop, SVG, JPEG XL, a file in an archive) the panel offers **Save copy...**
 instead, and the original is never changed. **No** keeps the turn for viewing only.
 
 A picture you delete or move to the Trash folder in the viewer can also be taken back with **Undo** in the explorer window afterwards.
 
-At the end of the list you can **Go to Next Folder**, **Start from Beginning** or **Close**. After 10
+At the end of the list you can **Go to next folder**, **Start from beginning** or **Close**. After 10
 seconds the first choice is made for you; move the mouse or press a key to stop the count.
 
 The viewer shows many kinds of pictures: JPEG, PNG, GIF (animated), BMP, WebP (animated too, new in version 1.2.0), TIFF, icons, SVG, JPEG XL, Photoshop (`.psd`) and
@@ -884,15 +884,15 @@ Click **Play** in the toolbar, or press **Ctrl+P**, to show the Play bar under t
 music and videos of the list.
 
 If your keyboard has a **Play/Pause** key, it opens the Play bar when the bar is closed. When the bar is open
-it works like the bar's **Play** / **Pause** button, and the **Previous Track** and **Next Track** keys work like
+it works like the bar's **Play** / **Pause** button, and the **Previous track** and **Next track** keys work like
 the **Previous** and **Next** buttons, as long as this program has the keyboard focus (a media player in front
 gets the keys itself).
 
 - **Previous**, **Play** (it becomes **Pause** while something plays) and **Next**.
-- **Play Mode:** Continuous Play (also called Slide Show), Single Play, Repeat, Demo Play, Intro Play or Random Order.
-- **Time per File (s)**, **End of List Action** (Go to Next Folder, Start from Beginning or Close),
-  **Ask First** and **Time-out (s)**.
-- **Stop** (the square button) closes the media player and ends the list. **Show Media Player**, at the right, brings the player
+- **Play mode:** Continuous play (also called Slide Show), Single play, Repeat, Demo play, Intro play or Random order.
+- **Time per file (s)**, **End of list action** (Go to next folder, Start from beginning or Close),
+  **Ask first** and **Time-out (s)**.
+- **Stop** (the square button) closes SweWolf Media Player and ends the list. **Show Media Player**, at the right, brings the player
   to the front.
 
 Pictures are shown in the picture viewer. Music and videos play in SweWolf Media Player, which
@@ -908,15 +908,15 @@ with the drive. Any other drive can be told to do the same (see
 [Where the Tracking Data Is Kept](#where-the-tracking-data-is-kept)).
 
 - **Read marks:** a file counts as read once you open it. Unread files are shown in bold (you can
-  choose bold, italic or both in the settings). A folder is **Unread**, **Partly Read** or **Read**, and the
-  status is shown under the tree. **Mark as Read** and **Mark as Unread** in the menus change it, also for whole folders.
-- **Jump to Last Opened File** goes to the file you opened last in a folder.
+  choose bold, italic or both in the settings). A folder is **Unread**, **Partly read** or **Read**, and the
+  status is shown under the tree. **Mark as read** and **Mark as unread** in the menus change it, also for whole folders.
+- **Jump to last opened file** goes to the file you opened last in a folder.
 - **The N and J buttons** *(new in version 1.2.0)* at the right end of the info line: **J** does the same as
-  **Jump to Last Opened File**, and **N** goes to the next new file, the unread file created right after the newest
+  **Jump to last opened file**, and **N** goes to the next new file, the unread file created right after the newest
   file you have already read. Handy for a folder that another program keeps filling.
-- **Rating and Expectation** (**Ctrl+R** and **Ctrl+E**): your own numbers from 1 to 10 for files and
+- **Rating and expectation** (**Ctrl+R** and **Ctrl+E**): your own numbers from 1 to 10 for files and
   folders. A rating is a whole number; an expectation may have decimals. An empty box removes the value.
-- **Tags of a folder:** **Set Tags...** in the tree menu writes the tags to the `desktop.ini` of the folder, the way Windows does.
+- **Tags of a folder:** **Set tags...** in the tree menu writes the tags to the `desktop.ini` of the folder, the way Windows does.
   They are shown under the tree.
 - **Where a file came from** (the web addresses of a download) is remembered as described under [The Details Pane](#the-details-pane).
 
@@ -927,35 +927,35 @@ Renaming, moving and deleting in this program keeps all of this correct. Changes
 - **Drag files out** of the list to other programs, such as Windows Explorer or the upload box of a web page.
 - **Drop files in** from Windows Explorer onto the list or onto a folder in the tree: they are
   copied or moved, as in Explorer (**Ctrl** copies, **Shift** moves; by default a move on the same drive and a copy to another). With the **right
-  mouse button** a menu asks: **Copy Here**, **Move Here**, **Create Shortcut Here** or **Cancel**.
+  mouse button** a menu asks: **Copy here**, **Move here**, **Create shortcut Here** or **Cancel**.
 - **Drop a picture** from a web browser onto the list or a folder in the tree to save it there.
 - Dropping files into the Bookmarks folder makes bookmarks.
 - **Drop files on a program** (`.exe`, `.com`, `.bat`, `.cmd` or `.scr`) in the list to start it with the dropped files as arguments, as Windows Explorer does.
 
-**Tools > Settings > Drag and Drop** can turn off dropping files into the program.
+**Tools > Settings > Drag and drop** can turn off dropping files into the program.
 
-## Starting Programs
+## Starting programs
 
 Before the program starts a program (a double-click or Enter on it in the list, a bookmark that points to it, or files dropped on it) it
-asks **Do you want to start this program?** (for a program inside a compressed file: **This program is inside a compressed file. Do you want to start it?**). The window is called **Security Check**. It shows the program's own icon (or the icon of its file type), the name and the whole path, and then, a moment later, what can be read from
+asks **Do you want to start this program?** (for a program inside a compressed file: **This program is inside a compressed file. Do you want to start it?**). The window is called **Security check**. It shows the program's own icon (or the icon of its file type), the name and the whole path, and then, a moment later, what can be read from
 the file: product, description, company, version, size, date and where it was downloaded from.
 
 - **Start** starts the program (a PowerShell script runs in a PowerShell window that stays open; with .ps1 unchecked in Settings, Windows opens it in Notepad instead). **Cancel** does not. For a script (a batch file, VBScript, JavaScript, PowerShell, Python), or any file type of your own that looks like text, **Open in Visual Studio Code** (or **Open in Notepad**; for a PowerShell script **Open in Windows PowerShell ISE**) shows it in your text editor, so you can read what it does before you start it. **Send to VirusTotal** (above the boxes) checks the file on VirusTotal, as in the right-click menu; only that file is checked, not the files (such as DLL files) it uses.
-- **Don't Ask Again for This File** (used only when you press Start) remembers that file by its path.
+- **Don't ask again for this file** (used only when you press Start) remembers that file by its path.
 - **Don't Ask Again for** a file type (used only when you press Start) names the kind of file and its extensions, for example "VBScript Files (.vbs, .vbe)", and
   takes them off the list of file types that count as programs. Put them back in **Tools > Settings > Security**. Not offered for a program inside a compressed file.
-- **Don't Ask Again for Any File** (used only when you press Start) turns the question off. Turn it on again in **Tools > Settings > Security**.
-- A program **inside a compressed file** has its own setting, **Ask Before Starting a Program Inside a Compressed File**. The question then has a warning
-  and **Cancel** is the default button. **Don't Ask Again for Any Program Inside** (the name of the compressed file) stops the question for every program in that one compressed file; "Don't Ask Again for Any Program Inside a Compressed File" turns only that setting off.
+- **Don't ask again for any file** (used only when you press Start) turns the question off. Turn it on again in **Tools > Settings > Security**.
+- A program **inside a compressed file** has its own setting, **Ask before starting a program Inside a Compressed File**. The question then has a warning
+  and **Cancel** is the default button. **Don't Ask Again for Any Program Inside** (the name of the compressed file) stops the question for every program in that one compressed file; "Don't ask again for any program inside a compressed file" turns only that setting off.
 
 In **Tools > Settings > Security** you can also:
 
 - Choose which kinds of files count as programs with check boxes (programs, installers, batch files, VBScript, JavaScript, Windows Script Host
   files, HTML applications, PowerShell scripts, Python scripts, Java programs) and add other file types of your own, separated by semicolons.
   Right-click the box of your own file types for **Clear**.
-- Press **Ask Again About All Programs...** to forget every "Don't Ask Again for This File" you chose. It happens at once, not when you press OK.
+- Press **Ask again about all programs...** to forget every "Don't ask again for this file" you chose. It happens at once, not when you press OK.
 
-Windows' own **More Options** menu is not covered: Windows asks for itself there.
+Windows' own **More options** menu is not covered: Windows asks for itself there.
 
 ## Settings
 
@@ -963,42 +963,42 @@ Open **Tools > Settings**. The window has the tabs **General**, **Files**, **Men
 
 - **Appearance, Style:** Light, Dark, System (follows Windows) or Cyber Cyan.
 - **Font:** the font of the file list and the folder tree (the size is set with Ctrl + mouse wheel).
-- **Progress Bars:** **Square** or **Rounded**.
-- **Unread Files:** how unread files look (bold, italic).
-- **Drag and Drop:** turn off dropping files into the program.
-- **Hidden Files** (Files tab): the extensions that count as hidden, extra extensions to hide inside archives, and the warning when
+- **Progress bars:** **Square** or **Rounded**.
+- **Unread files:** how unread files look (bold, italic).
+- **Drag and drop:** turn off dropping files into the program.
+- **Hidden files** (Files tab): the extensions that count as hidden, extra extensions to hide inside archives, and the warning when
   all files are selected but hidden items are not.
-- **File Names** (Files tab): hide extensions of known file types, always show extensions for files in the folder tree, show the registered name of file types in the Type column, the
-  offer to move renamed videos, and two check boxes, **Use SweWolf File Explorer's Own Definition of Icons (Recommended)** (Windows 11 only) and
-  **Use SweWolf File Explorer's Own Definition of File Type Names (Recommended)**. They give common file types (for example mp3, wav,
+- **File names** (Files tab): hide extensions of known file types, always show extensions for files in the folder tree, show the registered name of file types in the Type column, the
+  offer to move renamed videos, and two check boxes, **Use SweWolf File Explorer's own definition of icons (recommended)** (Windows 11 only) and
+  **Use SweWolf File Explorer's own definition of file type names (recommended)**. They give common file types (for example mp3, wav,
   mkv, jpg) a friendlier name and icon. Your own choices are in `FileTypes.json` (see below).
-- **Folder Tree** (Menus tab): whether a right-click selects the folder.
-- **Security:** your own VirusTotal API key (see [Checking a File on VirusTotal](#checking-a-file-on-virustotal)); ask before a program is started (and, separately, one inside a compressed file), which file types count as programs, and forgetting the "Don't Ask Again" choices (see Starting Programs).
-- **Terminal Menu:** which of the three terminals are in the menus.
-- **Folder Tree Menu** and **File List Menu** (Menus tab, new in version 1.1.0): one check box for each item of the right-click menus;
-  a checked item is shown (all are shown at first). Open, Cut, Copy, Paste, Delete, Rename, Properties and **More Options** are always shown.
+- **Folder tree** (Menus tab): whether a right-click selects the folder.
+- **Security:** your own VirusTotal API key (see [Checking a File on VirusTotal](#checking-a-file-on-virustotal)); ask before a program is started (and, separately, one inside a compressed file), which file types count as programs, and forgetting the "Don't Ask Again" choices (see Starting programs).
+- **Terminal menu:** which of the three terminals are in the menus.
+- **Folder tree Menu** and **File list menu** (Menus tab, new in version 1.1.0): one check box for each item of the right-click menus;
+  a checked item is shown (all are shown at first). Open, Cut, Copy, Paste, Delete, Rename, Properties and **More options** are always shown.
 - **Search** tab (new in version 1.1.0): the standard list of folders to leave out of searches (see [Searching](#searching)).
-- **Scrapers** tab (new in version 1.1.0): your own free TMDB API key for **Download NFO File...**.
-  **Album Covers** *(new in version 1.3.0)*: with **Look Up Missing Album Covers on the Internet** checked (the default), a music file that has no picture inside it
+- **Scrapers** tab (new in version 1.1.0): your own free TMDB API key for **Download NFO file...**.
+  **Album covers** *(new in version 1.3.0)*: with **Look up missing album covers on the internet** checked (the default), a music file that has no picture inside it
   and no cover picture in its folder gets its album cover from the internet. The cover is shown as the folder picture under the tree and
   as the preview under the list. Only the artist and album names are sent, only when the file's tags name both. A folder that already has a
-  folder picture (for example `Folder.jpg`) is never looked up. **Keep the Covers** chooses where a cover is saved: **In the Same Folder as the Audio File**
+  folder picture (for example `Folder.jpg`) is never looked up. **Keep the covers** chooses where a cover is saved: **In the same folder as the audio file**
   (the default) saves it as a hidden `Folder.jpg` in the folder, but only when everything in that folder is one album (or one song);
-  **In My User Account** writes nothing into the folders of your audio files. If that folder cannot be written to, the cover is kept in your user
-  account instead. **Look for the Cover of a Single** lets a song that was also released as a single show that single's cover as its preview
-  picture (the folder picture stays the album's; with **In the Same Folder as the Audio File** a single's cover is also saved as a hidden picture with the
-  song's own name, for example `Song.jpg` beside `Song.mp3`, unless such a picture is there already): **Never (Album Covers Only)**, **For Every Song** (the default; a song that is no single
-  gets its album cover), or **Only When the Folder Is Not One Album** (only for loose songs and mixed folders). A cover that is built into
+  **In my user account** writes nothing into the folders of your audio files. If that folder cannot be written to, the cover is kept in your user
+  account instead. **Look for the cover of a single** lets a song that was also released as a single show that single's cover as its preview
+  picture (the folder picture stays the album's; with **In the same folder as the audio file** a single's cover is also saved as a hidden picture with the
+  song's own name, for example `Song.jpg` beside `Song.mp3`, unless such a picture is there already): **Never (album covers only)**, **For every song** (the default; a song that is no single
+  gets its album cover), or **Only when the folder is not one album** (only for loose songs and mixed folders). A cover that is built into
   the music file always comes first. You can choose the order of the sources (Cover Art Archive, iTunes, Discogs). Discogs is only used when you
   enter your own free token. Covers found are also kept in the program's own folder in your user account, so each album is looked up once.
 - **Troubleshooting** tab: what is written to the log files (see below).
-- **When the Program Is Started Again** (General tab): what happens when you start the program while it is already running (from a shortcut, or from another SweWolf program that opens a folder or file here). **Use the Running Window** (the default) brings the running window to the front; a folder you named opens in a new tab there, a file opens in a new tab with the file selected, a picture opens in the picture viewer, and a workspace or session file opens as usual. **Start a New Window** opens another window, as older versions did. **Ask** shows the question "What do you want to do?" (Use the Running Window / Open a New Window / Cancel); it asks every time, also when you named a folder or file. If a session is on in the running window, you are always asked first (Open a New Window / Use the Running Window / Cancel), because a session records every change to the tabs; the default is Open a New Window. If you start the program with a session file (for example from a shortcut made in the Session Manager), the window that has that session on comes to the front, with no question and whatever the setting says; if no window has it, the session opens in a new window. If the running window cannot take the request at that moment (it is still starting, a dialog is open, or it does not answer), a new window opens anyway. The running window is the one with the same program file in the same place.
-- **Updates:** **Check for a New Version at Startup** (on by default). A moment after the program starts it asks GitHub whether a newer version has been released. If there is one, **Version x.y.z Available** appears at the right end of the menu bar; click it to open the release page in your web browser. Nothing is downloaded or installed, and nothing happens when you are offline. **Help > About** also tells you whether you have the latest version.
+- **When the program is started again** (General tab): what happens when you start the program while it is already running (from a shortcut, or from another SweWolf program that opens a folder or file here). **Use the running window** (the default) brings the running window to the front; a folder you named opens in a new tab there, a file opens in a new tab with the file selected, a picture opens in the picture viewer, and a workspace or session file opens as usual. **Start a new window** opens another window, as older versions did. **Ask** shows the question "What do you want to do?" (Use the running window / Open a new window / Cancel); it asks every time, also when you named a folder or file. If a session is on in the running window, you are always asked first (Open a new window / Use the running window / Cancel), because a session records every change to the tabs; the default is Open a new window. If you start the program with a session file (for example from a shortcut made in the Session manager), the window that has that session on comes to the front, with no question and whatever the setting says; if no window has it, the session opens in a new window. If the running window cannot take the request at that moment (it is still starting, a dialog is open, or it does not answer), a new window opens anyway. The running window is the one with the same program file in the same place.
+- **Updates:** **Check for a new version at startup** (on by default). A moment after the program starts it asks GitHub whether a newer version has been released. If there is one, **Version x.y.z Available** appears at the right end of the menu bar; click it to open the release page in your web browser. Nothing is downloaded or installed, and nothing happens when you are offline. **Help > About** also tells you whether you have the latest version.
 - **Media Player** (its own tab, the last one; only shown when the player is found): preload SweWolf Media Player in the background at startup (on by default; only shown when the player is found). The first start of the player can be slow while your antivirus program scans its files; the preload does that once, with no window, so videos open fast later.
 
 The settings are saved in `%AppData%\SweWolfSoftware\SwewolfFileExplorer\settings.json`.
 
-### Your Own File Type Names and Icons
+### Your Own File type Names and Icons
 
 To give a file type your own name or icon, make the file `%AppData%\SweWolfSoftware\SwewolfFileExplorer\FileTypes.json`, for example:
 
@@ -1047,7 +1047,7 @@ The switches of Windows Explorer that matter most also work:
 | Ctrl+Z | Undo the last delete, rename, move, copy or new folder / file |
 | Ctrl+Shift+C | Copy the path of the selected items |
 | Ctrl+Shift+N | New folder |
-| Ctrl+M | Move/Copy to Folder... |
+| Ctrl+M | Move/Copy to folder... |
 | Ctrl+S | Save the playlist that is shown |
 | Ctrl+T | New tab |
 | Ctrl+N | New window |
@@ -1062,7 +1062,7 @@ The switches of Windows Explorer that matter most also work:
 | Ctrl+R / Ctrl+E | Rating / expectation |
 | Ctrl+P | Show or hide the Play bar |
 | Play/Pause key | Open the Play bar; with it open: Play / Pause |
-| Previous / Next Track keys | With the Play bar open: Previous / Next |
+| Previous / Next track keys | With the Play bar open: Previous / Next |
 | Ctrl+Plus / Ctrl+Minus | Bigger or smaller text |
 | Ctrl+0 | Normal text size |
 | Ctrl + mouse wheel | Bigger or smaller text |
@@ -1072,16 +1072,16 @@ The switches of Windows Explorer that matter most also work:
 ## Log Files
 
 Errors are written to `errors.log` in
-`%AppData%\SweWolfSoftware\SwewolfFileExplorer\Logs`. **Help > Open Log File** opens it and
-**Help > Open Log Folder** shows the folder in a new tab. Errors are always logged, and the file stays small.
+`%AppData%\SweWolfSoftware\SwewolfFileExplorer\Logs`. **Help > Open log file** opens it and
+**Help > Open log folder** shows the folder in a new tab. Errors are always logged, and the file stays small.
 
 **Tools > Settings > Troubleshooting** has three check boxes, all off normally:
 
-- **Log Warnings:** things the program handled by itself, for example "access denied" before it asked for administrator
+- **Log warnings:** things the program handled by itself, for example "access denied" before it asked for administrator
   permission. They start with "Warning:".
-- **Log Searches:** a file `search.log`, made new for every search, with what was searched, how long it took, and the folders that
+- **Log searches:** a file `search.log`, made new for every search, with what was searched, how long it took, and the folders that
   could not be read.
-- **Log All Internet Calls:** `internet.log`, what the program asked the internet for (TMDB, MusicBrainz and so on).
+- **Log all internet calls:** `internet.log`, what the program asked the internet for (TMDB, MusicBrainz and so on).
 
 ## Troubleshooting
 
@@ -1110,10 +1110,10 @@ gives the download address (https://github.com/SweWolf/FileInfoViewer) and offer
 
 **Windows asks for permission when I copy, delete or rename.**
 The folder is protected (for example under `C:\Program Files`). Say yes to continue as the administrator, or no to cancel. See
-[Folders That Need Administrator Permission](#folders-that-need-administrator-permission).
+[Folders That Need Administrator permission](#folders-that-need-administrator-permission).
 
 **A drive I connected does not show.**
 Press **F5**, or wait a few seconds. The drives are checked all the time.
 
 **Something went wrong.**
-Look at **Help > Open Log File**.
+Look at **Help > Open log file**.

@@ -13,7 +13,7 @@ namespace SwewolfFileExplorer.Views;
 /// </summary>
 public sealed class ConflictDialog : Window
 {
-    private readonly CheckBox _forAll = new() { Content = "Do This for All Conflicts", Margin = new Thickness(0, 16, 0, 0) };
+    private readonly CheckBox _forAll = new() { Content = "Do this for all conflicts", Margin = new Thickness(0, 16, 0, 0) };
 
     public ConflictChoice Choice { get; private set; } = ConflictChoice.Cancel;
     public bool ForAll => _forAll.IsChecked == true;
@@ -88,9 +88,9 @@ public sealed class ConflictDialog : Window
             b.Click += (_, _) => { Choice = choice; DialogResult = choice != ConflictChoice.Cancel; Close(); };
             return b;
         }
-        buttons.Children.Add(Make(info.ReplaceIsPermanent ? "Replace Permanently" : "Replace", ConflictChoice.Replace));
-        buttons.Children.Add(Make("Keep Both", ConflictChoice.KeepBoth, isDefault: true));
-        buttons.Children.Add(Make("Keep Both, Rename Old", ConflictChoice.KeepBothRenameOld));
+        buttons.Children.Add(Make(info.ReplaceIsPermanent ? "Replace permanently" : "Replace", ConflictChoice.Replace));
+        buttons.Children.Add(Make("Keep both", ConflictChoice.KeepBoth, isDefault: true));
+        buttons.Children.Add(Make("Keep both, rename old", ConflictChoice.KeepBothRenameOld));
         buttons.Children.Add(Make("Skip", ConflictChoice.Skip));
         buttons.Children.Add(Make("Cancel", ConflictChoice.Cancel, isCancel: true));
         panel.Children.Add(buttons);

@@ -4,7 +4,7 @@ using System.Windows;
 namespace SwewolfFileExplorer.Helpers;
 
 /// <summary>
-/// The font an unread file gets in the list (Settings > Unread Files: bold and/or italic). The list binds to the one
+/// The font an unread file gets in the list (Settings > Unread files: bold and/or italic). The list binds to the one
 /// <see cref="Instance"/>, so a change in Settings shows at once.
 /// </summary>
 public sealed class UnreadStyle : INotifyPropertyChanged

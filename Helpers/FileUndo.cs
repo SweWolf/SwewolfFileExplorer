@@ -195,7 +195,7 @@ public sealed class CopyUndo(List<(string Path, long Length, DateTime WriteUtc)>
         if (remove.Count > 0)
         {
             var outcome = await FolderTabViewModel.RunWithProgressAsync((progress, token) => FileDelete.RunAsync(remove, false, progress, token),
-                "Undo Copy", $"{remove.Count} files", ParentOf(remove[0].Path) ?? "", heading: "Removing what the copy made",
+                "Undo copy", $"{remove.Count} files", ParentOf(remove[0].Path) ?? "", heading: "Removing what the copy made",
                 icon: IconHelper.GetRecycleBinIcon(full: true));
             foreach (var d in outcome.Done) removedFiles.Add(d.From);
             foreach (var f in outcome.Failed) problems.Add((f.Name, f.Reason));
@@ -232,7 +232,7 @@ public sealed class CreatedUndo(string path, bool isDirectory, long length, Date
 
     private string Name => Path.GetFileName(_path.TrimEnd('\\', '/'));
 
-    public override string Text => _isDirectory ? "Undo New Folder" : "Undo New File";
+    public override string Text => _isDirectory ? "Undo new folder" : "Undo new file";
     public override string Tip  => $"Remove \"{Name}\" again" + (_isDirectory ? ", as long as it is empty." : ", as long as it is unchanged (it goes to the Recycle Bin).") + "\n(Ctrl+Z)";
 
     public static CreatedUndo? ForNewFolder(string path) => Directory.Exists(path) ? new CreatedUndo(path, true, 0, default) : null;

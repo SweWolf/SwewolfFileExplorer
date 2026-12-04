@@ -35,13 +35,13 @@ public sealed class TabSetManagerWindow : Window
     private readonly Button _open = Make("Open");
     private readonly Button _renameButton = Make("Rename...");
     private readonly Button _deleteButton = Make("Delete");
-    private readonly Button _shortcut = Make("Create Shortcut...");
-    private readonly Button _moveButton = Make("Move to Volume...");
-    private readonly Button _folder = Make("Open Folder");
+    private readonly Button _shortcut = Make("Create shortcut...");
+    private readonly Button _moveButton = Make("Move to volume...");
+    private readonly Button _folder = Make("Open folder");
     private readonly CheckBox _advanced = new() { Content = "Advanced", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 16, 0) };
     private readonly GridViewColumn _nameColumn = new() { Header = "Name", Width = 400 };
     private readonly GridViewColumn _tabsColumn = new() { Header = "Tabs", Width = 70 };
-    private readonly GridViewColumn _changedColumn = new() { Header = "Last Changed", Width = 160 };
+    private readonly GridViewColumn _changedColumn = new() { Header = "Last changed", Width = 160 };
 
     /// <summary>What to do after the window closed.</summary>
     public ManagerAction Action { get; private set; } = ManagerAction.None;
@@ -139,8 +139,8 @@ public sealed class TabSetManagerWindow : Window
         };
 
         _empty.Text = kind == StoreKind.Workspace
-            ? "No workspaces saved yet. Use Workspace > Save Current Tabs as Workspace."
-            : "No sessions yet. Use Session > Start New Session.";
+            ? "No workspaces saved yet. Use Workspace > Save current tabs as workspace."
+            : "No sessions yet. Use Session > Start new session.";
 
         _list.SelectionChanged += (_, _) => UpdateButtons();
         _list.MouseDoubleClick += (_, e) => { if (e.OriginalSource is FrameworkElement { DataContext: Row }) Finish(ManagerAction.Open); };

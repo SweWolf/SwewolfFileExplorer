@@ -92,7 +92,7 @@ public class AppSettings
 
     /// <summary>
     /// Do not show the extension of known file types (.txt, .jpg ...), as Windows' Folder Options > "Hide extensions for known file types". Off to
-    /// begin with: the extensions are shown (the user's wish; Windows hides them by default). The ".ext" button in the toolbar and Settings > File Names.
+    /// begin with: the extensions are shown (the user's wish; Windows hides them by default). The ".ext" button in the toolbar and Settings > File names.
     /// </summary>
     public bool HideKnownExtensions { get; set; }
 
@@ -114,18 +114,18 @@ public class AppSettings
 
     /// <summary>
     /// A right-click on a folder of the tree selects it first (and so opens it in the list), as a right-click on a file does in the list
-    /// (Settings > Folder Tree). Off: the selection stays where it is and the folder under the mouse gets an outline while its menu is open,
+    /// (Settings > Folder tree). Off: the selection stays where it is and the folder under the mouse gets an outline while its menu is open,
     /// as in Windows Explorer.
     /// </summary>
     public bool RightClickSelectsTreeNode { get; set; } = true;
 
-    /// <summary>Tools > Settings > Folder Tree > "Start with the Full Folder Tree" (on by default): how the switch above the tree starts. Off: it starts in "hide parents" mode.</summary>
+    /// <summary>Tools > Settings > Folder tree > "Start with the full folder tree" (on by default): how the switch above the tree starts. Off: it starts in "hide parents" mode.</summary>
     public bool StartWithFullTree { get; set; } = true;
 
-    /// <summary>Tools > Settings > General > Address Bar (on by default): the Tab key in the address bar suggests a folder, as in the Command Prompt. Off: Tab moves to the next control.</summary>
+    /// <summary>Tools > Settings > General > Address bar (on by default): the Tab key in the address bar suggests a folder, as in the Command Prompt. Off: Tab moves to the next control.</summary>
     public bool TabSuggestsFolders { get; set; } = true;
 
-    /// <summary>Cut, Copy, Paste, Rename and Delete icon buttons in the info line under the list (Settings > General > File Buttons).</summary>
+    /// <summary>Cut, Copy, Paste, Rename and Delete icon buttons in the info line under the list (Settings > General > File buttons).</summary>
     public bool ShowFileButtons { get; set; } = true;
 
     /// <summary>
@@ -161,7 +161,7 @@ public class AppSettings
     /// (Settings > Scrapers; <c>Tmdb.GetApiKey / SetApiKey</c>). Empty = "Download NFO File..." asks for it.</summary>
     public string TmdbApiKeyProtected { get; set; } = "";
 
-    /// <summary>Settings > Scrapers > Album Covers > "Look Up Missing Album Covers on the Internet" (on by default, the user's choice 2026-11-28):
+    /// <summary>Settings > Scrapers > Album covers > "Look Up Missing Album Covers on the Internet" (on by default, the user's choice 2026-11-28):
     /// music files with no picture inside and no Folder.jpg get a cover from the internet (<see cref="OnlineCovers"/>). Artist and album names leave the computer.</summary>
     public bool LookUpOnlineCovers { get; set; } = true;
     /// <summary>True: a cover found is also saved as a hidden Folder.jpg in the album's folder (when it can be written to); false: only kept in the user account.</summary>
@@ -205,7 +205,7 @@ public class AppSettings
     /// <summary>The order of the columns of the Find Folder grid, as column numbers separated by commas (0 Name, 1 Location, 2 Date Created, 3 Date Modified); empty = the default order.</summary>
     public string FindFolderColumns { get; set; } = "";
 
-    /// <summary>Settings > Files > Hidden Files > "Warn When All Files Are Selected but Hidden Items Are Not" (on by default): a red warning in the
+    /// <summary>Settings > Files > Hidden Files > "Warn when all files are selected but hidden items are not" (on by default): a red warning in the
     /// info line while everything shown is selected and the folder has hidden items that are not shown (they are not copied or moved with the selection).</summary>
     public bool WarnHiddenNotSelected { get; set; } = true;
 
@@ -258,7 +258,7 @@ public class AppSettings
     public Dictionary<string, MirrorChoice> MirrorChoices { get; set; } = new();
     public MirrorChoice? MirrorLast { get; set; }
 
-    /// <summary>Show "Open in Terminal" (Windows Terminal) in the right-click menus of folders (Settings > Terminal Menu).</summary>
+    /// <summary>Show "Open in Terminal" (Windows Terminal) in the right-click menus of folders (Settings > Terminal menu).</summary>
     public bool ShowOpenInTerminal { get; set; } = true;
 
     /// <summary>Show "Open in PowerShell" in the right-click menus of folders.</summary>
@@ -269,7 +269,7 @@ public class AppSettings
 
     /// <summary>
     /// After a video file is renamed with "Use Smart Name", offer to move it into Movies or TV Shows\Show Name in the
-    /// user's Videos folder (TeraTool did). Off to begin with (Settings > File Names).
+    /// user's Videos folder (TeraTool did). Off to begin with (Settings > File names).
     /// </summary>
     public bool SuggestMoveAfterSmartRename { get; set; } = false;
 

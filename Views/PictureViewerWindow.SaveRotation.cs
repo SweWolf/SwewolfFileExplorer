@@ -54,7 +54,7 @@ public partial class PictureViewerWindow
         RotateQuestion.Text = "Do you want to save a turned copy of this picture?";
         RotateHint.Text = $"{reason}{only} The original file will not be changed: the copy is a new PNG or JPEG file. " +
                           "Cancel puts the picture back as it was. Enter means No.";
-        RotateYes.Content = "Save Copy... (Y)";
+        RotateYes.Content = "Save copy... (Y)";
     }
 
     private void HideRotateSavePanel(bool restartSlideShow)
@@ -148,8 +148,8 @@ public partial class PictureViewerWindow
 
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Save a Turned Copy",
-            Filter = "PNG Picture (*.png)|*.png|JPEG Picture (*.jpg)|*.jpg",
+            Title = "Save a turned copy",
+            Filter = "PNG picture (*.png)|*.png|JPEG picture (*.jpg)|*.jpg",
             FilterIndex = 1,
             DefaultExt = "png",
             AddExtension = true,

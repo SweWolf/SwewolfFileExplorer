@@ -44,8 +44,8 @@ public partial class MainWindow
                         ("Type", IconHelper.GetTypeNameForName(file.Name)),
                         (playlist ? "Entries" : "Items", VM.CurrentItems.Count.ToString()),
                         ("Size", DriveRow.FormatSize(file.Length)),
-                        ("Date Modified", Converters.DateTimeConverter.Format(file.LastWriteTime)),
-                        ("Date Created", Converters.DateTimeConverter.Format(file.CreationTime))
+                        ("Date modified", Converters.DateTimeConverter.Format(file.LastWriteTime)),
+                        ("Date created", Converters.DateTimeConverter.Format(file.CreationTime))
                     }, nodePath: node, fileForViewer: true);
                     return;
                 }
@@ -63,7 +63,7 @@ public partial class MainWindow
             {
                 ("Folders", folders > 0 ? folders.ToString() : ""),
                 ("Files", (selected.Count - folders).ToString()),
-                ("Total Size", total > 0 ? DriveRow.FormatSize(total) : "")
+                ("Total size", total > 0 ? DriveRow.FormatSize(total) : "")
             });
             return;
         }
@@ -90,7 +90,7 @@ public partial class MainWindow
         if (item.IsDirectory)
         {
             Row("Type", item.TypeName);
-            Row("Date Modified", modified);
+            Row("Date modified", modified);
         }
         else if (AudioTagReader.HasTags(item.FullPath) || AudioTagReader.IsCdTrackName(item.FullPath))   // music (a CD track too)
         {
@@ -102,7 +102,7 @@ public partial class MainWindow
             Row("Bitrate", bitrate);
             bool cdTrack = AudioTagReader.IsCdTrackName(item.FullPath);
             Row("Size", cdTrack ? "" : size);   // a CD track's 44-byte stub says nothing
-            Row("Date Modified", cdTrack ? "" : modified);   // nor does its date (always 1994-12-31)
+            Row("Date modified", cdTrack ? "" : modified);   // nor does its date (always 1994-12-31)
         }
         else if (MediaPlayerLauncher.IsVideo(item.FullPath) || DiscImage.IsVideoDisc(item.FullPath))
         {
@@ -112,30 +112,30 @@ public partial class MainWindow
             Row("Dimensions", dims);
             Row("Bitrate", bitrate);
             Row("Size", size);
-            Row("Date Modified", modified);
+            Row("Date modified", modified);
         }
         else if (ThumbnailLoader.IsImage(item.FullPath))
         {
             Row("Type", item.TypeName);
             Row("Dimensions", dims);
             Row("Size", size);
-            Row("Date Taken", tags?.DateTaken is { } taken ? Converters.DateTimeConverter.Format(taken) : "");   // the EXIF date, when the picture has one
-            Row("Date Modified", modified);
+            Row("Date taken", tags?.DateTaken is { } taken ? Converters.DateTimeConverter.Format(taken) : "");   // the EXIF date, when the picture has one
+            Row("Date modified", modified);
         }
         else if (AudioTagReader.HasVersionInfo(item.FullPath))   // a program or library
         {
             Row("Type", item.TypeName);
-            Row("Product Name", tags?.ProductName);
-            Row("Product Version", tags?.ProductVersion);
+            Row("Product name", tags?.ProductName);
+            Row("Product version", tags?.ProductVersion);
             Row("Size", size);
-            Row("Date Modified", modified);
+            Row("Date modified", modified);
         }
         else
         {
             Row("Type", item.TypeName);
             Row("Size", size);
-            Row("Date Modified", modified);
-            Row("Date Created", item.DateCreated == default ? "" : Converters.DateTimeConverter.Format(item.DateCreated));
+            Row("Date modified", modified);
+            Row("Date created", item.DateCreated == default ? "" : Converters.DateTimeConverter.Format(item.DateCreated));
         }
 
         Row("Rating", item.RatingText);

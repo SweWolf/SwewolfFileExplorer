@@ -14,7 +14,7 @@ namespace SwewolfFileExplorer;
 /// </summary>
 public partial class MainWindow
 {
-    private const string DriveDataHeader = "Store Tracking Data (Read Marks, Folder Options, Ratings...) Locally on This Drive";
+    private const string DriveDataHeader = "Store tracking data (read marks, folder options, ratings...) locally on this drive";
 
     private bool _driveDataBusy;
 
@@ -57,8 +57,8 @@ public partial class MainWindow
         if (_treeMenuNode != null && DriveRootOf(_treeMenuNode.FullPath) is { } root) ToggleDriveData(root);
     }
 
-    private const string CleanUpHeader = "Clean Up Tracking Data";
-    private const string CleanUpTitle  = "Clean Up Tracking Data";
+    private const string CleanUpHeader = "Clean up tracking data";
+    private const string CleanUpTitle  = "Clean up tracking data";
 
     /// <summary>Header, enabled state and tooltip of "Clean Up Tracking Data" for the drive <paramref name="root"/> (a CD or DVD has nothing to clean).</summary>
     private static void PrepareCleanUpItem(MenuItem item, string root)
@@ -182,7 +182,7 @@ public partial class MainWindow
               "No: keep new data on this computer, but leave the existing data in the backup folder on the drive.\n" +
               "Cancel: change nothing.";
 
-        var answer = MessageBox.Show(this, text, "Tracking Data Location", MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Yes);
+        var answer = MessageBox.Show(this, text, "Tracking data location", MessageBoxButton.YesNoCancel, MessageBoxImage.Question, MessageBoxResult.Yes);
         if (answer == MessageBoxResult.Cancel) return;
         bool move = answer == MessageBoxResult.Yes;
 

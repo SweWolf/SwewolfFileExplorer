@@ -46,17 +46,17 @@ public static class CdRipper
     {
         new("mp3", "MP3", ".mp3", new Quality[]
         {
-            new("Best (Variable, About 245 kbps)",  new[] { "-c:a", "libmp3lame", "-q:a", "0" }),
-            new("High (Variable, About 190 kbps)",  new[] { "-c:a", "libmp3lame", "-q:a", "2" }),
+            new("Best (variable, about 245 kbps)",  new[] { "-c:a", "libmp3lame", "-q:a", "0" }),
+            new("High (variable, about 190 kbps)",  new[] { "-c:a", "libmp3lame", "-q:a", "2" }),
             new("320 kbps",                         new[] { "-c:a", "libmp3lame", "-b:a", "320k" }),
             new("192 kbps",                         new[] { "-c:a", "libmp3lame", "-b:a", "192k" }),
             new("128 kbps",                         new[] { "-c:a", "libmp3lame", "-b:a", "128k" }),
         }),
-        new("flac", "FLAC (Lossless)", ".flac", new Quality[]
+        new("flac", "FLAC (lossless)", ".flac", new Quality[]
         {
-            new("Standard (Recommended)",                       new[] { "-c:a", "flac", "-compression_level", "5" }),
-            new("Smallest Files (Slowest, ≈ 0.5% Smaller)",     new[] { "-c:a", "flac", "-compression_level", "8" }),
-            new("Fastest (Largest Files, ≈ 5% Bigger)",         new[] { "-c:a", "flac", "-compression_level", "0" }),
+            new("Standard (recommended)",                       new[] { "-c:a", "flac", "-compression_level", "5" }),
+            new("Smallest files (slowest, ≈ 0.5% smaller)",     new[] { "-c:a", "flac", "-compression_level", "8" }),
+            new("Fastest (largest files, ≈ 5% bigger)",         new[] { "-c:a", "flac", "-compression_level", "0" }),
         }, "Compression:"),
         new("m4a", "M4A (AAC)", ".m4a", new Quality[]
         {

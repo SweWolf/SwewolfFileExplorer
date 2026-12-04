@@ -197,7 +197,7 @@ footer { margin-top:36px; color:var(--muted); font-size:.85rem; border-top:1px s
         }
 
         Add("Premiered", Single(LocalDate(First(root, "premiered") ?? First(root, "releasedate") ?? First(root, "aired"))));
-        Add("Season / Episode", kind == "episodedetails" ? Single(Combine(First(root, "season"), First(root, "episode"))) : Array.Empty<string>());
+        Add("Season / episode", kind == "episodedetails" ? Single(Combine(First(root, "season"), First(root, "episode"))) : Array.Empty<string>());
         Add("Status", Single(First(root, "status")));
         Add("Director", All(root, "director"));
         Add("Writer", All(root, "credits"));
@@ -495,9 +495,9 @@ footer { margin-top:36px; color:var(--muted); font-size:.85rem; border-top:1px s
     private static string KindName(string kind) => kind switch
     {
         "movie" => "Movie",
-        "tvshow" => "TV Show",
-        "episodedetails" => "TV Episode",
-        "musicvideo" => "Music Video",
+        "tvshow" => "TV show",
+        "episodedetails" => "TV episode",
+        "musicvideo" => "Music video",
         "album" => "Album",
         "artist" => "Artist",
         "season" => "Season",

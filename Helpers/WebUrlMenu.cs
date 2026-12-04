@@ -17,7 +17,7 @@ internal static class WebUrlMenu
         bool isWeb = WebBrowsers.IsWebAddress(url);
 
         var menu = new ContextMenu();
-        var openDefault = new MenuItem { Header = "Open in Default Browser", IsEnabled = isWeb, ToolTip = openHint };
+        var openDefault = new MenuItem { Header = "Open in default browser", IsEnabled = isWeb, ToolTip = openHint };
         openDefault.Click += (_, _) => open(url, null);
         menu.Items.Add(openDefault);
 

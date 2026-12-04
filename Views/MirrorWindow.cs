@@ -18,14 +18,14 @@ public sealed class MirrorWindow : Window
     private readonly MirrorChoice _choice;
     private readonly TextBox _folder = new() { MinWidth = 440, Padding = new Thickness(6, 4, 6, 4), VerticalContentAlignment = VerticalAlignment.Center };
     private readonly TextBlock _hint = new() { Opacity = 0.7, Margin = new Thickness(0, 6, 0, 0), TextWrapping = TextWrapping.Wrap, MinHeight = 20 };
-    private readonly CheckBox _subfolders = new() { Content = "Include Subfolders", Margin = new Thickness(0, 16, 0, 0) };
-    private readonly CheckBox _sinceCheck = new() { Content = "Only Files Modified Since", Margin = new Thickness(0, 12, 0, 0) };
+    private readonly CheckBox _subfolders = new() { Content = "Include subfolders", Margin = new Thickness(0, 16, 0, 0) };
+    private readonly CheckBox _sinceCheck = new() { Content = "Only files modified since", Margin = new Thickness(0, 12, 0, 0) };
     private readonly DatePicker _sinceDate = new() { Width = 140, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextBox _sinceTime = new() { Width = 64, Text = "00:00", Padding = new Thickness(6, 4, 6, 4), Margin = new Thickness(8, 0, 0, 0), VerticalContentAlignment = VerticalAlignment.Center };
     private readonly RadioButton _overwrite = new() { GroupName = "MirrorExisting", Content = "Overwrite", Margin = new Thickness(0, 0, 0, 4) };
-    private readonly RadioButton _keepOld   = new() { GroupName = "MirrorExisting", Content = "Overwrite, but Keep the Old File as \"Name (old 1)\"", Margin = new Thickness(0, 0, 0, 4) };
+    private readonly RadioButton _keepOld   = new() { GroupName = "MirrorExisting", Content = "Overwrite, but keep the old file as \"Name (old 1)\"", Margin = new Thickness(0, 0, 0, 4) };
     private readonly RadioButton _skip      = new() { GroupName = "MirrorExisting", Content = "Skip" };
-    private readonly CheckBox _sound = new() { Content = "Play a Sound When Finished", Margin = new Thickness(0, 16, 0, 0) };
+    private readonly CheckBox _sound = new() { Content = "Play a sound when finished", Margin = new Thickness(0, 16, 0, 0) };
 
     public string FolderPath { get; private set; } = "";
     public bool Subfolders { get; private set; }
@@ -37,7 +37,7 @@ public sealed class MirrorWindow : Window
     {
         _source = source;
         _choice = WebMirror.ChoiceFor(source);
-        Title = "Mirror to Folder";
+        Title = "Mirror to folder";
         FontSize = 14;
         SizeToContent = SizeToContent.WidthAndHeight;
         MaxWidth = 900;
@@ -49,11 +49,11 @@ public sealed class MirrorWindow : Window
         var panel = new StackPanel { Margin = new Thickness(24) };
 
         // The source (shown, not editable).
-        panel.Children.Add(Label("Copy the Files of This Web Folder:", 0));
+        panel.Children.Add(Label("Copy the files of this web folder:", 0));
         panel.Children.Add(new TextBox { Text = source, IsReadOnly = true, Padding = new Thickness(6, 4, 6, 4), MinWidth = 440 });
 
         // Target folder.
-        panel.Children.Add(Label("Target Folder (on a Drive or a Network Share):", 16));
+        panel.Children.Add(Label("Target folder (on a drive or a network share):", 16));
         var row = new DockPanel();
         var browse = new Button { Content = "Browse...", Padding = new Thickness(16, 5, 16, 5), Margin = new Thickness(8, 0, 0, 0) };
         DockPanel.SetDock(browse, Dock.Right);
@@ -72,7 +72,7 @@ public sealed class MirrorWindow : Window
         Button? last = null;
         if (_choice.LastMirror is { } lastTime)
         {
-            last = new Button { Content = "Since Last Mirror", Padding = new Thickness(12, 4, 12, 4), Margin = new Thickness(8, 0, 0, 0),
+            last = new Button { Content = "Since last mirror", Padding = new Thickness(12, 4, 12, 4), Margin = new Thickness(8, 0, 0, 0),
                                 ToolTip = $"The last mirror of this web folder finished {lastTime:g}." };
             last.Click += (_, _) => { _sinceCheck.IsChecked = true; _sinceDate.SelectedDate = lastTime.Date; _sinceTime.Text = lastTime.ToString("HH:mm"); };
             dateRow.Children.Add(last);
@@ -83,7 +83,7 @@ public sealed class MirrorWindow : Window
         _sinceCheck.Unchecked += (_, _) => UpdateDateEnabled();
 
         // Existing files.
-        panel.Children.Add(Label("If a File Already Exists in the Target Folder and Differs:", 16));
+        panel.Children.Add(Label("If a file already exists in the target folder and differs:", 16));
         _overwrite.ToolTip = "The old file goes to the Recycle Bin when it can (otherwise it is deleted).";
         _keepOld.ToolTip = "The old file is renamed to \"Name (old 1)\" (then (old 2) and so on); the new file gets the name.";
         _skip.ToolTip = "The file in the target folder is left as it is.";
@@ -97,7 +97,7 @@ public sealed class MirrorWindow : Window
 
         // Buttons.
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 18, 0, 0) };
-        var ok = new Button { Content = "Start Mirror", MinWidth = 115, Padding = new Thickness(16, 6, 16, 6), IsDefault = true };
+        var ok = new Button { Content = "Start mirror", MinWidth = 115, Padding = new Thickness(16, 6, 16, 6), IsDefault = true };
         ok.SetResourceReference(Control.BorderBrushProperty, SystemColors.AccentColorBrushKey);
         ok.BorderThickness = new Thickness(2);
         var cancel = new Button { Content = "Cancel", MinWidth = 115, Padding = new Thickness(16, 6, 16, 6), Margin = new Thickness(8, 0, 0, 0), IsCancel = true };

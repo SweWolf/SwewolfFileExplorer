@@ -61,7 +61,7 @@ public sealed class DriveRow : INotifyPropertyChanged
     /// Dropbox are folders, not drives, so they never show here.
     /// </summary>
     public static string TypeNameOf(System.IO.DriveType type, string? volumeLabel = null, string? fileSystem = null) =>
-        IsCloudDrive(type, volumeLabel, fileSystem) ? "Cloud Drive" : TypeNameOf(type);
+        IsCloudDrive(type, volumeLabel, fileSystem) ? "Cloud drive" : TypeNameOf(type);
 
     /// <summary>True for a cloud drive (today: Google Drive for desktop). Names and numbers only, no disk access.</summary>
     public static bool IsCloudDrive(System.IO.DriveType type, string? volumeLabel, string? fileSystem) =>
@@ -77,11 +77,11 @@ public sealed class DriveRow : INotifyPropertyChanged
 
     public static string TypeNameOf(System.IO.DriveType type) => type switch
     {
-        System.IO.DriveType.Fixed     => "Local Disk",
-        System.IO.DriveType.Removable => "Removable Disk",
-        System.IO.DriveType.Network   => "Network Drive",
-        System.IO.DriveType.CDRom     => "DVD/CD Drive",
-        System.IO.DriveType.Ram       => "RAM Disk",
+        System.IO.DriveType.Fixed     => "Local disk",
+        System.IO.DriveType.Removable => "Removable disk",
+        System.IO.DriveType.Network   => "Network drive",
+        System.IO.DriveType.CDRom     => "DVD/CD drive",
+        System.IO.DriveType.Ram       => "RAM disk",
         _                             => "Drive"
     };
 

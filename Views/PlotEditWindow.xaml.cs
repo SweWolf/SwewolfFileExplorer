@@ -19,7 +19,7 @@ public partial class PlotEditWindow : Window
         InitializeComponent();
 
         _mediaPath = mediaPath;
-        Title = $"Edit Plot - {Path.GetFileNameWithoutExtension(mediaPath)}";
+        Title = $"Edit plot - {Path.GetFileNameWithoutExtension(mediaPath)}";
         PromptText.Text = $"Plot of \"{Path.GetFileName(mediaPath)}\":";
 
         PlotBox.Text = NfoWriter.CurrentPlot(mediaPath);

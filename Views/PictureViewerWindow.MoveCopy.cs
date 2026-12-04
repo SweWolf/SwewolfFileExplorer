@@ -30,7 +30,7 @@ public partial class PictureViewerWindow
 
         if (IsPlaylist || !File.Exists(path))
         {
-            ShowOverlay("Move/Copy to Folder does not work for\npictures in a compressed file or a playlist");
+            ShowOverlay("Move/copy to folder does not work for\npictures in a compressed file or a playlist");
             return;
         }
 
@@ -43,7 +43,7 @@ public partial class PictureViewerWindow
             if (sides.Count == 0) return Array.Empty<string>();
 
             string verb = isMove ? "Move" : "Copy";
-            int answer = AskAboutSideFiles(isMove ? "Move File" : "Copy File",
+            int answer = AskAboutSideFiles(isMove ? "Move file" : "Copy file",
                 $"You are {(isMove ? "moving" : "copying")} \"{Path.GetFileName(path)}\".", "to the same folder", verb, sides);
             return answer == 2 ? null : answer == 0 ? sides : Array.Empty<string>();
         }

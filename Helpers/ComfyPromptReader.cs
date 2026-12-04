@@ -164,7 +164,7 @@ public static class ComfyPromptReader
                 seed = ResolveScalar(root, noiseInputs, SeedKeys, 1);
         }
 
-        return new AiInfo(trace.Enhanced ? "Prompt (Before Enhancement)" : "Prompt", prompt, negative, seed);
+        return new AiInfo(trace.Enhanced ? "Prompt (before enhancement)" : "Prompt", prompt, negative, seed);
     }
 
     /// <summary>Finds the inputs of the sampler node: the first one with a seed and prompt links, else the first with any seed.</summary>

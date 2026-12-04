@@ -14,9 +14,9 @@ public partial class MainWindow
         bool usable = FileListView.IsVisible && FileListView.Items.Count > 0;
 
         var menu = new ContextMenu { PlacementTarget = MoreButton, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
-        menu.Items.Add(MakeSelectItem("Select All", "Ctrl+A", usable, SelectAllInList));
-        menu.Items.Add(MakeSelectItem("Select None", "", usable && FileListView.SelectedItems.Count > 0, SelectNoneInList));
-        menu.Items.Add(MakeSelectItem("Invert Selection", "", usable, InvertSelectionInList));
+        menu.Items.Add(MakeSelectItem("Select all", "Ctrl+A", usable, SelectAllInList));
+        menu.Items.Add(MakeSelectItem("Select none", "", usable && FileListView.SelectedItems.Count > 0, SelectNoneInList));
+        menu.Items.Add(MakeSelectItem("Invert selection", "", usable, InvertSelectionInList));
         menu.IsOpen = true;
     }
 

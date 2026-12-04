@@ -15,7 +15,7 @@ public sealed class CoverPickerWindow : Window
 {
     private readonly WrapPanel _tiles = new() { Margin = new Thickness(8) };
     private readonly TextBlock _status = new() { Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
-    private readonly Button _use = new() { Content = "Use This Picture", Width = 150, IsEnabled = false, IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
+    private readonly Button _use = new() { Content = "Use this picture", Width = 150, IsEnabled = false, IsDefault = true, Margin = new Thickness(0, 0, 8, 0) };
     private readonly CancellationTokenSource _cts = new();
     private Border? _selected;
     private int _count;
@@ -25,7 +25,7 @@ public sealed class CoverPickerWindow : Window
 
     private CoverPickerWindow(string heading)
     {
-        Title = "Scrape for Pictures - " + heading;
+        Title = "Scrape for pictures - " + heading;
         Width = 960; Height = 680; MinWidth = 520; MinHeight = 400;
         FontSize = 13;
         ShowInTaskbar = false;
@@ -76,7 +76,7 @@ public sealed class CoverPickerWindow : Window
 
         // Right-click: the picture in the regular picture viewer, maximized with its title bar (not full screen).
         var menu = new ContextMenu();
-        var view = new MenuItem { Header = "View in Normal Size" };
+        var view = new MenuItem { Header = "View in normal size" };
         view.Click += (_, _) => ViewFullSize(c);
         menu.Items.Add(view);
         tile.ContextMenu = menu;

@@ -4,7 +4,7 @@ using System.Text;
 namespace SwewolfFileExplorer.Helpers;
 
 /// <summary>
-/// Log files under %APPDATA%\SweWolfSoftware\&lt;app&gt;\Logs\ (Help > Open Log File, Help > Open Log Folder):
+/// Log files under %APPDATA%\SweWolfSoftware\&lt;app&gt;\Logs\ (Help > Open log file, Help > Open log folder):
 ///   errors.log   one line per thing that could not be done: "yyyy-MM-dd HH:mm:ss&lt;TAB&gt;what, and why". Errors only,
 ///                no log of what worked (the user's decision, 2026-10-18).
 ///   internet.log one line per call to a web service, also the ones that worked (2026-11-15), so the errors stay few and readable.

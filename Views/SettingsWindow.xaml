@@ -72,7 +72,7 @@
                           ToolTip="The font of the file list and the folder tree. Bold and italic are used for unread files, so they cannot be chosen here. The size is set with Ctrl + mouse wheel, or Ctrl+Plus and Ctrl+Minus."/>
             </StackPanel>
         </GroupBox>
-        <GroupBox Header="Progress Bars" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="Progress bars" Padding="8" Margin="0,8,0,0">
             <StackPanel Orientation="Horizontal">
                 <RadioButton x:Name="SquareBarsBox" Content="Square" GroupName="BarLook" Margin="0,0,16,0"
                              ToolTip="The progress bar of a copy, move or delete has square corners"/>
@@ -80,31 +80,31 @@
                              ToolTip="The progress bar of a copy, move or delete has rounded corners"/>
             </StackPanel>
         </GroupBox>
-        <GroupBox Header="Unread Files" Padding="8" Margin="0,8,0,0"
+        <GroupBox Header="Unread files" Padding="8" Margin="0,8,0,0"
                   ToolTip="How a file that has not been opened in this app yet looks in the file list">
             <StackPanel Orientation="Horizontal">
                 <CheckBox x:Name="UnreadBoldBox"   Content="Bold"   Margin="0,0,16,0"/>
                 <CheckBox x:Name="UnreadItalicBox" Content="Italic"/>
             </StackPanel>
         </GroupBox>
-        <GroupBox Header="Address Bar" Padding="8" Margin="0,8,0,0">
-            <CheckBox x:Name="TabSuggestsFoldersBox" Content="Use the Tab Key in the Address Bar to Suggest Folders"
+        <GroupBox Header="Address bar" Padding="8" Margin="0,8,0,0">
+            <CheckBox x:Name="TabSuggestsFoldersBox" Content="Use the tab key in the address bar to suggest folders"
                       ToolTip="On: type the first letters of a folder name and press Tab to get the first folder that starts with them; press Tab again for the next one (Shift+Tab goes back), as in the Command Prompt. Only folders are suggested. Press Enter to go to the folder.&#10;Off: Tab moves to the next control, as everywhere in Windows."/>
         </GroupBox>
-        <GroupBox Header="File Buttons" Padding="8" Margin="0,8,0,0">
-            <CheckBox x:Name="ShowFileButtonsBox" Content="Show Cut, Copy, Paste, Rename, and Delete Buttons"
+        <GroupBox Header="File buttons" Padding="8" Margin="0,8,0,0">
+            <CheckBox x:Name="ShowFileButtonsBox" Content="Show cut, copy, paste, rename, and delete buttons"
                       ToolTip="On: five small icon buttons sit in the middle of the line under the file list.&#10;Off: the buttons are hidden. The same commands are in the right-click menu and on the keyboard."/>
         </GroupBox>
-        <GroupBox Header="Drag and Drop" Padding="8" Margin="0,8,0,0">
-            <CheckBox x:Name="DisableDragDropBox" Content="Disable Internal Drag and Drop"
+        <GroupBox Header="Drag and drop" Padding="8" Margin="0,8,0,0">
+            <CheckBox x:Name="DisableDragDropBox" Content="Disable internal drag and drop"
                       ToolTip="On: files cannot be copied or moved by dragging them onto the list or the tree, and dragging with the right mouse button is off. Dragging a picture in from a web browser, and dragging files out of the list to a web browser or another program with the left button, always work."/>
         </GroupBox>
-        <GroupBox Header="When the Program Is Started Again" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="When the program is started again" Padding="8" Margin="0,8,0,0">
             <StackPanel>
                 <ComboBox x:Name="StartAgainBox" HorizontalAlignment="Left" Width="300"
                           ToolTip="What happens when the program is started while it is already running (a shortcut, or another program that opens a folder or file here). If the running window cannot take it at that moment (a dialog is open, or it does not answer), a new window is opened anyway.">
-                    <ComboBoxItem Content="Use the Running Window"/>
-                    <ComboBoxItem Content="Start a New Window"/>
+                    <ComboBoxItem Content="Use the running window"/>
+                    <ComboBoxItem Content="Start a new window"/>
                     <ComboBoxItem Content="Ask"/>
                 </ComboBox>
                 <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" MaxWidth="520" HorizontalAlignment="Left" Opacity="0.7"
@@ -112,44 +112,44 @@
             </StackPanel>
         </GroupBox>
         <GroupBox Header="Updates" Padding="8" Margin="0,8,0,0">
-            <CheckBox x:Name="CheckUpdatesBox" Content="Check for a New Version at Startup"
+            <CheckBox x:Name="CheckUpdatesBox" Content="Check for a new version at startup"
                       ToolTip="On: a few seconds after the program starts it asks GitHub whether a newer version has been released. If there is one, a link appears at the right end of the menu bar. Nothing is downloaded or installed, and nothing is sent except the request itself."/>
         </GroupBox>
                 </StackPanel></ScrollViewer>
             </TabItem>
             <TabItem Header="Files">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="8">
-        <GroupBox Header="Hidden Files" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="Hidden files" Padding="8" Margin="0,8,0,0">
             <StackPanel>
-                <TextBlock Text="Hide Files with These Extensions:" Margin="0,0,0,4"/>
+                <TextBlock Text="Hide files with these extensions:" Margin="0,0,0,4"/>
                 <TextBox x:Name="HiddenExtensionsBox"
                          ToolTip="Separated by semicolons, for example bup;ifo;db. These files are listed as hidden items, like files with the Hidden attribute, and do not count when a folder is checked for being read."/>
 
-                <TextBlock Text="Also Hide Files with These Extensions When Inside Compressed Files:" Margin="0,10,0,4"/>
+                <TextBlock Text="Also hide files with these extensions when inside compressed files:" Margin="0,10,0,4"/>
                 <TextBox x:Name="HiddenExtensionsInArchivesBox"
                          ToolTip="Separated by semicolons, for example nfo;txt;url. Only used inside zip, RAR and other compressed files (the files of the list above are hidden there too), for example the text files that come with a comic."/>
 
-                <CheckBox x:Name="WarnHiddenNotSelectedBox" Content="Warn When All Files Are Selected but Hidden Items Are Not" Margin="0,10,0,0"
+                <CheckBox x:Name="WarnHiddenNotSelectedBox" Content="Warn when all files are selected but hidden items are not" Margin="0,10,0,0"
                           ToolTip="Shows a red warning next to the hidden-items link under the list when everything shown is selected (Ctrl+A) and the folder also has hidden items that are not shown. Copying or moving the selection leaves those items out."/>
             </StackPanel>
         </GroupBox>
-        <GroupBox Header="File Names" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="File names" Padding="8" Margin="0,8,0,0">
             <StackPanel>
-                <CheckBox x:Name="HideShellExtensionsBox" Content="Hide Extensions for Special Shell and System File Types (Recommended)"
+                <CheckBox x:Name="HideShellExtensionsBox" Content="Hide extensions for special shell and system file types (recommended)"
                           ToolTip="As Windows does: a shortcut is shown as Photos, not Photos.lnk. This is about .lnk, .pif, .url, .scf, .desklink, .mapimail, .mydocs, .library-ms and .searchconnector-ms. The files are still listed, and renaming one keeps its extension."/>
-                <CheckBox x:Name="HideKnownExtensionsBox" Content="Hide Extensions for Known File Types" Margin="0,8,0,0"
+                <CheckBox x:Name="HideKnownExtensionsBox" Content="Hide extensions for known file types" Margin="0,8,0,0"
                           ToolTip="As Windows' Folder Options: a file is shown as Report, not Report.txt, when Windows knows its type. Off to begin with. The .ext button in the toolbar does the same. Renaming a file keeps its extension."/>
-                <CheckBox x:Name="AlwaysShowTreeExtensionsBox" Content="Always Show Extensions for Files in the Folder Tree" Margin="0,8,0,0"
+                <CheckBox x:Name="AlwaysShowTreeExtensionsBox" Content="Always show extensions for files in the folder tree" Margin="0,8,0,0"
                           ToolTip="The folder tree lists packed files (.zip and others) and playlists (.m3u). On, their extension is always shown, which tells you they are files, not folders.&#10;Off, the tree hides the extension by the same rules as the list: special shell types, and known file types when Hide Extensions for Known File Types is on.&#10;A file keeps its extension when a folder or another file would get the same name."/>
-                <CheckBox x:Name="OwnFileIconsBox" Content="Use SweWolf File Explorer's Own Definition of Icons (Recommended)" Margin="0,8,0,0"
+                <CheckBox x:Name="OwnFileIconsBox" Content="Use SweWolf File Explorer's own definition of icons (recommended)" Margin="0,8,0,0"
                           ToolTip="Some file types (pictures, music, video) get the newer icons of Windows 11. Only available on Windows 11. A FileTypes.json of your own in %AppData%\SweWolfSoftware\SwewolfFileExplorer is always used on top of that. Off, the icons are as Windows Explorer shows them."/>
-                <CheckBox x:Name="OwnFileTypesBox" Content="Use SweWolf File Explorer's Own Definition of File Type Names (Recommended)" Margin="0,8,0,0"
+                <CheckBox x:Name="OwnFileTypesBox" Content="Use SweWolf File Explorer's own definition of file type names (recommended)" Margin="0,8,0,0"
                           ToolTip="The Type column uses the names that come with SweWolf File Explorer, for example JPEG Image. A FileTypes.json of your own in %AppData%\SweWolfSoftware\SwewolfFileExplorer is always used on top of that. Off, only your own file and the choice below decide, and the rest is as Windows Explorer shows it."/>
-                <CheckBox x:Name="RegisteredTypeNamesBox" Content="Show the Registered Name of Each File Type" Margin="0,8,0,0"
+                <CheckBox x:Name="RegisteredTypeNamesBox" Content="Show the registered name of each file type" Margin="0,8,0,0"
                           ToolTip="The Type column shows the name Windows has registered for the file type itself. Off, it shows the name Windows Explorer shows, which can depend on the program that opens the type.&#10;Only used for file types that SweWolf File Explorer has no name of its own for (see the setting above and FileTypes.json)."/>
-                <CheckBox x:Name="TitleFromNfoBox" Content="Title from the .nfo File Overrides the Title in the Video File" Margin="0,8,0,0"
+                <CheckBox x:Name="TitleFromNfoBox" Content="Title from the .nfo file overrides the title in the video file" Margin="0,8,0,0"
                           ToolTip="The Title column of a video shows the title written in its .nfo file, when it has one. Off, it shows the title stored inside the video file itself, which is often just the name of the release.&#10;The Year column always comes from the .nfo file.&#10;A folder is read again (open another folder and come back) to show the change."/>
-                <CheckBox x:Name="SuggestMoveBox" Content="Auto-Suggest File Move When Renaming Video Files" Margin="0,8,0,0"
+                <CheckBox x:Name="SuggestMoveBox" Content="Auto-suggest file move when renaming video files" Margin="0,8,0,0"
                           ToolTip="After a video file is renamed with Use Smart Name, offers to move it to Movies (a movie) or TV Shows\Show Name (an episode) in your Videos folder, unless it is already in the Videos folder. You can change the folder before the file is moved."/>
             </StackPanel>
         </GroupBox>
@@ -157,15 +157,15 @@
             </TabItem>
             <TabItem Header="Menus">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="8">
-        <GroupBox Header="Folder Tree" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="Folder tree" Padding="8" Margin="0,8,0,0">
             <StackPanel>
-                <CheckBox x:Name="RightClickSelectsNodeBox" Content="Right-Clicking a Folder in the Tree Selects It"
+                <CheckBox x:Name="RightClickSelectsNodeBox" Content="Right-clicking a folder in the tree selects it"
                           ToolTip="On: a right-click on a folder in the tree selects it first, so the list shows that folder, as a right-click on a file in the list selects the file. Off: the selected folder and the list stay as they are, and the folder you right-clicked gets an outline while its menu is open, as in Windows Explorer."/>
-                <CheckBox x:Name="StartWithFullTreeBox" Content="Start with the Full Folder Tree" Margin="0,6,0,0"
+                <CheckBox x:Name="StartWithFullTreeBox" Content="Start with the full folder tree" Margin="0,6,0,0"
                           ToolTip="On: the tree shows all the parent folders, as it always has.&#10;Off: the tree starts at the folder you open and shows only a few folders: the top of the tree and what is below it (Bookmarks, Quick Access and This PC are hidden).&#10;This only sets how the tree switch above the tree starts. You can still switch it there at any time."/>
             </StackPanel>
         </GroupBox>
-        <GroupBox Header="Terminal Menu (Right-Click an Item to Open It as the Administrator)" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="Terminal menu (right-click an item to open it as the administrator)" Padding="8" Margin="0,8,0,0">
             <StackPanel>
                 <CheckBox x:Name="TerminalBox" Content="Open in Terminal"
                           ToolTip="Show Open in Terminal (Windows Terminal) in the right-click menu of a folder"/>
@@ -175,24 +175,24 @@
                           ToolTip="Show Open in Command Prompt in the right-click menu of a folder"/>
             </StackPanel>
         </GroupBox>
-        <GroupBox Header="Folder Tree Menu (Right-Click in the Tree)" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="Folder tree menu (right-click in the tree)" Padding="8" Margin="0,8,0,0">
             <StackPanel x:Name="TreeMenuChoicesPanel"/>
         </GroupBox>
-        <GroupBox Header="File List Menu (Right-Click in the List)" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="File list menu (right-click in the list)" Padding="8" Margin="0,8,0,0">
             <StackPanel x:Name="ListMenuChoicesPanel"/>
         </GroupBox>
                 </StackPanel></ScrollViewer>
             </TabItem>
             <TabItem Header="Search">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="8">
-        <GroupBox Header="Standard Folders to Exclude from Searches" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="Standard folders to exclude from searches" Padding="8" Margin="0,8,0,0">
             <StackPanel>
                 <TextBlock TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left"
                            Text="One folder per line. In the Search window the check box Exclude Folders from the Search leaves these out of a search, which can make a search on a big drive much faster."/>
                 <TextBox x:Name="SearchExcludedBox" Margin="0,8,0,0" MinHeight="150" AcceptsReturn="True" TextWrapping="NoWrap"
                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
                          ToolTip="A full path, for example C:\MyFolder (that folder and everything below it is skipped), or just a name, for example node_modules (every folder with that name, anywhere, is skipped)."/>
-                <Button x:Name="SearchExcludedAddButton" Content="Add Folder..." HorizontalAlignment="Left" Padding="16,5" Margin="0,8,0,0"
+                <Button x:Name="SearchExcludedAddButton" Content="Add folder..." HorizontalAlignment="Left" Padding="16,5" Margin="0,8,0,0"
                         Click="SearchExcludedAdd_Click"/>
                 <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left" Opacity="0.75"
                            Text="A line with a backslash is a full path. A line without one is a folder name, for example node_modules, __pycache__ or .git. The folder you search in is never skipped, only what lies below it."/>
@@ -202,24 +202,24 @@
             </TabItem>
             <TabItem Header="Security">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="8">
-        <GroupBox Header="Administrator Permission" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="Administrator permission" Padding="8" Margin="0,8,0,0">
             <StackPanel>
-                <CheckBox x:Name="AskBeforeAdminBox" Content="Show a Message Box Before Windows Asks for Administrator Permission"
+                <CheckBox x:Name="AskBeforeAdminBox" Content="Show a message box before Windows asks for administrator permission"
                           ToolTip="On: when copying, moving, deleting, renaming or creating in a protected folder (such as Program Files) needs administrator permission, a message box with a question comes first.&#10;Off: Windows' own permission prompt shows at once."/>
             </StackPanel>
         </GroupBox>
-        <GroupBox Header="Starting Programs" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="Starting programs" Padding="8" Margin="0,8,0,0">
             <StackPanel>
-                <CheckBox x:Name="AskBeforeProgramsBox" Content="Ask Before Starting a Program"
+                <CheckBox x:Name="AskBeforeProgramsBox" Content="Ask before starting a program"
                           ToolTip="On: before a program is started from the file list, from a bookmark, or by dropping files on it, a question shows its name and path, and you choose Start or Cancel. In the question you can choose not to be asked again for that file, or for any file (the same as turning this off)."/>
-                <CheckBox x:Name="AskInArchivesBox" Content="Ask Before Starting a Program Inside a Compressed File (Recommended)" Margin="0,6,0,0"
+                <CheckBox x:Name="AskInArchivesBox" Content="Ask before starting a program inside a compressed file (recommended)" Margin="0,6,0,0"
                           ToolTip="On: the same question for a program inside a zip, RAR or other compressed file, with a warning, and Cancel as the default button. It has its own setting because a program from a compressed file has not been checked by Windows."/>
-                <Button x:Name="ForgetChoicesButton" Content="Ask Again About All Programs..." HorizontalAlignment="Left" Margin="0,10,0,0" Padding="10,3"
+                <Button x:Name="ForgetChoicesButton" Content="Ask again about all programs..." HorizontalAlignment="Left" Margin="0,10,0,0" Padding="10,3"
                         ToolTip="Forgets every &quot;Don't Ask Again for This File&quot; you chose in the question, so you are asked about those programs again. It happens at once, not when you press OK."
                         Click="ForgetChoices_Click"/>
-                <TextBlock Text="File Types That Count as Programs:" Margin="0,14,0,4"/>
+                <TextBlock Text="File types that count as programs:" Margin="0,14,0,4"/>
                 <UniformGrid x:Name="ProgramKindsPanel" Columns="2"/>
-                <TextBlock Text="Other File Types (Separated by Semicolons):" Margin="0,8,0,4"/>
+                <TextBlock Text="Other file types (separated by semicolons):" Margin="0,8,0,4"/>
                 <TextBox x:Name="ProgramExtensionsBox"
                          ToolTip="Extensions of your own, for example sh;lnk. Only the last extension of a file name counts. Right-click for Clear."/>
             </StackPanel>
@@ -257,7 +257,7 @@
             <TabItem x:Name="MediaPlayerTab" Header="Media Player">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="8">
         <GroupBox Header="Startup" Padding="8">
-            <CheckBox x:Name="PreloadPlayerBox" Content="Preload SweWolf Media Player in the Background at Startup"
+            <CheckBox x:Name="PreloadPlayerBox" Content="Preload SweWolf Media Player in the background at startup"
                       ToolTip="The first start of the player can take a long time while the antivirus program scans its files. On: when this program starts, the player is loaded once in the background, with no window, so it opens fast later."/>
         </GroupBox>
                 </StackPanel></ScrollViewer>
@@ -291,23 +291,23 @@
                 </TextBlock>
             </StackPanel>
         </GroupBox>
-        <GroupBox Header="Album Covers" Padding="8" Margin="0,8,0,0">
+        <GroupBox Header="Album covers" Padding="8" Margin="0,8,0,0">
             <StackPanel>
-                <CheckBox x:Name="LookUpCoversBox" Content="Look Up Missing Album Covers on the Internet"
+                <CheckBox x:Name="LookUpCoversBox" Content="Look up missing album covers on the internet"
                           ToolTip="On: a music file with no picture inside it and no Folder.jpg beside it gets its album cover from the internet. The artist and album names are sent to the sources below.&#10;Off: nothing is sent, and covers already kept on this computer are still used.&#10;You can also turn it off for one folder and its subfolders: right-click the folder picture (or the folder in the tree) and uncheck Look Up Covers Online for This Folder."/>
-                <TextBlock Margin="0,10,0,4" Text="Keep the Covers:"/>
-                <RadioButton x:Name="CoverInFolderRadio" GroupName="CoverPlace" Content="In the Same Folder as the Audio File" Margin="12,0,0,0"
+                <TextBlock Margin="0,10,0,4" Text="Keep the covers:"/>
+                <RadioButton x:Name="CoverInFolderRadio" GroupName="CoverPlace" Content="In the same folder as the audio file" Margin="12,0,0,0"
                              ToolTip="The cover is saved as a hidden Folder.jpg in the same folder as the audio file, only when the folder holds one album (or one song) and has no cover picture yet.&#10;If the folder cannot be written to, it is kept in your user account instead."/>
-                <RadioButton x:Name="CoverInAccountRadio" GroupName="CoverPlace" Content="In My User Account" Margin="12,4,0,0"
+                <RadioButton x:Name="CoverInAccountRadio" GroupName="CoverPlace" Content="In my user account" Margin="12,4,0,0"
                              ToolTip="The cover is kept only in this program's own folder in your user account. Nothing is written into the folders of your audio files."/>
-                <TextBlock Margin="0,10,0,4" Text="Look for the Cover of a Single:"/>
+                <TextBlock Margin="0,10,0,4" Text="Look for the cover of a single:"/>
                 <ComboBox x:Name="CoverSinglesCombo" HorizontalAlignment="Left" Width="330" Margin="12,0,0,0"
                           ToolTip="A song that was also released as a single can have a cover of its own. It is shown as the song's preview picture; the folder picture stays the album's.&#10;Never: album covers only.&#10;For Every Song: the single's cover is looked for first, the album cover is used when the song is no single.&#10;Only When the Folder Is Not One Album: the single is only looked for songs whose folder holds loose songs or several albums.">
-                    <ComboBoxItem Content="Never (Album Covers Only)"/>
-                    <ComboBoxItem Content="For Every Song"/>
-                    <ComboBoxItem Content="Only When the Folder Is Not One Album"/>
+                    <ComboBoxItem Content="Never (album covers only)"/>
+                    <ComboBoxItem Content="For every song"/>
+                    <ComboBoxItem Content="Only when the folder is not one album"/>
                 </ComboBox>
-                <TextBlock Margin="0,10,0,4" Text="Ask These Sources in This Order:"/>
+                <TextBlock Margin="0,10,0,4" Text="Ask these sources in this order:"/>
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -316,8 +316,8 @@
                     <ListBox x:Name="CoverSourcesList" Grid.Column="0" Width="330"
                              ToolTip="The first source that has a close match for the artist and album is used. Discogs is skipped until you enter a token below."/>
                     <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Top">
-                        <Button x:Name="CoverSourceUp" Content="Move Up" Width="100" Click="CoverSourceUp_Click"/>
-                        <Button x:Name="CoverSourceDown" Content="Move Down" Width="100" Margin="0,6,0,0" Click="CoverSourceDown_Click"/>
+                        <Button x:Name="CoverSourceUp" Content="Move up" Width="100" Click="CoverSourceUp_Click"/>
+                        <Button x:Name="CoverSourceDown" Content="Move down" Width="100" Margin="0,6,0,0" Click="CoverSourceDown_Click"/>
                     </StackPanel>
                 </Grid>
                 <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" MaxWidth="520" HorizontalAlignment="Left"
@@ -352,12 +352,12 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="8">
         <GroupBox Header="Logging" Padding="8">
             <StackPanel>
-                <CheckBox x:Name="LogInternetBox" Content="Log All Internet Calls"
-                          ToolTip="Write every call the program makes to a web service (what was asked, the answer and the time) to internet.log, which you find with Help > Open Log Folder. Passwords and API keys are never written to it."/>
-                <CheckBox x:Name="LogWarningsBox" Content="Log Warnings" Margin="0,10,0,0"
+                <CheckBox x:Name="LogInternetBox" Content="Log all internet calls"
+                          ToolTip="Write every call the program makes to a web service (what was asked, the answer and the time) to internet.log, which you find with Help > Open log folder. Passwords and API keys are never written to it."/>
+                <CheckBox x:Name="LogWarningsBox" Content="Log warnings" Margin="0,10,0,0"
                           ToolTip="Also write warnings to errors.log: things that did not work at first but were handled, for example a step that needed administrator permission. Errors are always written."/>
-                <CheckBox x:Name="LogSearchesBox" Content="Log Searches" Margin="0,10,0,0"
-                          ToolTip="Write what the last search did, folder by folder, with the time each folder took, to search.log (made new for every search; it can be several MB for a big drive). The 25 slowest folders are listed at the end. Find it with Help > Open Log Folder."/>
+                <CheckBox x:Name="LogSearchesBox" Content="Log searches" Margin="0,10,0,0"
+                          ToolTip="Write what the last search did, folder by folder, with the time each folder took, to search.log (made new for every search; it can be several MB for a big drive). The 25 slowest folders are listed at the end. Find it with Help > Open log folder."/>
                 <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" MaxWidth="520" HorizontalAlignment="Left" Opacity="0.75"
                            Text="Off normally. Turn it on to see what the program asks the internet for, for example when a search finds something unexpected. Warnings are lines starting with &quot;Warning:&quot;. Errors are always written to errors.log, whatever this says."/>
             </StackPanel>

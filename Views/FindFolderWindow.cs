@@ -30,7 +30,7 @@ public sealed class FindFolderWindow : Window
     private readonly TextBox _name = new() { Padding = new Thickness(6, 4, 6, 4), VerticalContentAlignment = VerticalAlignment.Center };
     private readonly CheckBox _approx = new()
     {
-        Content = "Approximate Matching", Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
+        Content = "Approximate matching", Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
         ToolTip = "Capitals, accents (å = a), spaces, dots, underscores and other punctuation are ignored, and a letter written twice counts once (Shuter Island finds Shutter Island). Digits count."
     };
     private readonly ComboBox _searchBy = new() { Width = 100, Margin = new Thickness(0, 10, 14, 0), VerticalAlignment = VerticalAlignment.Center,
@@ -39,24 +39,24 @@ public sealed class FindFolderWindow : Window
 
     // Folders to leave out of the reading: checked at every start of the window (not remembered); the list starts as the standard list of Tools > Settings > Search.
     // Edits count for this window only, unless "Save as My Standard List" is pressed.
-    private readonly CheckBox _skipExcluded = new() { Content = "Exclude Folders from the Search (list visible when checked)", Margin = new Thickness(0, 10, 0, 0), IsChecked = true,
+    private readonly CheckBox _skipExcluded = new() { Content = "Exclude folders from the search (list visible when checked)", Margin = new Thickness(0, 10, 0, 0), IsChecked = true,
         ToolTip = "Leave out the folders in the list that appears when this is checked.\nThe list starts as your standard list from Tools > Settings > Search. Changes made here count for this window only, unless you click Save as My Standard List." };
     private readonly TextBox _excluded = new() { AcceptsReturn = true, MinHeight = 66, MaxHeight = 120, Margin = new Thickness(0, 6, 0, 0), Padding = new Thickness(6, 4, 6, 4),
                                                  VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto, TextWrapping = TextWrapping.NoWrap };
-    private readonly Button _addExcluded = new() { Content = "Add Folder...", Padding = new Thickness(14, 4, 14, 4) };
-    private readonly Button _saveExcluded = new() { Content = "Save as My Standard List", Padding = new Thickness(14, 4, 14, 4), Margin = new Thickness(8, 0, 0, 0) };
+    private readonly Button _addExcluded = new() { Content = "Add folder...", Padding = new Thickness(14, 4, 14, 4) };
+    private readonly Button _saveExcluded = new() { Content = "Save as my standard list", Padding = new Thickness(14, 4, 14, 4), Margin = new Thickness(8, 0, 0, 0) };
     private readonly StackPanel _excludedPanel = new();
     private string _excludedUsed = "";   // the list the folders were read with: the folders are read again when the list is changed
     private readonly DatePicker _modFrom = new(), _modTo = new(), _creFrom = new(), _creTo = new();
     private readonly CheckBox _showDates = new()
     {
-        Content = "Show Date Columns", Margin = new Thickness(0, 10, 0, 0),
+        Content = "Show date columns", Margin = new Thickness(0, 10, 0, 0),
         ToolTip = "Show the date a folder was created and the date it was last modified.\nA folder's modified date changes only when something directly inside it is added, removed or renamed, so the created date is usually the more useful one.\nThe columns show by themselves when you use a date above."
     };
     private readonly TextBlock _status = new() { Opacity = 0.75, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
     private readonly CheckBox _keepOpen = new()
     {
-        Content = "Keep This Window Open After Opening a Folder", FontSize = 12, Margin = new Thickness(0, 0, 14, 0), VerticalAlignment = VerticalAlignment.Center,
+        Content = "Keep this window open after opening a folder", FontSize = 12, Margin = new Thickness(0, 0, 14, 0), VerticalAlignment = VerticalAlignment.Center,
         ToolTip = "Unchecked: the window closes when you open a folder.\nChecked: it stays open, so you can try another folder."
     };
     private readonly ListView _list = new() { Margin = new Thickness(0, 10, 0, 0), SelectionMode = SelectionMode.Single };
@@ -64,7 +64,7 @@ public sealed class FindFolderWindow : Window
     private readonly GridView _grid = new();
     private readonly GridViewColumn _colName, _colLocation, _colCreated, _colModified, _colTags;
     private readonly Dictionary<GridViewColumn, int> _columnId = new();
-    private static readonly string[] ColumnTitles = { "Name", "Location", "Date Created", "Date Modified", "Tags" };   // the ids: 0 name, 1 location, 2 created, 3 modified, 4 tags (only when searching by tag, always last, not sortable)
+    private static readonly string[] ColumnTitles = { "Name", "Location", "Date created", "Date modified", "Tags" };   // the ids: 0 name, 1 location, 2 created, 3 modified, 4 tags (only when searching by tag, always last, not sortable)
 
     private const string NameTip = "Every word must be in the folder's name, in any order and in any case. A word with * or ? must fit the whole name. Use quotes for a phrase. OR (capitals) between words finds either.\n" +
                                    "Enter goes to the first folder in the list (or the selected one); Ctrl+Enter opens it in a new tab.";
@@ -86,7 +86,7 @@ public sealed class FindFolderWindow : Window
     public FindFolderWindow(Window? owner, string scope, Action<string, FindFolderTarget> go)
     {
         _go = go;
-        Title = "Find Folder";
+        Title = "Find folder";
         Icon = IconHelper.GetStockIcon(IconHelper.SIID_FIND) ?? GlyphIcon.Make("");
         FontSize = 14;
         // 50 % wider than at first (the user), but never wider than a small screen can show.
@@ -99,7 +99,7 @@ public sealed class FindFolderWindow : Window
         Owner = owner is { IsVisible: true } ? owner : null;
         WindowStartupLocation = Owner != null ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen;
 
-        foreach (var s in new[] { "Visible Folders Only", "Visible and Hidden Folders", "Hidden Folders Only" }) _hidden.Items.Add(s);
+        foreach (var s in new[] { "Visible folders only", "Visible and hidden folders", "Hidden folders only" }) _hidden.Items.Add(s);
         _hidden.SelectedIndex = 0;
         foreach (var d in new[] { _modFrom, _modTo, _creFrom, _creTo })
         {
@@ -162,11 +162,11 @@ public sealed class FindFolderWindow : Window
         Put(nameRow, 1, 1);
 
         // More options: hidden folders and dates (closed at first)
-        var more = new Expander { Header = "More Options", Margin = new Thickness(0, 10, 0, 0) };
+        var more = new Expander { Header = "More options", Margin = new Thickness(0, 10, 0, 0) };
         var moreBody = new StackPanel { Margin = new Thickness(0, 8, 0, 0) };
         moreBody.Children.Add(_hidden);
-        moreBody.Children.Add(DateLine("Date Modified:", _modFrom, _modTo, 10));
-        moreBody.Children.Add(DateLine("Date Created:", _creFrom, _creTo, 6));
+        moreBody.Children.Add(DateLine("Date modified:", _modFrom, _modTo, 10));
+        moreBody.Children.Add(DateLine("Date created:", _creFrom, _creTo, 6));
         moreBody.Children.Add(_showDates);
         moreBody.Children.Add(_skipExcluded);
         _excludedPanel.Children.Add(_excluded);
@@ -275,13 +275,13 @@ public sealed class FindFolderWindow : Window
         var menu = new ContextMenu();
         var open = new MenuItem { Header = "Open", FontWeight = FontWeights.Bold, ToolTip = "Go to this folder in the tab you are in. The tree follows." };
         open.Click += (_, _) => Open(FindFolderTarget.ThisTab);
-        var newTab = new MenuItem { Header = "Open in New Tab" };
+        var newTab = new MenuItem { Header = "Open in new tab" };
         newTab.Click += (_, _) => Open(FindFolderTarget.NewTab);
-        var asRoot = new MenuItem { Header = "Set as Tree Root", ToolTip = "Make this folder the top of the folder tree in the tab you are in, and go there. Not remembered." };
+        var asRoot = new MenuItem { Header = "Set as tree root", ToolTip = "Make this folder the top of the folder tree in the tab you are in, and go there. Not remembered." };
         asRoot.Click += (_, _) => Open(FindFolderTarget.TreeRoot);
-        var newTabRoot = new MenuItem { Header = "Open in New Tab as Tree Root", ToolTip = "Open this folder in a new tab, with the folder as the top of that tab's folder tree. Not remembered." };
+        var newTabRoot = new MenuItem { Header = "Open in new tab as tree root", ToolTip = "Open this folder in a new tab, with the folder as the top of that tab's folder tree. Not remembered." };
         newTabRoot.Click += (_, _) => Open(FindFolderTarget.NewTabTreeRoot);
-        var copy = new MenuItem { Header = "Copy as Path", ToolTip = "Copy the full path of this folder as text, in quotes" };
+        var copy = new MenuItem { Header = "Copy as path", ToolTip = "Copy the full path of this folder as text, in quotes" };
         copy.Click += (_, _) =>
         {
             if (_list.SelectedItem is FolderEntry f) try { Clipboard.SetText("\"" + f.FullPath + "\""); } catch { /* the clipboard is busy */ }

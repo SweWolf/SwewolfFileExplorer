@@ -26,7 +26,7 @@
                 <TextBlock Text="Current name:" Margin="0,0,0,4"/>
                 <TextBox x:Name="CurrentNameBox" IsReadOnly="True" Padding="3"/>
             </StackPanel>
-            <CheckBox x:Name="SmartCheckBox" Content="Use Smart Name" Margin="0,0,0,10" Visibility="Collapsed"
+            <CheckBox x:Name="SmartCheckBox" Content="Use smart name" Margin="0,0,0,10" Visibility="Collapsed"
                       ToolTip="Artist - Title from the tags of a music file, or Title (Year) / Title - s01e02 from the name of a video."
                       Checked="SmartCheckBox_Changed" Unchecked="SmartCheckBox_Changed"/>
             <TextBlock x:Name="PromptText" TextWrapping="Wrap"/>
@@ -53,11 +53,11 @@
         <!-- Only for Rename: the smart name of a music or video file, and the case buttons. Collapsed otherwise. -->
         <StackPanel x:Name="ExtrasPanel" Grid.Row="3" Margin="0,8,0,0" Visibility="Collapsed">
             <StackPanel Orientation="Horizontal">
-                <Button Content="Upper Case"  MinWidth="100" Padding="12,4" Margin="0,0,6,0" Click="UpperButton_Click"
+                <Button Content="Upper case"  MinWidth="100" Padding="12,4" Margin="0,0,6,0" Click="UpperButton_Click"
                         ToolTip="Make the name all capitals"/>
-                <Button Content="Lower Case"  MinWidth="100" Padding="12,4" Margin="0,0,6,0" Click="LowerButton_Click"
+                <Button Content="Lower case"  MinWidth="100" Padding="12,4" Margin="0,0,6,0" Click="LowerButton_Click"
                         ToolTip="Make the name all lowercase"/>
-                <Button Content="Proper Case" MinWidth="100" Padding="12,4" Click="ProperButton_Click"
+                <Button Content="Proper case" MinWidth="100" Padding="12,4" Click="ProperButton_Click"
                         ToolTip="Capitalize the first letter of each word of the name"/>
             </StackPanel>
         </StackPanel>

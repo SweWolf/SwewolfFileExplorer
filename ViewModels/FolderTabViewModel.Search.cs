@@ -50,7 +50,7 @@ public partial class FolderTabViewModel
         _unavailable = false;
         _baseTitle = "Search: " + criteria.Describe();
         UpdateTitle();
-        AddressText = $"Search Results: {criteria.Describe()} in {string.Join("; ", criteria.Roots)}";
+        AddressText = $"Search results: {criteria.Describe()} in {string.Join("; ", criteria.Roots)}";
 
         // No sort while the results come in (sorting a growing list is slow); a click on a header sorts.
         SortColumn = SortColumn.None;

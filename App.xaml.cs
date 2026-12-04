@@ -101,13 +101,13 @@ public partial class App : Application
                 {
                     int sessionChoice = AskOnTop(
                         $"{AppInfo.Name} is already running, and the session \"{session}\" is on in that window.\nA session records every change to the tabs, so using that window changes the session.\n\nWhat do you want to do?",
-                        new[] { "Open a New Window", "Use the Running Window", "Cancel" });
+                        new[] { "Open a new window", "Use the running window", "Cancel" });
                     return sessionChoice switch { 0 => false, 1 => true, _ => null };
                 }
 
                 int choice = AskOnTop(
                     $"{AppInfo.Name} is already running.\n\nWhat do you want to do?",
-                    new[] { "Use the Running Window", "Open a New Window", "Cancel" });
+                    new[] { "Use the running window", "Open a new window", "Cancel" });
                 return choice switch { 0 => true, 1 => false, _ => null };
             };
 
@@ -125,7 +125,7 @@ public partial class App : Application
             // No window could take it (one may have crashed and hang): this window takes the next place, so the next start finds it.
             if (SingleInstance.NoReadyWindow) SingleInstance.TryBecomeSuccessor();
 
-            // Said in the log (Help > Open Log File), so "it opened a new window" can be explained.
+            // Said in the log (Help > Open log file), so "it opened a new window" can be explained.
             if (result == SingleInstance.HandOverResult.NotHandedOver && SingleInstance.FailureReason != null)
                 LogFiles.AppendError($"Started again: a new window was opened because {SingleInstance.FailureReason}.");
         }
@@ -137,7 +137,7 @@ public partial class App : Application
         // The web bookmarks' icons moved from %LocalAppData% to %AppData% (2026-11-10): once, and the shortcuts that name them follow.
         SwewolfFileExplorer.Helpers.BookmarkStore.MigrateFavicons();
 
-        // An unexpected error must leave a trace (Help > Open Log File) instead of the program just disappearing.
+        // An unexpected error must leave a trace (Help > Open log file) instead of the program just disappearing.
         DispatcherUnhandledException += (_, args) =>
         {
             LogFiles.AppendError($"Unexpected error: {args.Exception}");
@@ -151,7 +151,7 @@ public partial class App : Application
                 try { LibraryService.Flush(); ArchiveSupport.CleanUpTemp(); } catch { }
                 Environment.Exit(0);
             }
-            MessageBox.Show($"An unexpected error occurred: {args.Exception.Message}\n\nThe details were saved in the log file (Help > Open Log File).",
+            MessageBox.Show($"An unexpected error occurred: {args.Exception.Message}\n\nThe details were saved in the log file (Help > Open log file).",
                 AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Error);
         };
         AppDomain.CurrentDomain.UnhandledException += (_, args) => LogFiles.AppendError($"Fatal error: {args.ExceptionObject}");

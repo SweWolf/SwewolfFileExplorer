@@ -53,7 +53,7 @@ public partial class PictureViewerWindow
         var sides = FindSideFiles(path, folder);
         if (sides.Count > 0)
         {
-            int answer = AskAboutSideFiles("Move to Trash Folder", $"You are moving \"{Path.GetFileName(path)}\" to the Trash folder.", "to the Trash folder", "Move", sides);
+            int answer = AskAboutSideFiles("Move to trash folder", $"You are moving \"{Path.GetFileName(path)}\" to the Trash folder.", "to the Trash folder", "Move", sides);
             if (answer == 2) return;
             includeSides = answer == 0;
         }
@@ -166,7 +166,7 @@ public partial class PictureViewerWindow
         var list = RelatedFiles.Describe(sides.Select(Path.GetFileName).ToList()!, Array.Empty<string>());
         string lower = verb.ToLowerInvariant();
         string message = $"{head}\n\nDo you also want to {lower} these files {where}?\n\n{list}\n\n" +
-                         $"Yes: {verb} them too.\nNo: {verb} only the picture.\nCancel: Change nothing.";
+                         $"Yes: {verb} them too.\nNo: {verb} only the picture.\nCancel: change nothing.";
 
         var dialog = new ChoiceDialog(message, new[] { "Yes", "No", "Cancel" }, 0, 2) { Title = title, FontSize = 16, MinWidth = 760, Owner = this };
         dialog.ShowDialog();

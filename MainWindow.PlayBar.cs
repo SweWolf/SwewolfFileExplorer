@@ -473,7 +473,7 @@ public partial class MainWindow
         {
             if (s.PlayAskFirst)
             {
-                var ask = new ChoiceDialog("This is the last file in the playlist.", new[] { "Start from Beginning", "Close" },
+                var ask = new ChoiceDialog("This is the last file in the playlist.", new[] { "Start from beginning", "Close" },
                                            defaultIndex: action == EndOfListAction.StartOver ? 0 : 1, cancelIndex: 1)
                 {
                     Owner = this,
@@ -500,7 +500,7 @@ public partial class MainWindow
         if (s.PlayAskFirst)
         {
             string text = "This is the last file in this folder.\n\n" + (next != null ? "Next folder:\n" + next : "There is no next folder.");
-            var dialog = new ChoiceDialog(text, new[] { "Go to Next Folder", "Start from Beginning", "Close" }, defaultIndex: (int)action, cancelIndex: 2)
+            var dialog = new ChoiceDialog(text, new[] { "Go to next folder", "Start from beginning", "Close" }, defaultIndex: (int)action, cancelIndex: 2)
             {
                 Owner = this,
                 CountdownSeconds = Math.Clamp(s.PlayTimeout, 0, 600),

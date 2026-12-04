@@ -301,7 +301,7 @@ public partial class SettingsWindow : Window
         ProgramExtensionsBox.ContextMenu = menu;
     }
 
-    private const string ForgetCaption = "Security Settings - Ask Again About All Programs";
+    private const string ForgetCaption = "Security settings - ask again about all programs";
 
     private void ForgetChoices_Click(object sender, RoutedEventArgs e)
     {

@@ -56,11 +56,11 @@ public partial class MainWindow
         bool canSelect = selected is { Count: > 0 };
 
         var ask = new ChoiceDialog($"Which files should the new playlist start with?\n\nIt is made in this folder:\n{folder}",
-            new[] { "All Files in the Folder", "Selected Files", "No Files", "Cancel" },
+            new[] { "All files in the folder", "Selected files", "No files", "Cancel" },
             defaultIndex: canSelect ? 1 : 0, cancelIndex: 3, fontSize: 16)
         {
             Owner = this,
-            Title = "Create Playlist",
+            Title = "Create playlist",
         };
         ask.SetButtonEnabled(1, canSelect);
         ask.ShowDialog();
@@ -94,7 +94,7 @@ public partial class MainWindow
             files = selected!.Select(i => i.FullPath).ToList();
         }
 
-        var name = new InputDialog("Create Playlist", "Name of the playlist:", SuggestPlaylistName(folder), n => CheckPlaylistName(folder, n)) { Owner = this };
+        var name = new InputDialog("Create playlist", "Name of the playlist:", SuggestPlaylistName(folder), n => CheckPlaylistName(folder, n)) { Owner = this };
         if (name.ShowDialog() != true) return;
 
         var path = Path.Combine(folder, PlaylistFileName(name.InputText));
@@ -145,10 +145,10 @@ public partial class MainWindow
     {
         var dialog = new OpenFileDialog
         {
-            Title = "Add Files to the Playlist",
+            Title = "Add files to the playlist",
             Multiselect = true,
             CheckFileExists = true,
-            Filter = "Music and Video Files|*.mp3;*.flac;*.m4a;*.aac;*.ogg;*.oga;*.opus;*.wma;*.wav;*.aif;*.aiff;*.sid;*.cda;"
+            Filter = "Music and video files|*.mp3;*.flac;*.m4a;*.aac;*.ogg;*.oga;*.opus;*.wma;*.wav;*.aif;*.aiff;*.sid;*.cda;"
                    + "*.mp4;*.m4v;*.mkv;*.avi;*.mov;*.wmv;*.flv;*.webm;*.mpg;*.mpeg;*.ts;*.m2ts;*.mts;*.3gp;*.ogv|All Files|*.*",
         };
         var folder = VM.ActiveTab.CurrentPath;
@@ -200,7 +200,7 @@ public partial class MainWindow
         var current = VM.ActiveTab.CurrentPath;
         var dialog = new SaveFileDialog
         {
-            Title = "Save Playlist As",
+            Title = "Save playlist as",
             // The name of the folder the playlist is in (only the last part of the path), with the extension of this playlist.
             FileName = (Path.GetFileName(Path.GetDirectoryName(current)) is { Length: > 0 } folderName ? folderName : Path.GetFileNameWithoutExtension(current))
                        + Path.GetExtension(current),

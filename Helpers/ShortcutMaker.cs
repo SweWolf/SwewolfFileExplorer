@@ -11,7 +11,7 @@ public sealed record ShortcutSpec(string Target, string? Arguments = null, strin
 
 /// <summary>
 /// Makes a Windows shortcut (<c>.lnk</c>) to a file, a folder or a drive in a folder the user chose ("Create Shortcut..." in the right-click
-/// menus), or to this program with a workspace or session file ("Create Shortcut to Workspace / Session" in their menus). Named simply: the
+/// menus), or to this program with a workspace or session file ("Create shortcut to workspace / Session" in their menus). Named simply: the
 /// name of the item with <c>.lnk</c> added (<c>Report.txt.lnk</c>, <c>My Photos.lnk</c>; the name as the list shows it, so <c>Report.lnk</c> when the
 /// user hides the extensions of known file types), except for a program: the name it calls itself (its product
 /// name: <c>File Info Viewer.lnk</c>; <see cref="ExeInfo.FriendlyName"/>), else the file name without <c>.exe</c>; a drive is <c>Drive D.lnk</c> (the user's

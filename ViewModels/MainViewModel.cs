@@ -545,7 +545,7 @@ public class MainViewModel : INotifyPropertyChanged
 
     /// <summary>
     /// The switch above the tree. On (pressed): the full tree, as always. Off: "hide parents" mode, where the tree starts at the folder you opened
-    /// (Bookmarks and Quick Access stay). Applies to every tab; not saved (Tools > Settings > Folder Tree says how it starts).
+    /// (Bookmarks and Quick Access stay). Applies to every tab; not saved (Tools > Settings > Folder tree says how it starts).
     /// </summary>
     public bool FullTree
     {
