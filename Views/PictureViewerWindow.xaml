@@ -23,20 +23,9 @@
 
         <Grid.ContextMenu>
             <ContextMenu Opened="Menu_Opened" Closed="Menu_Closed">
-                <MenuItem Header="Close" InputGestureText="Esc" Click="MenuClose_Click"/>
-                <Separator/>
+                <!-- This picture -->
                 <MenuItem Header="Rotate clockwise" InputGestureText="Ctrl+K" Click="MenuRotateClockwise_Click"/>
                 <MenuItem Header="Rotate counterclockwise" InputGestureText="Ctrl+L" Click="MenuRotateCounterclockwise_Click"/>
-                <Separator/>
-                <MenuItem Header="Toggle fullscreen" InputGestureText="F11" Click="MenuFullscreen_Click"/>
-                <MenuItem Header="Normal size" InputGestureText="Numpad /" Click="MenuNormalSize_Click"/>
-                <MenuItem Header="Stretch" InputGestureText="Numpad *" Click="MenuStretch_Click"/>
-                <Separator/>
-                <MenuItem x:Name="NewestMenuItem" Header="Show newest picture automatically" IsCheckable="True" Click="MenuNewest_Click"/>
-                <MenuItem x:Name="HostUrlMenuItem" Header="Show host URL" IsCheckable="True" Click="MenuHostUrl_Click"/>
-                <Separator/>
-                <MenuItem x:Name="RatingModeMenuItem" Header="Rating mode" InputGestureText="Shift+R" IsCheckable="True" Click="MenuRatingMode_Click"/>
-                <MenuItem Header="Rating..." InputGestureText="R" Click="MenuRating_Click"/>
                 <Separator/>
                 <MenuItem Header="Copy" InputGestureText="Ctrl+C" Click="MenuCopy_Click" ToolTip="Copy the picture to the clipboard"/>
                 <MenuItem Header="Move/Copy to folder..." InputGestureText="M" Click="MenuMoveCopy_Click"/>
@@ -44,12 +33,31 @@
                 <MenuItem x:Name="UndoTrashMenuItem" Header="Take back from trash folder" InputGestureText="Ctrl+Z" Click="MenuUndoTrash_Click"/>
                 <Separator/>
                 <MenuItem Header="Delete" InputGestureText="Del" Click="MenuDelete_Click"/>
+                <Separator/>
+                <!-- Between the two groups: Rating mode belongs to the viewer, Rating... to this picture, and they belong together -->
+                <MenuItem Header="Rating..." InputGestureText="R" Click="MenuRating_Click"/>
+                <MenuItem x:Name="RatingModeMenuItem" Header="Rating mode" InputGestureText="Shift+R" IsCheckable="True" Click="MenuRatingMode_Click"/>
+                <Separator/>
+                <!-- The viewer in general -->
+                <MenuItem Header="Toggle fullscreen" InputGestureText="F11" Click="MenuFullscreen_Click"/>
+                <MenuItem Header="Normal size" InputGestureText="Numpad /" Click="MenuNormalSize_Click"/>
+                <MenuItem Header="Stretch" InputGestureText="Numpad *" Click="MenuStretch_Click"/>
+                <Separator/>
+                <MenuItem x:Name="NewestMenuItem" Header="Show newest picture automatically" IsCheckable="True" Click="MenuNewest_Click"/>
+                <MenuItem x:Name="HostUrlMenuItem" Header="Show host URL" IsCheckable="True" Click="MenuHostUrl_Click"/>
+                <Separator/>
+                <MenuItem Header="Picture viewer settings" Click="MenuViewerSettings_Click" ToolTip="Open the settings window on the Picture viewer tab"/>
+                <Separator/>
+                <MenuItem Header="Close" InputGestureText="Esc" Click="MenuClose_Click"/>
             </ContextMenu>
         </Grid.ContextMenu>
 
         <!-- A Canvas lets the picture keep its own size (a photo is much bigger than the screen): the layout of a Grid would
              squeeze it to the size of the window. Where it is, how big and how turned is all in its RenderTransform. -->
         <Canvas ClipToBounds="True" IsHitTestVisible="False">
+            <!-- The old picture while a transition runs (crossfade, slide, zoom): under the new one, empty otherwise -->
+            <Image x:Name="Ghost" Stretch="Fill" IsHitTestVisible="False"
+                   RenderOptions.BitmapScalingMode="HighQuality"/>
             <Image x:Name="Picture" Stretch="Fill"
                    RenderOptions.BitmapScalingMode="HighQuality"/>
         </Canvas>

@@ -2373,6 +2373,8 @@ public partial class MainWindow : Window
         if (warn) HiddenWarning.Text = $"Warning: {tab.HiddenItemCount} hidden {(tab.HiddenItemCount == 1 ? "item" : "items")} not selected";
     }
 
+    private (FileItemViewModel Item, long Size, DateTime Modified)? _panelThumbKey;   // the file whose preview UpdateInfoPanel last asked for
+
     private void UpdateInfoPanel()
     {
         UpdateFilterCount();
@@ -2383,9 +2385,17 @@ public partial class MainWindow : Window
         {
             int position = FileListView.Items.IndexOf(item) + 1;   // in the order the list shows
             PositionText.Text = $"{(item.IsDirectory ? "Folder" : "File")} {position}/{FileListView.Items.Count}";
+            if (!VM.ShowInfoPanel) _panelThumbKey = null;   // hidden: the next time it is shown the preview must be read
             if (VM.ShowInfoPanel)   // the panel is hidden: nothing under the info line is read (the web origin is also kept in the library, so that goes on)
             {
-                ShowThumbnail(item);
+                // The same file, unchanged, is already shown (this update came from another file arriving in the folder, say):
+                // reloading would blank the picture for a moment, which looks like a flicker.
+                var thumbKey = (item, item.Size, item.DateModified);
+                if (_panelThumbKey != thumbKey)
+                {
+                    _panelThumbKey = thumbKey;
+                    ShowThumbnail(item);
+                }
                 ShowPlot(item);
                 ShowAiInfo(item);
             }
@@ -2407,6 +2417,7 @@ public partial class MainWindow : Window
             PositionText.Text = selected.Count > 1 ? $"{selected.Count} of {count} {Word(count, onlyFiles)} selected"
                               : !VM.HasFolder      ? ""   // This PC, Quick Access: nothing to count
                               :                      $"{count} {Word(count, onlyFiles)}";   // also "0 files"
+            _panelThumbKey = null;
             ShowThumbnail(null);
             if (selected.Count == 0) ShowFolderPreview();
             ShowPlot(null);

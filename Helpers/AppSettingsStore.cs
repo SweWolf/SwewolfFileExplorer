@@ -139,9 +139,7 @@ public class AppSettings
     /// delete progress window. Frame and fill always have the same corners.</summary>
     public bool RoundedProgressBars { get; set; } = false;
 
-    /// <summary>Settings > Picture viewer > Transition: 0 = None (a picture is replaced at once, the default), 1 = Fade through black (the old
-    /// picture fades to black, then the new one fades up from black). More effects may follow. A touch swipe has its own slide and is never
-    /// affected.</summary>
+    /// <summary>Settings > Picture viewer > Transition: 0 None (default), 1 Fade through black, 2 Crossfade, 3 Slide, 4 Slide with fade, 5 Zoom, 6 Random. A touch swipe has its own slide and is never affected.</summary>
     public int ViewerTransition { get; set; } = 0;
 
     /// <summary>Settings > Picture viewer > Duration: the whole transition in seconds (out and in together), 0.1 to 2, default 0.5.</summary>

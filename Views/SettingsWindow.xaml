@@ -28,6 +28,9 @@
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource TabHoverBrush}"/>
                             </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="TabContent" Property="Opacity" Value="0.4"/>
+                            </Trigger>
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource TabSelectedBrush}"/>
                                 <Setter TargetName="TabBorder" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.AccentColorBrushKey}}"/>
@@ -50,7 +53,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TabControl Grid.Row="0">
+        <TabControl x:Name="SettingsTabs" Grid.Row="0">
             <TabItem Header="General">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="8">
         <GroupBox Header="Appearance" Padding="8">
@@ -253,17 +256,22 @@
         </GroupBox>
                 </StackPanel></ScrollViewer>
             </TabItem>
-            <TabItem Header="Picture viewer">
+            <TabItem x:Name="PictureViewerTab" Header="Picture viewer">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="8">
         <GroupBox Header="Transition between pictures" Padding="8">
             <StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="Transition:" VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <ComboBox x:Name="ViewerTransitionBox" Width="200"
-                              ToolTip="None: the next picture replaces the old one at once.&#10;Fade through black: the old picture fades to black, then the new one fades up from black.&#10;Swiping on a touch screen has its own slide and is not changed by this."
+                              ToolTip="None: the next picture replaces the old one at once.&#10;Fade through black: the old picture fades to black, then the new one fades up from black.&#10;Crossfade: the new picture fades in over the old one.&#10;Slide: the old picture moves out and the new one comes in from the side (forward: from the right).&#10;Slide with fade: slide and fade together.&#10;Zoom: the old picture grows and fades away while the new one grows into place.&#10;Random: a different one each time.&#10;Swiping on a touch screen has its own slide and is not changed by this."
                               SelectionChanged="ViewerTransitionBox_Changed">
                         <ComboBoxItem Content="None"/>
                         <ComboBoxItem Content="Fade through black"/>
+                        <ComboBoxItem Content="Crossfade"/>
+                        <ComboBoxItem Content="Slide"/>
+                        <ComboBoxItem Content="Slide with fade"/>
+                        <ComboBoxItem Content="Zoom"/>
+                        <ComboBoxItem Content="Random"/>
                     </ComboBox>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,8,0,0">

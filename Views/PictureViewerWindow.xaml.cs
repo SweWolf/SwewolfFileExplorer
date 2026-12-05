@@ -163,9 +163,17 @@ public partial class PictureViewerWindow : Window
         // Transition (Settings > Picture viewer): fade through black. Not after a touch swipe (it has its own slide), not for the very first
         // picture, and only in a slide show when that is chosen.
         var settings = AppSettingsStore.Current;
-        double halfSeconds = Math.Clamp(settings.ViewerTransitionSeconds, 0.1, 2) / 2;
-        bool fade = settings.ViewerTransition == 1 && _slideIn == 0 && Picture.Source != null && !_closed
-                    && (_playing || !settings.ViewerTransitionSlideshowOnly);
+        double seconds = Math.Clamp(settings.ViewerTransitionSeconds, 0.1, 2);
+        double halfSeconds = seconds / 2;
+        int direction = _navDirection;   // +1 = forward (the new picture comes in from the right in a slide)
+        _navDirection = 1;
+        if (_fxRunning) EndEffects();   // a key pressed in the middle of an effect: it ends at once
+        int mode = settings.ViewerTransition;
+        if (mode == TransitionRandom) mode = Random.Shared.Next(1, TransitionRandom);
+        bool effect = mode > 0 && _slideIn == 0 && Picture.Source != null && !_closed
+                      && (_playing || !settings.ViewerTransitionSlideshowOnly);
+        bool fade = effect && mode == 1;   // fade through black: out, then in
+        bool overlap = effect && mode >= 2; // the others: the old picture goes while the new one comes
 
         // Off the UI thread: a big photo takes a moment to decode, and a quick key press must not wait for it.
         var loadTask = Task.Run(() => PictureLoader.Load(path));
@@ -177,6 +185,9 @@ public partial class PictureViewerWindow : Window
         }
         var loaded = await loadTask;
         if (version != _loadVersion) return;   // another picture was asked for meanwhile
+
+        overlap &= loaded != null;
+        if (overlap) StartGhost(mode, direction, seconds);   // the old picture, still as it is on screen, before it is replaced
 
         _animationTimer.Stop();
         _animator = null;
@@ -233,6 +244,10 @@ public partial class PictureViewerWindow : Window
             // The new picture comes up from black, from wherever the opacity was (a quick next key may have interrupted a fade).
             Picture.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromSeconds(halfSeconds)));
         }
+        else if (overlap)
+        {
+            StartNewPictureEffect(mode, direction, seconds);
+        }
         else
         {
             Picture.BeginAnimation(UIElement.OpacityProperty, null);
@@ -252,6 +267,99 @@ public partial class PictureViewerWindow : Window
             _shownAtTick = Environment.TickCount;
             _loading = false;
         });
+    }
+
+    // ── Transitions between pictures (Settings > Picture viewer) ─────────────
+    // 1 fade through black (in ShowCurrent), 2 crossfade, 3 slide, 4 slide with fade, 5 zoom, 6 random. A touch swipe has its own slide
+    // (_slideIn) and never gets one of these.
+
+    private const int TransitionRandom = 6;
+    private readonly ScaleTransform _fx = new(1, 1);   // zoom transition
+    private int _navDirection = 1;                      // set by Navigate: +1 forward, -1 back
+    private bool _fxRunning;
+    private int _fxToken;
+
+    private static System.Windows.Media.Animation.DoubleAnimation Ease(double from, double to, double seconds) =>
+        new(from, to, TimeSpan.FromSeconds(seconds))
+        { EasingFunction = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseInOut } };
+
+    /// <summary>Puts the old picture into the Ghost image, exactly as it is on screen, and lets it go away.</summary>
+    private void StartGhost(int mode, int direction, double seconds)
+    {
+        _fxRunning = true;
+        int token = ++_fxToken;
+        double w = Viewport.ActualWidth, h = Viewport.ActualHeight;
+        _fx.CenterX = w / 2; _fx.CenterY = h / 2;
+
+        Ghost.Source = Picture.Source;
+        Ghost.Width  = _picture!.Width;
+        Ghost.Height = _picture.Height;
+        Ghost.Opacity = 1;
+        var group = (TransformGroup)Picture.RenderTransform.CloneCurrentValue();   // its own copy: _slide and _fx are the new picture's
+        Ghost.RenderTransform = group;
+        var slide = (TranslateTransform)group.Children[^2];
+        var fx    = (ScaleTransform)group.Children[^1];
+        var time  = TimeSpan.FromSeconds(seconds);
+
+        if (mode == 2)   // crossfade: the old picture stays solid for the first half so there is no dip, then fades
+        {
+            var keys = new System.Windows.Media.Animation.DoubleAnimationUsingKeyFrames { Duration = time };
+            keys.KeyFrames.Add(new System.Windows.Media.Animation.LinearDoubleKeyFrame(1, TimeSpan.FromSeconds(seconds * 0.5)));
+            keys.KeyFrames.Add(new System.Windows.Media.Animation.LinearDoubleKeyFrame(0, time));
+            Ghost.BeginAnimation(UIElement.OpacityProperty, keys);
+        }
+        if (mode == 3 || mode == 4)
+            slide.BeginAnimation(TranslateTransform.XProperty, Ease(0, -direction * w, seconds));
+        if (mode == 4)
+            Ghost.BeginAnimation(UIElement.OpacityProperty, Ease(1, 0, seconds));
+        if (mode == 5)
+        {
+            fx.BeginAnimation(ScaleTransform.ScaleXProperty, Ease(1, 1.12, seconds));
+            fx.BeginAnimation(ScaleTransform.ScaleYProperty, Ease(1, 1.12, seconds));
+            Ghost.BeginAnimation(UIElement.OpacityProperty, Ease(1, 0, seconds));
+        }
+
+        // A timer, not an animation's Completed event: mode 3 animates no opacity, and the end is the same for all of them.
+        var timer = new DispatcherTimer { Interval = time + TimeSpan.FromMilliseconds(60) };
+        timer.Tick += (_, _) =>
+        {
+            timer.Stop();
+            if (token == _fxToken) EndEffects();
+        };
+        timer.Start();
+    }
+
+    /// <summary>What the new picture does while the old one goes: fade in, come in from the side, or grow into place.</summary>
+    private void StartNewPictureEffect(int mode, int direction, double seconds)
+    {
+        Picture.BeginAnimation(UIElement.OpacityProperty, null);
+        Picture.Opacity = 1;
+        if (mode == 2 || mode == 4 || mode == 5)
+            Picture.BeginAnimation(UIElement.OpacityProperty, Ease(0, 1, seconds));
+        if (mode == 3 || mode == 4)
+            _slide.BeginAnimation(TranslateTransform.XProperty, Ease(direction * Viewport.ActualWidth, 0, seconds));
+        if (mode == 5)
+        {
+            _fx.BeginAnimation(ScaleTransform.ScaleXProperty, Ease(0.9, 1, seconds));
+            _fx.BeginAnimation(ScaleTransform.ScaleYProperty, Ease(0.9, 1, seconds));
+        }
+    }
+
+    /// <summary>Takes the old picture away and puts everything of the new one back to normal.</summary>
+    private void EndEffects()
+    {
+        _fxRunning = false;
+        _fxToken++;
+        Ghost.BeginAnimation(UIElement.OpacityProperty, null);
+        Ghost.Source = null;
+        Ghost.RenderTransform = null;
+        Picture.BeginAnimation(UIElement.OpacityProperty, null);
+        Picture.Opacity = 1;
+        _slide.BeginAnimation(TranslateTransform.XProperty, null);
+        _slide.X = 0;
+        _fx.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+        _fx.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+        _fx.ScaleX = _fx.ScaleY = 1;
     }
 
     private void ShowNextAnimationFrame()
@@ -320,7 +428,8 @@ public partial class PictureViewerWindow : Window
         transform.Children.Add(new ScaleTransform(dips, dips));
         transform.Children.Add(new TranslateTransform(Viewport.ActualWidth / 2 + _offsetX,
                                                       Viewport.ActualHeight / 2 + _offsetY));
-        transform.Children.Add(_slide);   // the sideways move of a swipe
+        transform.Children.Add(_slide);   // the sideways move of a swipe (and of the slide transitions)
+        transform.Children.Add(_fx);      // the grow / shrink of the zoom transition
         Picture.RenderTransform = transform;
 
         UpdateTitle();
@@ -424,6 +533,7 @@ public partial class PictureViewerWindow : Window
         }
 
         _index = next;
+        _navDirection = direction >= 0 ? 1 : -1;
         // Arriving at the last picture (not trying to go past it) says so for a moment.
         _announceLast = direction > 0 && _index == _files.Count - 1 && _files.Count > 1;
         ShowCurrent();
@@ -1081,6 +1191,18 @@ public partial class PictureViewerWindow : Window
     private void MenuNormalSize_Click(object sender, RoutedEventArgs e) => ResetView(normalSize: true);
     private void MenuStretch_Click(object sender, RoutedEventArgs e) => ResetView(normalSize: false);
     private void MenuDelete_Click(object sender, RoutedEventArgs e) => DeleteCurrent();
+
+    /// <summary>The regular Settings window on its Picture viewer tab (the other tabs greyed out). A slide show waits while it is open.</summary>
+    private void MenuViewerSettings_Click(object sender, RoutedEventArgs e)
+    {
+        _slideTimer.Stop();
+        try { new SettingsWindow(pictureViewerOnly: true) { Owner = this }.ShowDialog(); }
+        finally
+        {
+            RestartSlideTimer();
+            ShowCursor();
+        }
+    }
     private void MenuRating_Click(object sender, RoutedEventArgs e) => AskRating();
 
     // ── Rating ───────────────────────────────────────────────────────────────

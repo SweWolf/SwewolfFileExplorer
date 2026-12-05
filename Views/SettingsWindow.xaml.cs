@@ -55,6 +55,16 @@ public partial class SettingsWindow : Window
             if (string.Equals((string)items[i].Tag, chosen, StringComparison.OrdinalIgnoreCase)) { FontBox.SelectedIndex = i; break; }
     }
 
+    /// <summary>The same window opened from the picture viewer's menu: the Picture viewer tab is shown and the other tabs are greyed out.</summary>
+    public SettingsWindow(bool pictureViewerOnly) : this()
+    {
+        if (!pictureViewerOnly) return;
+        Title = "Picture viewer settings";
+        SettingsTabs.SelectedItem = PictureViewerTab;
+        foreach (var tab in SettingsTabs.Items.OfType<System.Windows.Controls.TabItem>())
+            if (tab != PictureViewerTab) tab.IsEnabled = false;
+    }
+
     public SettingsWindow()
     {
         InitializeComponent();
@@ -105,7 +115,7 @@ public partial class SettingsWindow : Window
         TabSuggestsFoldersBox.IsChecked    = current.TabSuggestsFolders;
         ShowFileButtonsBox.IsChecked       = current.ShowFileButtons;
         PreloadPlayerBox.IsChecked         = current.PreloadMediaPlayer;
-        ViewerTransitionBox.SelectedIndex  = Math.Clamp(current.ViewerTransition, 0, 1);
+        ViewerTransitionBox.SelectedIndex  = Math.Clamp(current.ViewerTransition, 0, 6);
         ViewerTransitionSecondsBox.Text    = Math.Clamp(current.ViewerTransitionSeconds, 0.1, 2).ToString("0.0#", System.Globalization.CultureInfo.CurrentCulture);
         ViewerTransitionSlideshowBox.IsChecked = current.ViewerTransitionSlideshowOnly;
         UpdateViewerTransitionEnabled();
