@@ -105,6 +105,10 @@ public partial class SettingsWindow : Window
         TabSuggestsFoldersBox.IsChecked    = current.TabSuggestsFolders;
         ShowFileButtonsBox.IsChecked       = current.ShowFileButtons;
         PreloadPlayerBox.IsChecked         = current.PreloadMediaPlayer;
+        ViewerTransitionBox.SelectedIndex  = Math.Clamp(current.ViewerTransition, 0, 1);
+        ViewerTransitionSecondsBox.Text    = Math.Clamp(current.ViewerTransitionSeconds, 0.1, 2).ToString("0.0#", System.Globalization.CultureInfo.CurrentCulture);
+        ViewerTransitionSlideshowBox.IsChecked = current.ViewerTransitionSlideshowOnly;
+        UpdateViewerTransitionEnabled();
         CheckUpdatesBox.IsChecked          = current.CheckForUpdatesOnStartup;
         StartAgainBox.SelectedIndex        = StartAgainIndex(current.WhenStartedAgain);
         (current.RoundedProgressBars ? RoundedBarsBox : SquareBarsBox).IsChecked = true;
@@ -303,6 +307,17 @@ public partial class SettingsWindow : Window
 
     private const string ForgetCaption = "Security settings - ask again about all programs";
 
+    private void ViewerTransitionBox_Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e) => UpdateViewerTransitionEnabled();
+
+    // With "None" the duration and the slide-show box mean nothing, so they are greyed.
+    private void UpdateViewerTransitionEnabled()
+    {
+        if (ViewerTransitionSecondsBox == null || ViewerTransitionSlideshowBox == null) return;
+        bool on = ViewerTransitionBox.SelectedIndex > 0;
+        ViewerTransitionSecondsBox.IsEnabled = on;
+        ViewerTransitionSlideshowBox.IsEnabled = on;
+    }
+
     private void ForgetChoices_Click(object sender, RoutedEventArgs e)
     {
         if (MessageBox.Show(this, "You will be asked about every program again, also the ones you told the program not to ask about." + Environment.NewLine + Environment.NewLine
@@ -394,6 +409,13 @@ public partial class SettingsWindow : Window
         settings.TabSuggestsFolders = TabSuggestsFoldersBox.IsChecked == true;
         settings.ShowFileButtons = ShowFileButtonsBox.IsChecked == true;
         settings.PreloadMediaPlayer      = PreloadPlayerBox.IsChecked == true;
+        settings.ViewerTransition        = Math.Max(0, ViewerTransitionBox.SelectedIndex);
+        {
+            string t = (ViewerTransitionSecondsBox.Text ?? "").Trim().Replace(',', '.');
+            if (double.TryParse(t, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double sec))
+                settings.ViewerTransitionSeconds = Math.Clamp(sec, 0.1, 2);   // anything unreadable keeps the old value
+        }
+        settings.ViewerTransitionSlideshowOnly = ViewerTransitionSlideshowBox.IsChecked == true;
         settings.CheckForUpdatesOnStartup = CheckUpdatesBox.IsChecked == true;
         settings.WhenStartedAgain         = StartAgainValue(StartAgainBox.SelectedIndex);
         settings.RoundedProgressBars     = RoundedBarsBox.IsChecked == true;

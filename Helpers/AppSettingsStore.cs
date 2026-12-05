@@ -139,6 +139,17 @@ public class AppSettings
     /// delete progress window. Frame and fill always have the same corners.</summary>
     public bool RoundedProgressBars { get; set; } = false;
 
+    /// <summary>Settings > Picture viewer > Transition: 0 = None (a picture is replaced at once, the default), 1 = Fade through black (the old
+    /// picture fades to black, then the new one fades up from black). More effects may follow. A touch swipe has its own slide and is never
+    /// affected.</summary>
+    public int ViewerTransition { get; set; } = 0;
+
+    /// <summary>Settings > Picture viewer > Duration: the whole transition in seconds (out and in together), 0.1 to 2, default 0.5.</summary>
+    public double ViewerTransitionSeconds { get; set; } = 0.5;
+
+    /// <summary>Settings > Picture viewer > "Use the transition in slide shows only" (off by default): browsing by hand then switches at once.</summary>
+    public bool ViewerTransitionSlideshowOnly { get; set; } = false;
+
     /// <summary>Settings > Media Player > "Preload SweWolf Media Player in the Background at Startup" (on by default; the box is only shown when the
     /// player is found). Once per run the player is started with --warm-up so its first real start is fast.</summary>
     public bool PreloadMediaPlayer { get; set; } = true;

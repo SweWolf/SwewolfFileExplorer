@@ -839,6 +839,8 @@ the order of the list.
 | Delete | Move the picture to the Recycle Bin, after a question |
 | Esc, X | Close |
 
+**Transition between pictures** (Tools > Settings > Picture viewer): the picture can fade through black instead of switching at once, for every change or only in slide shows. It is off by default.
+
 ### The Right-Click Menu of the Viewer
 
 - **Close**, **Rotate clockwise**, **Rotate counterclockwise**, **Toggle fullscreen**, **Normal size** and **Stretch** do what the keys above do.
@@ -959,7 +961,7 @@ Windows' own **More options** menu is not covered: Windows asks for itself there
 
 ## Settings
 
-Open **Tools > Settings**. The window has the tabs **General**, **Files**, **Menus**, **Search**, **Security**, **Scrapers** and **Troubleshooting**, and a **Media Player** tab when the player is found. Among other things you can choose:
+Open **Tools > Settings**. The window has the tabs **General**, **Files**, **Menus**, **Search**, **Security**, **Picture viewer**, **Scrapers** and **Troubleshooting**, and a **Media Player** tab when the player is found. Among other things you can choose:
 
 - **Appearance, Style:** Light, Dark, System (follows Windows) or Cyber Cyan.
 - **Font:** the font of the file list and the folder tree (the size is set with Ctrl + mouse wheel).
@@ -994,6 +996,7 @@ Open **Tools > Settings**. The window has the tabs **General**, **Files**, **Men
 - **Troubleshooting** tab: what is written to the log files (see below).
 - **When the program is started again** (General tab): what happens when you start the program while it is already running (from a shortcut, or from another SweWolf program that opens a folder or file here). **Use the running window** (the default) brings the running window to the front; a folder you named opens in a new tab there, a file opens in a new tab with the file selected, a picture opens in the picture viewer, and a workspace or session file opens as usual. **Start a new window** opens another window, as older versions did. **Ask** shows the question "What do you want to do?" (Use the running window / Open a new window / Cancel); it asks every time, also when you named a folder or file. If a session is on in the running window, you are always asked first (Open a new window / Use the running window / Cancel), because a session records every change to the tabs; the default is Open a new window. If you start the program with a session file (for example from a shortcut made in the Session manager), the window that has that session on comes to the front, with no question and whatever the setting says; if no window has it, the session opens in a new window. If the running window cannot take the request at that moment (it is still starting, a dialog is open, or it does not answer), a new window opens anyway. The running window is the one with the same program file in the same place.
 - **Updates:** **Check for a new version at startup** (on by default). A moment after the program starts it asks GitHub whether a newer version has been released. If there is one, **Version x.y.z Available** appears at the right end of the menu bar; click it to open the release page in your web browser. Nothing is downloaded or installed, and nothing happens when you are offline. **Help > About** also tells you whether you have the latest version.
+- **Picture viewer** (its own tab, before Media Player): a **transition** between pictures. **None** (the default) replaces the picture at once; **Fade through black** fades the old picture to black and then fades the new one up from black. **Duration** is the whole transition in seconds (0.1 to 2, default 0.5). **Use the transition in slide shows only** makes the keys, mouse and wheel switch at once while a slide show still fades. Swiping on a touch screen has its own slide and is not affected. *(New in version 1.5.0.)*
 - **Media Player** (its own tab, the last one; only shown when the player is found): preload SweWolf Media Player in the background at startup (on by default; only shown when the player is found). The first start of the player can be slow while your antivirus program scans its files; the preload does that once, with no window, so videos open fast later.
 
 The settings are saved in `%AppData%\SweWolfSoftware\SwewolfFileExplorer\settings.json`.

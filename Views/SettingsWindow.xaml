@@ -253,6 +253,30 @@
         </GroupBox>
                 </StackPanel></ScrollViewer>
             </TabItem>
+            <TabItem Header="Picture viewer">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="8">
+        <GroupBox Header="Transition between pictures" Padding="8">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Transition:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="ViewerTransitionBox" Width="200"
+                              ToolTip="None: the next picture replaces the old one at once.&#10;Fade through black: the old picture fades to black, then the new one fades up from black.&#10;Swiping on a touch screen has its own slide and is not changed by this."
+                              SelectionChanged="ViewerTransitionBox_Changed">
+                        <ComboBoxItem Content="None"/>
+                        <ComboBoxItem Content="Fade through black"/>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBlock Text="Duration (seconds):" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox x:Name="ViewerTransitionSecondsBox" Width="60"
+                             ToolTip="The whole transition, from the old picture going away to the new one being fully there. 0.1 to 2 seconds."/>
+                </StackPanel>
+                <CheckBox x:Name="ViewerTransitionSlideshowBox" Content="Use the transition in slide shows only" Margin="0,10,0,0"
+                          ToolTip="On: when you move between pictures yourself with the keys, the mouse or the wheel, the next picture comes at once. The transition is only used while a slide show runs.&#10;Off: the transition is used every time the picture changes."/>
+            </StackPanel>
+        </GroupBox>
+                </StackPanel></ScrollViewer>
+            </TabItem>
             <!-- Only shown when SweWolf Media Player is found (SettingsWindow.xaml.cs): without the player there is nothing to set. -->
             <TabItem x:Name="MediaPlayerTab" Header="Media Player">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="8">

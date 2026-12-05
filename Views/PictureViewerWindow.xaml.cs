@@ -160,8 +160,22 @@ public partial class PictureViewerWindow : Window
 
         if (_index == _files.Count - 1) StartNextFolderSearch();   // the end is here: look ahead while the user looks at the picture
 
+        // Transition (Settings > Picture viewer): fade through black. Not after a touch swipe (it has its own slide), not for the very first
+        // picture, and only in a slide show when that is chosen.
+        var settings = AppSettingsStore.Current;
+        double halfSeconds = Math.Clamp(settings.ViewerTransitionSeconds, 0.1, 2) / 2;
+        bool fade = settings.ViewerTransition == 1 && _slideIn == 0 && Picture.Source != null && !_closed
+                    && (_playing || !settings.ViewerTransitionSlideshowOnly);
+
         // Off the UI thread: a big photo takes a moment to decode, and a quick key press must not wait for it.
-        var loaded = await Task.Run(() => PictureLoader.Load(path));
+        var loadTask = Task.Run(() => PictureLoader.Load(path));
+        if (fade)
+        {
+            // The old picture fades out while the new one is read; the swap waits for both.
+            Picture.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, TimeSpan.FromSeconds(halfSeconds)));
+            await Task.WhenAll(loadTask, Task.Delay(TimeSpan.FromSeconds(halfSeconds)));
+        }
+        var loaded = await loadTask;
         if (version != _loadVersion) return;   // another picture was asked for meanwhile
 
         _animationTimer.Stop();
@@ -214,6 +228,16 @@ public partial class PictureViewerWindow : Window
         }
 
         UpdateTransform();
+        if (fade)
+        {
+            // The new picture comes up from black, from wherever the opacity was (a quick next key may have interrupted a fade).
+            Picture.BeginAnimation(UIElement.OpacityProperty, new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromSeconds(halfSeconds)));
+        }
+        else
+        {
+            Picture.BeginAnimation(UIElement.OpacityProperty, null);
+            Picture.Opacity = 1;
+        }
         if (slideFrom != 0)
             _slide.BeginAnimation(TranslateTransform.XProperty, new System.Windows.Media.Animation.DoubleAnimation(slideFrom, 0, TimeSpan.FromMilliseconds(170))
             {
