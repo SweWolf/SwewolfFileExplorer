@@ -4529,6 +4529,10 @@ public partial class MainWindow : Window
         ShowTerminalItems(ListTerminalSeparator, TerminalItems(ListTerminalItem, ListPowerShellItem, ListCommandItem), ListTerminalFolder());
         bool oneFile = _menuMode == ListMenuMode.Files && FileListView.SelectedItems.Count == 1 && FileListView.SelectedItem is FileItemViewModel { IsDirectory: false };
         ShowFileInfoItem(ListFileInfoItem, oneFile);
+        var selFiles = _menuMode == ListMenuMode.Files
+            ? FileListView.SelectedItems.OfType<FileItemViewModel>().ToList() : new List<FileItemViewModel>();
+        var selNames = selFiles.Any(f => f.IsDirectory) ? new List<string>() : selFiles.Select(f => f.Name).ToList();
+        ShowSiblingItems(selNames);
         ShowVirusTotalItem(ListVirusTotalSeparator, ListVirusTotalItem, oneFile);
 
         var menu = (ContextMenu)sender;
@@ -5370,6 +5374,47 @@ public partial class MainWindow : Window
         var path = FolderTabViewModel.RealPathOf(item);   // a file inside an archive is unpacked to the temp folder first
         if (path != null) FileInfoViewerLauncher.Open(path);
     }
+
+    // ── Convert Audio Files (sibling app) ────────────────────────────────────
+
+    /// <summary>
+    /// Shows the sibling-app items that fit the selection (and the separator above the group). Shown also when the program is
+    /// missing: the click says where to get it.
+    /// </summary>
+    private void ShowSiblingItems(IReadOnlyCollection<string> names)
+    {
+        var entries = new (SiblingApp App, MenuItem Item)[]
+        {
+            (SiblingApp.ConvertAudio, ListConvertAudioItem),
+            (SiblingApp.AudioToVideo, ListAudioToVideoItem),
+            (SiblingApp.MergeMedia, ListMergeMediaItem),
+            (SiblingApp.SplitMedia, ListSplitMediaItem),
+        };
+        bool any = false;
+        foreach (var (app, item) in entries)
+        {
+            bool show = names.Count > 0 && app.Accepts(names);
+            item.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            any |= show;
+            var exe = show ? app.FindExe() : null;
+            if (exe != null && item.Icon == null && app.GetIcon(exe) is { } icon)
+                item.Icon = new Image { Source = icon, Width = 16, Height = 16 };
+        }
+        ListSiblingsSeparator.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void OpenSibling(SiblingApp app)
+    {
+        var paths = FileListView.SelectedItems.OfType<FileItemViewModel>()
+            .Where(i => !i.IsDirectory).Select(FolderTabViewModel.RealPathOf)   // a file inside an archive is unpacked to the temp folder first
+            .Where(p => p != null).Cast<string>().ToList();
+        if (paths.Count > 0) app.Open(paths);
+    }
+
+    private void CtxConvertAudio_Click(object sender, RoutedEventArgs e) => OpenSibling(SiblingApp.ConvertAudio);
+    private void CtxAudioToVideo_Click(object sender, RoutedEventArgs e) => OpenSibling(SiblingApp.AudioToVideo);
+    private void CtxMergeMedia_Click(object sender, RoutedEventArgs e) => OpenSibling(SiblingApp.MergeMedia);
+    private void CtxSplitMedia_Click(object sender, RoutedEventArgs e) => OpenSibling(SiblingApp.SplitMedia);
 
     private void TreeCtxFileInfo_Click(object sender, RoutedEventArgs e)
     {

@@ -1266,6 +1266,16 @@
                                   ToolTip="Mount: the disc image (.iso) becomes a read-only DVD drive with a drive letter of its own, and opens in a new tab. Eject: take that drive away again."/>
                         <MenuItem Header="Add to Bookmarks" Click="CtxBookmark_Click" InputGestureText="Ctrl+D"
                                   ToolTip="Keep a shortcut to the selected folders and files (or to this folder) in the Bookmarks at the top of the tree"/>
+                        <!-- Sibling apps: a group of its own (one music file; the icon is set in code) -->
+                        <Separator x:Name="ListSiblingsSeparator" Visibility="Collapsed"/>
+                        <MenuItem x:Name="ListConvertAudioItem" Header="Convert audio file" Click="CtxConvertAudio_Click" Visibility="Collapsed"
+                                  ToolTip="Open this music file in Convert Audio Files (a separate SweWolf program), to convert it to another format"/>
+                        <MenuItem x:Name="ListAudioToVideoItem" Header="Make a video from audio file" Click="CtxAudioToVideo_Click" Visibility="Collapsed"
+                                  ToolTip="Convert this audio file to a video file (MP4 or MKV) with a picture, in MP3 to MP4 (a separate SweWolf program). The result is a video, not a converted audio file."/>
+                        <MenuItem x:Name="ListMergeMediaItem" Header="Merge media files" Click="CtxMergeMedia_Click" Visibility="Collapsed"
+                                  ToolTip="Open the selected files in Merge Media Files (a separate SweWolf program), to join them into one file"/>
+                        <MenuItem x:Name="ListSplitMediaItem" Header="Split media file" Click="CtxSplitMedia_Click" Visibility="Collapsed"
+                                  ToolTip="Open this file in Split Media Files (a separate SweWolf program), to cut it into parts or trim it"/>
                         <!-- Send to VirusTotal: a group of its own (one file only; the icon is set in code) -->
                         <Separator x:Name="ListVirusTotalSeparator" Visibility="Collapsed"/>
                         <MenuItem x:Name="ListVirusTotalItem" Header="Send to VirusTotal" Click="CtxVirusTotal_Click" Visibility="Collapsed"
