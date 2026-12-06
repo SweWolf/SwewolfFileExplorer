@@ -139,7 +139,13 @@ public partial class PictureViewerWindow : Window
 
     private void TogglePause()
     {
-        if (!_playing) return;
+        if (!_playing)
+        {
+            // Not in a slide show: P and Pause switch "Show newest picture automatically" on and off instead.
+            NewestMenuItem.IsChecked = !NewestMenuItem.IsChecked;
+            SetNewest(NewestMenuItem.IsChecked);
+            return;
+        }
         _paused = !_paused;
         ShowOverlay(_paused ? "Paused" : "Playing");
         RestartSlideTimer();
@@ -938,12 +944,11 @@ public partial class PictureViewerWindow : Window
                 break;
 
             case Key.Pause when plain:
-            case Key.P when plain && _playing:   // while a slide show runs P pauses (otherwise it is "previous")
+            case Key.P when plain:   // a slide show: pause; otherwise: Show newest picture automatically on / off
                 TogglePause();
                 break;
 
             case Key.Left or Key.PageUp or Key.Back when plain:
-            case Key.P when plain:
                 UserNavigate(-1, e.Timestamp);
                 break;
 

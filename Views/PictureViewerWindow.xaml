@@ -43,7 +43,7 @@
                 <MenuItem Header="Normal size" InputGestureText="Numpad /" Click="MenuNormalSize_Click"/>
                 <MenuItem Header="Stretch" InputGestureText="Numpad *" Click="MenuStretch_Click"/>
                 <Separator/>
-                <MenuItem x:Name="NewestMenuItem" Header="Show newest picture automatically" IsCheckable="True" Click="MenuNewest_Click"/>
+                <MenuItem x:Name="NewestMenuItem" Header="Show newest picture automatically" InputGestureText="P" IsCheckable="True" Click="MenuNewest_Click"/>
                 <MenuItem x:Name="HostUrlMenuItem" Header="Show host URL" IsCheckable="True" Click="MenuHostUrl_Click"/>
                 <Separator/>
                 <MenuItem Header="Picture viewer settings" Click="MenuViewerSettings_Click" ToolTip="Open the settings window on the Picture viewer tab"/>

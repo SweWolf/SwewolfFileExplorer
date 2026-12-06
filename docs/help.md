@@ -826,7 +826,8 @@ the order of the list.
 
 | Key or action | What it does |
 |---|---|
-| Left / Right, Page Up / Page Down, Space, Backspace, N, P | Previous and next picture |
+| Left / Right, Page Up / Page Down, Space, Backspace, Enter | Previous and next picture |
+| P, Pause | Pause or resume a slide show; with no slide show running: Show newest picture automatically on / off |
 | Home / End | First and last picture |
 | Mouse wheel | Next and previous picture |
 | Click on the left third / the rest | Previous / next picture |
@@ -900,7 +901,7 @@ gets the keys itself).
 Pictures are shown in the picture viewer. Music and videos play in SweWolf Media Player, which
 the explorer controls. With the Play bar shown, a double-click on a video or song starts a playlist from that file.
 
-In the picture viewer the **Pause** key (and **P**) pauses a slide show.
+In the picture viewer the **Pause** key (and **P**) pauses a slide show. When no slide show runs, they switch **Show newest picture automatically** on and off instead.
 
 ## What You Have Read, Ratings and Tags
 
