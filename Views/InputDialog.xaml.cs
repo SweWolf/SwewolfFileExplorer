@@ -113,6 +113,7 @@ public partial class InputDialog : Window
     private void UpperButton_Click(object sender, RoutedEventArgs e)  => ChangeCase(SmartName.ToUpper);
     private void LowerButton_Click(object sender, RoutedEventArgs e)  => ChangeCase(SmartName.ToLower);
     private void ProperButton_Click(object sender, RoutedEventArgs e) => ChangeCase(SmartName.ToProper);
+    private void TitleButton_Click(object sender, RoutedEventArgs e) => ChangeCase(SmartName.ToTitle);
 
     private void OkButton_Click(object sender, RoutedEventArgs e)
     {

@@ -94,5 +94,48 @@ public static class SmartName
 
     public static string ToUpper(string text)  => text.ToUpper(CultureInfo.CurrentCulture);
     public static string ToLower(string text)  => text.ToLower(CultureInfo.CurrentCulture);
-    public static string ToProper(string text) => CultureInfo.CurrentCulture.TextInfo.ToTitleCase(text.ToLower(CultureInfo.CurrentCulture));
+    public static string ToProper(string text)
+    {
+        var proper = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(text.ToLower(CultureInfo.CurrentCulture));
+        // A season / episode code stays lower case, as in "Show - s03e05": Title Case would make it "S03E05" or "S03e05".
+        return EpisodeCode.Replace(proper, m => m.Value.ToLowerInvariant());
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex EpisodeCode =
+        new(@"(?<![\p{L}\p{N}])S\d{1,4}(?:E\d{1,4})+(?![\p{L}\p{N}])", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    // Words that stay in lower case in Title case (articles, short conjunctions and short prepositions, as most style guides agree), unless
+    // they are the first or the last word or come right after a colon, a dash or an opening bracket.
+    private static readonly HashSet<string> SmallWords = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "a", "an", "the",
+        "and", "but", "for", "nor", "or", "so", "yet",
+        "as", "at", "by", "in", "of", "off", "on", "per", "to", "up", "via", "vs",
+    };
+
+    private static readonly System.Text.RegularExpressions.Regex WordToken = new(@"[\p{L}][\p{L}'’]*");
+
+    /// <summary>Title case: like <see cref="ToProper"/>, but the small words (a, the, of, and, in ...) stay in lower case. The first and last word,
+    /// and a word after a colon, a dash or an opening bracket, always get a capital letter. A season / episode code stays lower case too.</summary>
+    public static string ToTitle(string text)
+    {
+        var proper = ToProper(text);
+        var words = WordToken.Matches(proper);
+        if (words.Count == 0) return proper;
+
+        var sb = new System.Text.StringBuilder(proper);
+        for (int i = 1; i < words.Count - 1; i++)   // never the first or the last word
+        {
+            var w = words[i];
+            if (!SmallWords.Contains(w.Value)) continue;
+
+            // What comes right before the word (spaces skipped): a colon, dash or opening bracket makes it the start of a new part.
+            int p = w.Index - 1;
+            while (p >= 0 && char.IsWhiteSpace(proper[p])) p--;
+            if (p >= 0 && proper[p] is ':' or '-' or '–' or '—' or '(' or '[' or '"' or '“') continue;
+
+            sb[w.Index] = char.ToLower(sb[w.Index], CultureInfo.CurrentCulture);
+        }
+        return sb.ToString();
+    }
 }

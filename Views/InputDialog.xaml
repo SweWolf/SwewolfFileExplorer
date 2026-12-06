@@ -57,8 +57,10 @@
                         ToolTip="Make the name all capitals"/>
                 <Button Content="Lower case"  MinWidth="100" Padding="12,4" Margin="0,0,6,0" Click="LowerButton_Click"
                         ToolTip="Make the name all lowercase"/>
-                <Button Content="Proper case" MinWidth="100" Padding="12,4" Click="ProperButton_Click"
-                        ToolTip="Capitalize the first letter of each word of the name"/>
+                <Button Content="Proper case" MinWidth="100" Padding="12,4" Margin="0,0,6,0" Click="ProperButton_Click"
+                        ToolTip="Capitalize the first letter of every word of the name"/>
+                <Button Content="Title case"  MinWidth="100" Padding="12,4" Click="TitleButton_Click"
+                        ToolTip="Capitalize the words of the name, but keep small words such as a, the, of and in lowercase (the first and last word always get a capital letter)"/>
             </StackPanel>
         </StackPanel>
 

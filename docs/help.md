@@ -695,8 +695,8 @@ program. When that happens, the program offers to do just those items as the adm
 ## Renaming
 
 **F2** or **Rename...** renames the selected item. For a file, the name and the extension have
-separate boxes, so you do not change the extension by accident. The buttons **Upper case**, **Lower case**
-and **Proper case** change the name.
+separate boxes, so you do not change the extension by accident. The buttons **Upper case**, **Lower case**,
+**Proper case** (every word gets a capital letter) and **Title case** (the same, but small words such as a, the, of and in stay lowercase, except first and last) change the name. A season and episode code such as s03e05 always stays lowercase. *(Title case is new in version 1.5.0.)*
 
 ### Smart Rename
 
