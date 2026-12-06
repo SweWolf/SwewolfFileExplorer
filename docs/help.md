@@ -849,7 +849,7 @@ the order of the list.
   it on shows the newest picture of the folder at once. It is off every time the viewer opens.
 - **Show host URL** shows the web address the picture was downloaded from in the upper left corner, only the address.
   Click it to open it in your default browser; right-click it to choose another browser or to copy it. Pictures with no known address
-  show nothing. The choice is kept for the tab you opened the viewer from, until you close the program.
+  show nothing. It is off every time the viewer opens.
 - **Rating mode** (**Shift+R**): the number keys rate the picture on show: **2** to **9** at once, **1** waits two seconds
   for a **0** (**1** then **0** is 10), and a **0** on its own removes the rating. The rating is shown, and a second later the viewer goes on to the next
   picture. A picture that already has a rating shows "Current rating: 5" when it comes up. **Rating...** (**R**) opens the rating box.
@@ -1029,6 +1029,7 @@ The switches of Windows Explorer that matter most also work:
 - `/select,"path"`: the item's folder opens with the item selected, **also for a picture or a folder**, and nothing is opened. If the item is gone, its folder opens.
 - `/root,"folder"`: the folder is the top of the tree.
 - `/e`, `/n` and `/separate` are accepted and ignored.
+The program's own switch:- `--open-last-picture` (with a folder): the picture in that folder that was made last opens in the picture viewer, alone, in a maximized window (not full screen), with **Show host URL** and **Show newest picture automatically** already on, so new pictures that arrive in the folder are shown as they come. Esc ends the program. A folder with no picture just opens as a folder. *(New in version 1.5.0.)*
 
 ## Keyboard Shortcuts
 

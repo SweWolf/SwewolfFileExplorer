@@ -23,6 +23,9 @@ public partial class PictureViewerWindow
     private DispatcherTimer? _newestTimer;          // events come in bursts (a file being written): act when it has been quiet for a moment
     private DispatcherTimer? _newestPoll;           // a look at the folder now and then, in case the watcher missed something (a cloud or network drive)
 
+    /// <summary>Set before the window is shown (started with --open-last-picture): "Show newest picture automatically" is on from the start.</summary>
+    public bool StartWithNewest { get; set; }
+
     private void MenuNewest_Click(object sender, RoutedEventArgs e) => SetNewest(NewestMenuItem.IsChecked);
 
     private void SetNewest(bool on)
@@ -163,7 +166,7 @@ public partial class PictureViewerWindow
     }
 
     /// <summary>The picture of the folder that was made (or written) last. Runs on a background thread.</summary>
-    private static string? FindNewest(string folder)
+    internal static string? FindNewest(string folder)
     {
         FileInfo? best = null;
         DateTime bestTime = DateTime.MinValue;

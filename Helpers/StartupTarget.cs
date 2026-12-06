@@ -8,8 +8,16 @@ namespace SwewolfFileExplorer.Helpers;
 /// picture, any other file. Quotes are not required: a path with spaces that arrived as several arguments is tried as one
 /// path (joined with spaces) when no single argument is a path.
 /// </summary>
-public sealed record StartupTarget(string? TabSetFile, string? Folder, string? Image, string? SelectFile)
+public sealed record StartupTarget(string? TabSetFile, string? Folder, string? Image, string? SelectFile, bool OpenLast = false)
 {
+    /// <summary>The switch (the family's style: two dashes, lower case, words joined with a dash, as --start-at and --no-resume). With a folder
+    /// it opens the newest picture of that folder in the viewer (<see cref="OpenLast"/>); the form without dashes between the words is accepted too.</summary>
+    public const string OpenLastPictureSwitch = "--open-last-picture";
+
+    private static bool IsOpenLastSwitch(string arg) =>
+        arg.Trim().Equals(OpenLastPictureSwitch, StringComparison.OrdinalIgnoreCase)
+        || arg.Trim().Equals("--openlastpicture", StringComparison.OrdinalIgnoreCase);
+
     public bool IsEmpty => TabSetFile == null && Folder == null && Image == null && SelectFile == null;
 
     public static StartupTarget Parse(IReadOnlyList<string> args)
@@ -47,8 +55,10 @@ public sealed record StartupTarget(string? TabSetFile, string? Folder, string? I
         // meaning here and are ignored. A /select, item that is gone falls back to its folder, as Explorer does.
         var rest = new List<string>();
         string? selectItem = null, rootFolder = null;
+        bool openLast = false;
         for (int i = 0; i < args.Count; i++)
         {
+            if (IsOpenLastSwitch(args[i])) { openLast = true; continue; }
             var a = args[i].Trim();
             bool isSwitch = false;
             while (a.StartsWith('/'))
@@ -100,6 +110,14 @@ public sealed record StartupTarget(string? TabSetFile, string? Folder, string? I
 
         if (!rest.Any(TryArg) && rest.Count > 1)
             TryArg(string.Join(" ", rest));
+
+        // --open-last-picture with a folder: the picture of that folder that was made last is the one to show (the viewer, alone, in a window).
+        // A folder with no picture is simply opened as a folder.
+        if (openLast && folder != null && file == null && image == null && select == null)
+        {
+            var newest = Views.PictureViewerWindow.FindNewest(folder);
+            if (newest != null) return new StartupTarget(null, null, newest, null, OpenLast: true);
+        }
 
         return new StartupTarget(file, folder, image, select);
     }

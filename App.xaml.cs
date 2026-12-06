@@ -12,6 +12,10 @@ public partial class App : Application
     /// <summary>A picture given on the command line: it is shown at once in the viewer, with no Explorer window until the user asks for it.</summary>
     public static string? StartupImage { get; private set; }
 
+    /// <summary>Started with --open-last-picture and a folder: <see cref="StartupImage"/> is the newest picture of that folder, shown in a window with
+    /// the host URL and "Show newest picture automatically" on.</summary>
+    public static bool StartupOpenLast { get; private set; }
+
     /// <summary>A folder given on the command line: the Explorer opens it as the root of its tree.</summary>
     public static string? StartupFolder { get; private set; }
 
@@ -38,6 +42,7 @@ public partial class App : Application
         StartupFile = target.TabSetFile;
         StartupFolder = target.Folder;
         StartupImage = target.Image;
+        StartupOpenLast = target.OpenLast;
         StartupSelectFile = target.SelectFile;
 
         // Started again while the program runs (Settings > General > "When the Program Is Started Again"): the first instance owns the
@@ -185,7 +190,7 @@ public partial class App : Application
             // Only the viewer is on screen: closing it must not end the program by itself (the right-click menu's Close goes on to the Explorer).
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
             // Started from the message loop once it is running (not from inside OnStartup).
-            Dispatcher.BeginInvoke(new Action(() => main.RunPictureOnly(StartupImage)), System.Windows.Threading.DispatcherPriority.Loaded);
+            Dispatcher.BeginInvoke(new Action(() => main.RunPictureOnly(StartupImage, StartupOpenLast)), System.Windows.Threading.DispatcherPriority.Loaded);
         }
         else
             main.Show();

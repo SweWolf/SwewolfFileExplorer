@@ -2188,6 +2188,7 @@ public partial class MainWindow : Window
         {
             var folder = System.IO.Path.GetDirectoryName(target.Image) ?? "";
             var viewer = CreateViewer(QuickPictureList(folder, target.Image), target.Image, owner: this);
+            if (target.OpenLast) ApplyOpenLast(viewer);
             viewer.ShowDialog();
             AfterViewer(viewer);
         }
@@ -3984,11 +3985,12 @@ public partial class MainWindow : Window
     /// opened in the Explorer yet, which costs time). Esc, X and the window's close button end the program; "Close" in the
     /// viewer's right-click menu goes on to the Explorer, in the folder of the picture.
     /// </summary>
-    public void RunPictureOnly(string imagePath)
+    public void RunPictureOnly(string imagePath, bool openLast = false)
     {
         var folder = System.IO.Path.GetDirectoryName(imagePath) ?? "";
 
         var viewer = CreateViewer(QuickPictureList(folder, imagePath), imagePath, owner: null);
+        if (openLast) ApplyOpenLast(viewer);
 
         // "Close" in the viewer's menu: the Explorer is made ready while the viewer stays on screen with an hourglass (the tree
         // takes a few seconds), then the viewer closes. Esc and the other ways out just end the program (ExitApplication).
@@ -4056,6 +4058,14 @@ public partial class MainWindow : Window
         return pictures;
     }
 
+    /// <summary>--open-last-picture: a maximized window (not full screen), the host URL shown, and the newest picture shown automatically.</summary>
+    private static void ApplyOpenLast(PictureViewerWindow viewer)
+    {
+        viewer.StartInWindow = true;
+        viewer.ShowHostUrlAtStart = true;
+        viewer.StartWithNewest = true;
+    }
+
     private PictureViewerWindow CreateViewer(List<string> pictures, string current, Window? owner)
     {
         var viewer = new PictureViewerWindow(pictures, current) { IsPlaylist = VM.InPlaylist };
@@ -4082,9 +4092,7 @@ public partial class MainWindow : Window
                 ? PicturesInList()
                 : QuickPictureList(folder, current);
         viewer.MoveCopy = MoveCopyForViewer;
-        var tabOfViewer = VM.ActiveTab;
-        viewer.ShowHostUrlAtStart = tabOfViewer.ViewerShowHostUrl;
-        viewer.HostUrlChanged = on => tabOfViewer.ViewerShowHostUrl = on;
+        // "Show host URL" is off every time the viewer opens (--open-last-picture turns it on, see ApplyOpenLast)
         viewer.GetHostUrl = path => ReadWebOrigin(path, wantArchive: !System.IO.File.Exists(path))?.HostUrl;
         viewer.GetMarks  = path => VM.GetMarks(path);
         viewer.SetRating = (path, value) =>

@@ -4334,9 +4334,6 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
     /// <summary>Audio CD tracks were pasted, dropped or sent to a folder: the folder and the tracks. The window asks the Rip questions (the folder is fixed).</summary>
     public event Action<string, List<string>>? RipRequested;
 
-    /// <summary>The picture viewer's "Show Host URL" as this tab last had it (not stored: a new tab, and a new run, start with it off).</summary>
-    public bool ViewerShowHostUrl { get; set; }
-
     private bool _pasting;   // a paste is going on (its window may not be up yet): another one waits for the user to ask again
 
     /// <summary>

@@ -10,7 +10,7 @@
 // Protocol: one JSON line each way (camelCase).
 //   -> {"cmd":"probe"}                                   <- {"status":"ready","session":"name"|null} or {"status":"busy"}
 //      (the new start always probes first; if a session is on in the running window the user is asked before "open", whatever the setting)
-//   -> {"cmd":"open","file":..,"folder":..,"image":..,"select":..}   <- {"status":"accepted","pid":n} or {"status":"busy"}
+//   -> {"cmd":"open","file":..,"folder":..,"image":..,"select":..,"openLast":true|false}   <- {"status":"accepted","pid":n} or {"status":"busy"}
 //   -> {"cmd":"go"}   (after the new start called AllowSetForegroundWindow: only then the window comes to the front and does the work)
 // Paths are made absolute by the new start (its working folder is not the running instance's).
 
@@ -133,7 +133,7 @@ public static class SingleInstance
             if (answer == null) { state = SlotState.Done; return HandOverResult.Canceled; }
             if (answer == false) { state = SlotState.Declined; return HandOverResult.NotHandedOver; }
 
-            var reply = Exchange(writer, reader, new { cmd = "open", file = target.TabSetFile, folder = target.Folder, image = target.Image, select = target.SelectFile }, 3000);
+            var reply = Exchange(writer, reader, new { cmd = "open", file = target.TabSetFile, folder = target.Folder, image = target.Image, select = target.SelectFile, openLast = target.OpenLast }, 3000);
             if (Status(reply) != "accepted")
             {
                 FailureReason = reply == null ? "no answer from the running window within 3 seconds" : "the running window said it is busy (see its own log line)";
@@ -313,7 +313,8 @@ public static class SingleInstance
         }
 
         string? Prop(string name) => doc.RootElement.TryGetProperty(name, out var p) && p.ValueKind == JsonValueKind.String ? p.GetString() : null;
-        var target = new StartupTarget(Prop("file"), Prop("folder"), Prop("image"), Prop("select"));
+        bool openLast = doc.RootElement.TryGetProperty("openLast", out var ol) && ol.ValueKind == JsonValueKind.True;
+        var target = new StartupTarget(Prop("file"), Prop("folder"), Prop("image"), Prop("select"), openLast);
 
         writer.WriteLine(JsonSerializer.Serialize(new { status = "accepted", pid = Environment.ProcessId }, Json));
 
