@@ -97,9 +97,12 @@ public partial class MainWindow : Window
         VM.TagsLoaded += () => { if (IsTagColumn(_sortColumn)) ApplySort(_sortColumn, _sortAscending); QueueAutoFit(); };
         VM.ItemsChangedInPlace += () => { if (_sortColumn != SortColumn.None) ApplySort(_sortColumn, _sortAscending); QueueAutoFit(); };   // a file changed size or date: the order may too
 
+        UpdateFoldersTip();
         VM.PropertyChanged += (_, e) =>
         {
             // An empty name means "everything changed" (another tab became active).
+            if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName == nameof(MainViewModel.ShowFolders))
+                UpdateFoldersTip();
             if (string.IsNullOrEmpty(e.PropertyName) || e.PropertyName == nameof(MainViewModel.ShowTree))
                 UpdateTreePane();
 
@@ -1239,9 +1242,15 @@ public partial class MainWindow : Window
         menu.IsOpen = true;
     }
 
+    // With Folders on, compressed files and playlists show as folders whatever the choices say, so there is no menu then (a click that
+    // changes nothing looks like a fault) and the tooltip does not mention it.
+    private void UpdateFoldersTip() =>
+        FoldersButton.ToolTip = VM.ShowFolders ? "Show folders in the list" : "Show folders in the list\nRight-click for more choices";
+
     /// <summary>Right-click on the Folders button: keep compressed files and playlists in the list even when Folders is off, as check marks.</summary>
     private void FoldersButton_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e)
     {
+        if (VM.ShowFolders) return;   // no menu while folders are shown (see UpdateFoldersTip)
         e.Handled = true;
         var settings = AppSettingsStore.Current;
 

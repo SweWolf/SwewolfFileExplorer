@@ -322,7 +322,7 @@
                     <TextBlock Text="Tree" FontSize="12"/>
                 </ToggleButton>
 
-                <ToggleButton IsChecked="{Binding ShowFolders}"
+                <ToggleButton x:Name="FoldersButton" IsChecked="{Binding ShowFolders}"
                               ToolTip="Show folders in the list&#10;Right-click for more choices"
                               PreviewMouseRightButtonUp="FoldersButton_PreviewMouseRightButtonUp"
                               Padding="6,4">
