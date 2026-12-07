@@ -354,7 +354,7 @@
 
                 <!-- Pressed = the list shows icons (thumbnails) instead of the Details columns. Ctrl + mouse wheel or Ctrl + plus / minus changes their size. -->
                 <ToggleButton IsChecked="{Binding IsIconView}"
-                              ToolTip="Show Icons Instead of Details. Ctrl + Mouse Wheel or Ctrl + Plus / Minus Changes the Size."
+                              ToolTip="Show icons instead of details.&#10;Ctrl + mouse wheel or Ctrl + plus / minus changes the size."
                               Padding="6,4">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE80A;" FontSize="12" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,0,4,0" VerticalAlignment="Center"/>
