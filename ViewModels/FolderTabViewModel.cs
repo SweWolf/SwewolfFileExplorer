@@ -3711,51 +3711,100 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
                               (plan.Candidates > n + plan.Left.Count ? "\nThe others have no better name." : "");
             if (Ask(owner, "Multiple rename", question, new[] { "OK", "Cancel" }, 1, 1) != 0) return renamed;
 
-            // The files that belong to them (subtitles, poster ...): asked once for all of them, before anything changes.
-            var media = plan.Renames.Select(r => (r.Item.FullPath, Path.Combine(Path.GetDirectoryName(r.Item.FullPath)!, r.NewName))).ToList();
-            if (!AskAboutRelated(media, null, rename: true, out var related, out var notDone)) return renamed;
-            notDone.AddRange(plan.Left);
-
-            // The files themselves first, on a background thread (a slow drive must not freeze the window).
-            Mouse.OverrideCursor = Cursors.Wait;
-            var done = new List<(string From, string To)>();
-            try
-            {
-                await Task.Run(() =>
-                {
-                    foreach (var (from, to) in media)
-                    {
-                        try
-                        {
-                            if (File.Exists(to) && !string.Equals(from, to, StringComparison.OrdinalIgnoreCase))
-                                throw new IOException("a file with the new name already exists");   // it appeared since the question
-                            File.Move(from, to);
-                            done.Add((from, to));
-                        }
-                        catch (Exception ex)
-                        {
-                            notDone.Add(new NotDone(from, to, ReasonOf(ex)));
-                        }
-                    }
-                });
-            }
-            finally { Mouse.OverrideCursor = null; }
-
-            LibraryService.Move(done);   // read marks, ratings, resume points ... follow the new names
-
-            // A related file only follows a file whose own rename worked.
-            var doneFrom    = new HashSet<string>(done.Select(d => d.From), StringComparer.OrdinalIgnoreCase);
-            var relatedDone = MoveRelated(related.Where(r => doneFrom.Contains(r.Owner)).ToList(), notDone, rename: true, title: "Multiple rename");   // tells about everything that was not done
-
-            FileUndo.Set(new PairsUndo("Rename", done.Concat(relatedDone).ToList()));
-            Refresh();
-            StatusText = $"{done.Count} {(done.Count == 1 ? "file" : "files")} renamed";
-            return done.Select(d => d.To).ToList();
+            return await ExecuteRenamesAsync(plan.Renames, plan.Left);
         }
         finally
         {
             _renamingBatch = false;
         }
+    }
+
+    /// <summary>
+    /// Multiple rename with name patterns (the window of <see cref="Views.MultiRenameDialog"/>, 2026-12-06): the files and their new names
+    /// are decided already and the user said OK there. All or nothing as far as the names go: everything is checked again here, right before
+    /// the first file is touched (a file may have appeared meanwhile), and one wrong name stops the whole operation with nothing renamed.
+    /// After that the same as the smart rename: the files that belong to music and video files are asked about once, what is remembered about
+    /// the files follows, one undo step. Returns the new paths, so the window can select them again.
+    /// </summary>
+    public async Task<List<string>> RenameManyAsync(IReadOnlyList<(FileItemViewModel Item, string NewName)> renames)
+    {
+        var renamed = new List<string>();
+        if (_renamingBatch || InArchive || renames.Count == 0) return renamed;
+        _renamingBatch = true;
+
+        var owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow;
+        try
+        {
+            var given = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var (item, newName) in renames)
+            {
+                var problem = CheckNewName(item.FullPath, newName);
+                if (problem == null && !given.Add(Path.Combine(Path.GetDirectoryName(item.FullPath)!, newName)))
+                    problem = $"Two files would get the name '{newName}'.";
+                if (problem != null)
+                {
+                    Ask(owner, "Rename files", $"Nothing was renamed.\n\n{problem}", new[] { "OK" }, 0, -1);
+                    return renamed;
+                }
+            }
+
+            return await ExecuteRenamesAsync(renames, new List<NotDone>());
+        }
+        finally
+        {
+            _renamingBatch = false;
+        }
+    }
+
+    /// <summary>
+    /// The part that smart rename and the pattern rename share, after the user has said yes: asks once about the files that belong to the
+    /// music and video files, renames the files on a background thread (never over a file that is there), moves what the library
+    /// remembers, makes the one undo step and tells about everything that was not done. <paramref name="left"/>: files already left out.
+    /// </summary>
+    private async Task<List<string>> ExecuteRenamesAsync(IReadOnlyList<(FileItemViewModel Item, string NewName)> renames, List<NotDone> left)
+    {
+        var pairs = renames.Select(r => (From: r.Item.FullPath, To: Path.Combine(Path.GetDirectoryName(r.Item.FullPath)!, r.NewName))).ToList();
+
+        // The files that belong to them (subtitles, poster ...): asked once for all of them, before anything changes.
+        var media = pairs.Where(p => MediaPlayerLauncher.IsMedia(p.From)).ToList();
+        if (!AskAboutRelated(media, null, rename: true, out var related, out var notDone)) return new List<string>();
+        notDone.AddRange(left);
+
+        // The files themselves first, on a background thread (a slow drive must not freeze the window).
+        Mouse.OverrideCursor = Cursors.Wait;
+        var done = new List<(string From, string To)>();
+        try
+        {
+            await Task.Run(() =>
+            {
+                foreach (var (from, to) in pairs)
+                {
+                    try
+                    {
+                        if (File.Exists(to) && !string.Equals(from, to, StringComparison.OrdinalIgnoreCase))
+                            throw new IOException("a file with the new name already exists");   // it appeared since the question
+                        File.Move(from, to);
+                        done.Add((from, to));
+                    }
+                    catch (Exception ex)
+                    {
+                        notDone.Add(new NotDone(from, to, ReasonOf(ex)));
+                    }
+                }
+            });
+        }
+        finally { Mouse.OverrideCursor = null; }
+
+        LibraryService.Move(done);   // read marks, ratings, resume points ... follow the new names
+
+        // A related file only follows a file whose own rename worked.
+        var doneFrom    = new HashSet<string>(done.Select(d => d.From), StringComparer.OrdinalIgnoreCase);
+        var relatedDone = MoveRelated(related.Where(r => doneFrom.Contains(r.Owner)).ToList(), notDone, rename: true, title: "Multiple rename");   // tells about everything that was not done
+
+        FileUndo.Set(new PairsUndo("Rename", done.Concat(relatedDone).ToList()));
+        Refresh();
+        StatusText = $"{done.Count} {(done.Count == 1 ? "file" : "files")} renamed";
+        return done.Select(d => d.To).ToList();
     }
 
     /// <summary>

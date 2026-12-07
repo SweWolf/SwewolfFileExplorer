@@ -6683,8 +6683,9 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// F2, the menu's Rename and the info line's Rename button. One item: the Rename box. Several items (2026-12-06, the user: a single
-    /// rename of several selected files only renamed the first): the smart rename of the selection (it asks "Multiple Rename" first) when
-    /// at least one selected file is music or video; otherwise a message, never a silent rename of just the first item.
+    /// rename of several selected files only renamed the first): the multiple rename window with a name pattern and an extension pattern
+    /// (<see cref="MultiRenameDialog"/>), which for music and video files also has "Use smart names" (the smart rename of the selection).
+    /// Folders in the selection are left out; with no file in it a message says so, never a silent rename of just the first item.
     /// </summary>
     private async void RenameSelectionFromList()
     {
@@ -6692,12 +6693,27 @@ public partial class MainWindow : Window
         if (selected.Count == 0) return;
         if (selected.Count == 1) { ShowRenameDialog(selected[0]); return; }
 
-        if (selected.Any(i => !i.IsDirectory && !i.IsInArchive && SmartName.Applies(i.Name)))
-            await SmartRenameSelectionAsync();
-        else
+        var files = selected.Where(i => !i.IsDirectory && !i.IsInArchive).ToList();
+        if (files.Count == 0)
+        {
             MessageBox.Show(this,
-                "Rename works on one item at a time. Select a single item, or select music or video files to rename several at once.",
+                "Several folders cannot be renamed at once. Select a single folder, or select files.",
                 AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        bool offerSmart = files.Any(i => SmartName.Applies(i.Name));
+        var dlg = MultiRenameDialog.Ask(this, files, selected.Count - files.Count, offerSmart);
+        switch (dlg.Outcome)
+        {
+            case MultiRenameOutcome.Smart:
+                await SmartRenameSelectionAsync();
+                break;
+            case MultiRenameOutcome.Rename:
+                var renamed = await VM.ActiveTab.RenameManyAsync(dlg.Renames);
+                if (renamed.Count > 0) ReselectInList(renamed);   // the renamed files stay selected
+                break;
+        }
     }
 
     /// <summary>The Undo button next to "File 3/4" (and Ctrl+Z): takes back the last file operation, see Helpers/FileUndo.cs.</summary>

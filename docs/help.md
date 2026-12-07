@@ -706,10 +706,23 @@ For a music or video file, **Use smart name** suggests a better name:
 - Video: `Title (Year)`, and `Title - s01e02` for episodes of a series.
 
 Untick the box to get your own name back. **Rename All Selected Music Files and Video files Using
-Smart Rename** does this for all selected files at once. With several files selected, **F2**,
-**Rename...** and the Rename button do the same thing, so you do not have to find that menu item. If none
-of the selected files is music or video, a message says that Rename works on one item at a time.
-The **Undo** button in the info line takes a rename back (see [Undo](#undo)). *(New in the next version.)*
+Smart Rename** does this for all selected files at once. The **Undo** button in the info line takes
+a rename back (see [Undo](#undo)).
+
+### Renaming several files
+
+Select the files and press **F2** (or use **Rename...** or the Rename button). A window with two patterns opens, one for the name and one for the
+extension, like the command prompt's `ren`. Both start as `*`, which means nothing changes. The list shows the current and the new name of
+every file while you type.
+
+- `*` keeps the rest of the old name, `?` keeps one character, anything else is written as it is.
+- `*_test` adds `_test` at the end of every name. `new_*` puts `new_` in front. `???` keeps the first three characters and drops the rest.
+- In the extension box, `md` gives every file the extension `.md`, `*` keeps the old extensions, and an empty box removes them.
+
+**OK** is only possible when no name is wrong: a name that is not allowed, a name that a file in the folder has already, or the same new name
+for two files, is shown in red and nothing is renamed until that is fixed. If music or video files are selected, the button
+**Use smart names** gives them the smart names above instead. Folders in the selection are not renamed. Files that belong to a video or music
+file (subtitles, a poster) are asked about once, as for a single rename. *(New in the next version.)*
 
 ### Files That Belong Together
 

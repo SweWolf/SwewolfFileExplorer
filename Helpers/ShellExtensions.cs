@@ -27,6 +27,10 @@ public static class ShellExtensions
         return null;
     }
 
+    /// <summary>True for an extension of the special shell types (.lnk, .url ...) while Windows' rule of never showing them is on: a multiple rename leaves these alone.</summary>
+    public static bool IsSpecialShellExtension(string extensionWithDot) =>
+        AppSettingsStore.Current.HideShellExtensions && Extensions.Contains(extensionWithDot);
+
     /// <summary>What the list shows for a file: its name, without the extension when that is one of the hidden ones.</summary>
     public static string DisplayName(string fileName)
     {
