@@ -3060,8 +3060,7 @@ public partial class MainWindow : Window
     /// </summary>
     private void FileButtonRename_Click(object sender, RoutedEventArgs e)
     {
-        if (!VM.InArchive && FileListView.SelectedItem is FileItemViewModel item)
-            ShowRenameDialog(item);
+        if (!VM.InArchive) RenameSelectionFromList();
     }
 
     /// <summary>Cut / Copy / Paste / Rename / Delete icon buttons in the info line: shown unless the user turned them off in Settings.</summary>
@@ -4293,9 +4292,9 @@ public partial class MainWindow : Window
             ShowProperties();
             e.Handled = true;
         }
-        else if (e.Key == Key.F2 && !VM.InArchive && FileListView.SelectedItem is FileItemViewModel renameItem)
+        else if (e.Key == Key.F2 && !VM.InArchive && FileListView.SelectedItems.Count > 0)
         {
-            ShowRenameDialog(renameItem);
+            RenameSelectionFromList();
             e.Handled = true;
         }
         else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.R or Key.E)   // as in TeraTool
@@ -4965,8 +4964,7 @@ public partial class MainWindow : Window
 
     private void CtxRename_Click(object sender, RoutedEventArgs e)
     {
-        if (FileListView.SelectedItem is FileItemViewModel item)
-            ShowRenameDialog(item);
+        RenameSelectionFromList();
     }
 
     private void CtxHide_Click(object sender, RoutedEventArgs e)
@@ -6674,11 +6672,32 @@ public partial class MainWindow : Window
 
     // ── Rename all selected music and video files with smart rename, and undo ─────────────────
 
-    private async void CtxSmartRenameAll_Click(object sender, RoutedEventArgs e)
+    private async void CtxSmartRenameAll_Click(object sender, RoutedEventArgs e) => await SmartRenameSelectionAsync();
+
+    private async Task SmartRenameSelectionAsync()
     {
         var selected = FileListView.SelectedItems.OfType<FileItemViewModel>().ToList();
         var renamed  = await VM.ActiveTab.SmartRenameSelectedAsync(selected);
         if (renamed.Count > 0) ReselectInList(renamed);   // the renamed files stay selected
+    }
+
+    /// <summary>
+    /// F2, the menu's Rename and the info line's Rename button. One item: the Rename box. Several items (2026-12-06, the user: a single
+    /// rename of several selected files only renamed the first): the smart rename of the selection (it asks "Multiple Rename" first) when
+    /// at least one selected file is music or video; otherwise a message, never a silent rename of just the first item.
+    /// </summary>
+    private async void RenameSelectionFromList()
+    {
+        var selected = FileListView.SelectedItems.OfType<FileItemViewModel>().ToList();
+        if (selected.Count == 0) return;
+        if (selected.Count == 1) { ShowRenameDialog(selected[0]); return; }
+
+        if (selected.Any(i => !i.IsDirectory && !i.IsInArchive && SmartName.Applies(i.Name)))
+            await SmartRenameSelectionAsync();
+        else
+            MessageBox.Show(this,
+                "Rename works on one item at a time. Select a single item, or select music or video files to rename several at once.",
+                AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     /// <summary>The Undo button next to "File 3/4" (and Ctrl+Z): takes back the last file operation, see Helpers/FileUndo.cs.</summary>

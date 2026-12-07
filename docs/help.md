@@ -706,8 +706,10 @@ For a music or video file, **Use smart name** suggests a better name:
 - Video: `Title (Year)`, and `Title - s01e02` for episodes of a series.
 
 Untick the box to get your own name back. **Rename All Selected Music Files and Video files Using
-Smart Rename** does this for all selected files at once. The **Undo** button in the info line takes
-a rename back (see [Undo](#undo)).
+Smart Rename** does this for all selected files at once. With several files selected, **F2**,
+**Rename...** and the Rename button do the same thing, so you do not have to find that menu item. If none
+of the selected files is music or video, a message says that Rename works on one item at a time.
+The **Undo** button in the info line takes a rename back (see [Undo](#undo)). *(New in the next version.)*
 
 ### Files That Belong Together
 
