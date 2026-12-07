@@ -39,7 +39,7 @@ public partial class PictureViewerWindow
         int version = ++_hostUrlVersion;
         _hostUrl = null;
         HostUrlBorder.Visibility = Visibility.Collapsed;
-        if (!HostUrlMenuItem.IsChecked || GetHostUrl == null || _files.Count == 0 || _closed) return;
+        if (!HostUrlMenuItem.IsChecked || InfoOn || GetHostUrl == null || _files.Count == 0 || _closed) return;
 
         string path = CurrentPath;
         var get = GetHostUrl;

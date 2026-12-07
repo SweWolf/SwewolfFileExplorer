@@ -109,6 +109,7 @@ public partial class PictureViewerWindow : Window
         if (StartInWindow && _fullscreen) ToggleFullscreen();
         if (StartNormalSize) _normalSize = true;
         if (Slideshow != null) _playing = true;
+        InitInfo();
         ShowCurrent(Slideshow != null ? $"Slide show, {Slideshow.Seconds} s per picture. The Pause key pauses." : null);
         if (StartWithNewest) { NewestMenuItem.IsChecked = true; SetNewest(true); }
         Focus();
@@ -164,6 +165,7 @@ public partial class PictureViewerWindow : Window
         PictureChanged?.Invoke(path);
         WatchFolderOfCurrent();
         UpdateHostUrl();
+        UpdateInfo();
 
         if (_index == _files.Count - 1) StartNextFolderSearch();   // the end is here: look ahead while the user looks at the picture
 
@@ -927,6 +929,9 @@ public partial class PictureViewerWindow : Window
         // Ctrl+K / Ctrl+L above all, work as usual, so the picture can be turned more.
         if (plain && HandleRotateSaveKey(e)) return;
 
+        // Text selected in the information column: Ctrl+C copies that text (not the picture).
+        if (ctrl && e.Key == Key.C && Keyboard.FocusedElement is System.Windows.Controls.TextBox { SelectionLength: > 0 }) return;
+
         if (HandleRatingKey(e)) return;
 
         // The viewer opens on Enter in the list: a key held down a moment too long repeats here and must not count.
@@ -951,6 +956,8 @@ public partial class PictureViewerWindow : Window
             case Key.Left or Key.PageUp or Key.Back when plain:
                 UserNavigate(-1, e.Timestamp);
                 break;
+
+            case Key.I when plain: SetInfo(!InfoOn); break;
 
             case Key.Home when plain || ctrl: GoTo(0); break;                  // Ctrl+Home / Ctrl+End as in the file list
             case Key.End when plain || ctrl:  GoTo(_files.Count - 1); break;
@@ -1001,6 +1008,8 @@ public partial class PictureViewerWindow : Window
 
     private void Window_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {
+        if (InfoOn && Keyboard.Modifiers == ModifierKeys.None && InfoScroll.IsMouseOver) return;   // the wheel scrolls the information
+
         if (Keyboard.Modifiers == ModifierKeys.Control)
             ZoomBy(e.Delta > 0 ? 1.1 : 1 / 1.1, e.GetPosition(Viewport));
         else

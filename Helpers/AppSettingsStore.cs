@@ -26,6 +26,9 @@ public class AppSettings
     /// <summary>The file list shows icons (thumbnails) instead of the Details columns: the toolbar's Icons button.</summary>
     public bool IconView { get; set; }
 
+    /// <summary>Width of the information column in the picture viewer (Show information), device-independent pixels; the edge is dragged.</summary>
+    public double ViewerInfoWidth { get; set; } = 360;
+
     /// <summary>The Icons view shows the file name under each picture (right-click menu "Show file names"). The name is always the tooltip.</summary>
     public bool ShowIconNames { get; set; } = true;
 

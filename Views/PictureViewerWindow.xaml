@@ -15,7 +15,22 @@
         Closing="Window_Closing">
 
     <!-- The viewer is always black, whatever the style chosen in Settings: it is about the picture. -->
-    <Grid x:Name="Viewport" Background="Black" ClipToBounds="True"
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="InfoColumn" Width="0"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Show information (menu, key I): what the Explorer's info pane shows, in a column the picture makes room for. Always dark, like the viewer. -->
+        <ScrollViewer x:Name="InfoScroll" Grid.Column="0" Visibility="Collapsed" Background="#FF141414" Cursor="Arrow"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="InfoPanel" Margin="14,12,14,14"/>
+        </ScrollViewer>
+        <GridSplitter x:Name="InfoSplitter" Grid.Column="1" Width="5" Visibility="Collapsed" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                      Background="#FF2A2A2A" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" DragCompleted="InfoSplitter_DragCompleted"/>
+
+    <Grid x:Name="Viewport" Grid.Column="2" Background="Black" ClipToBounds="True"
           SizeChanged="Viewport_SizeChanged"
           MouseLeftButtonDown="Viewport_MouseLeftButtonDown"
           MouseLeftButtonUp="Viewport_MouseLeftButtonUp"
@@ -44,6 +59,7 @@
                 <MenuItem Header="Stretch" InputGestureText="Numpad *" Click="MenuStretch_Click"/>
                 <Separator/>
                 <MenuItem x:Name="NewestMenuItem" Header="Show newest picture automatically" InputGestureText="P" IsCheckable="True" Click="MenuNewest_Click"/>
+                <MenuItem x:Name="InfoMenuItem" Header="Show information" InputGestureText="I" IsCheckable="True" Click="MenuInfo_Click"/>
                 <MenuItem x:Name="HostUrlMenuItem" Header="Show host URL" IsCheckable="True" Click="MenuHostUrl_Click"/>
                 <Separator/>
                 <MenuItem Header="Picture viewer settings" Click="MenuViewerSettings_Click" ToolTip="Open the settings window on the Picture viewer tab"/>
@@ -94,5 +110,6 @@
                 </StackPanel>
             </StackPanel>
         </Border>
+    </Grid>
     </Grid>
 </Window>

@@ -847,6 +847,7 @@ the order of the list.
 | Left / Right, Page Up / Page Down, Space, Backspace, Enter | Previous and next picture |
 | P, Pause | Pause or resume a slide show; with no slide show running: Show newest picture automatically on / off |
 | Home / End, Ctrl+Home / Ctrl+End | First and last picture |
+| I | Show information on / off |
 | Mouse wheel | Next and previous picture |
 | Click on the left third / the rest | Previous / next picture |
 | Num + / Num -, **Ctrl** + wheel | Zoom |
@@ -869,6 +870,7 @@ the order of the list.
 - **Show host URL** shows the web address the picture was downloaded from in the upper left corner, only the address.
   Click it to open it in your default browser; right-click it to choose another browser or to copy it. Pictures with no known address
   show nothing. It is off every time the viewer opens.
+- **Show information** (key **I**) opens a dark column on the left with the information about the picture: its place in the list, name, type, dimensions, size, dates, rating, expectation, GPS position (double-click it to open Google Maps; right-click for other maps), the prompt, negative prompt and seed of AI pictures, and the web origin (Zone ID, Host URL and Referrer URL). Double-click a web address to open it in your default browser; right-click it to choose another browser or to copy it. The picture shrinks to fit beside the column. Drag the edge of the column to change its width; the width is remembered. It is off every time the viewer opens. While it is on, Show host URL is not needed and is disabled. *(New in version 1.5.0.)*
 - **Rating mode** (**Shift+R**): the number keys rate the picture on show: **2** to **9** at once, **1** waits two seconds
   for a **0** (**1** then **0** is 10), and a **0** on its own removes the rating. The rating is shown, and a second later the viewer goes on to the next
   picture. A picture that already has a rating shows "Current rating: 5" when it comes up. **Rating...** (**R**) opens the rating box.
