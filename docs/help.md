@@ -718,6 +718,9 @@ every file while you type.
 - `*` keeps the rest of the old name, `?` keeps one character, anything else is written as it is.
 - `*_test` adds `_test` at the end of every name. `new_*` puts `new_` in front. `???` keeps the first three characters and drops the rest.
 - In the extension box, `md` gives every file the extension `.md`, `*` keeps the old extensions, and an empty box removes them.
+- **Replace ... with ...** looks for text in the old names (not in the extensions) and puts other text instead; leave the second box empty to remove the text. It ignores capitals unless **Match case** is checked. For example, replace `_` with a space.
+- **Letter case** changes the letters of the new names: UPPER CASE, lower case, Proper Case or Title Case. The extensions are not changed.
+- The order is: replace, then the pattern, then the letter case.
 
 **OK** is only possible when no name is wrong: a name that is not allowed, a name that a file in the folder has already, or the same new name
 for two files, is shown in red and nothing is renamed until that is fixed. If music or video files are selected, the button

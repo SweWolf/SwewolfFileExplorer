@@ -13,7 +13,7 @@ public enum MultiRenameOutcome { Cancel, Rename, Smart }
 
 /// <summary>
 /// Rename for several selected files (F2, Rename... and the Rename button with more than one file selected; 2026-12-06, asked by the user).
-/// Two patterns, one for the name and one for the extension, as in the single Rename box (see <see cref="RenameMask"/> for the language:
+/// Two patterns, one for the name and one for the extension, as in the single Rename box (see <see cref="RenameMask"/> for the language, and the optional find / replace and letter case under them:
 /// <c>*</c> keeps the rest, <c>?</c> keeps one character, anything else is written as it is). Both start as <c>*</c> (nothing changes). A list
 /// shows the current and the new name of every file while the user types; OK is only possible when at least one name changes and no name
 /// is wrong (not allowed, taken, or given to two files): the whole operation is held back, never half of it. When music or video files are
@@ -40,6 +40,10 @@ public sealed class MultiRenameDialog : Window
 
     private readonly TextBox _nameBox = new() { Text = "*", Padding = new Thickness(6, 4, 6, 4), VerticalContentAlignment = VerticalAlignment.Center };
     private readonly TextBox _extBox  = new() { Text = "*", Width = 110, Padding = new Thickness(6, 4, 6, 4), VerticalContentAlignment = VerticalAlignment.Center };
+    private readonly TextBox _findBox    = new() { Width = 150, Padding = new Thickness(6, 4, 6, 4), VerticalContentAlignment = VerticalAlignment.Center };
+    private readonly TextBox _replaceBox = new() { Width = 150, Padding = new Thickness(6, 4, 6, 4), VerticalContentAlignment = VerticalAlignment.Center };
+    private readonly CheckBox _matchCase = new() { Content = "Match case", Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+    private readonly ComboBox _caseBox   = new() { MinWidth = 140, VerticalAlignment = VerticalAlignment.Center };
     private readonly ListView _list   = new() { Margin = new Thickness(0, 12, 0, 0) };
     private readonly TextBlock _status = new() { Margin = new Thickness(0, 8, 0, 0), TextWrapping = TextWrapping.Wrap, MinHeight = 20 };
     private readonly Button _ok;
@@ -61,17 +65,17 @@ public sealed class MultiRenameDialog : Window
         Title = $"Rename {_items.Count} files";
         FontSize = 14;
         Width = 820;
-        Height = 600;
+        Height = 690;
         MinWidth = 640;
-        MinHeight = 460;
+        MinHeight = 550;
         ResizeMode = ResizeMode.CanResizeWithGrip;
         ShowInTaskbar = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         UseLayoutRounding = true;
 
         var grid = new Grid { Margin = new Thickness(24, 20, 24, 20) };
-        for (int i = 0; i < 6; i++)
-            grid.RowDefinitions.Add(new RowDefinition { Height = i == 3 ? new GridLength(1, GridUnitType.Star) : GridLength.Auto });
+        for (int i = 0; i < 7; i++)
+            grid.RowDefinitions.Add(new RowDefinition { Height = i == 4 ? new GridLength(1, GridUnitType.Star) : GridLength.Auto });
 
         var prompt = new TextBlock { Text = "Enter new name:", Margin = new Thickness(0, 0, 0, 6) };
         Grid.SetRow(prompt, 0);
@@ -107,6 +111,30 @@ public sealed class MultiRenameDialog : Window
         Grid.SetRow(hint, 2);
         grid.Children.Add(hint);
 
+        // Find and replace in the old name, and the letter case of the new one (both optional).
+        var optionsRow = new StackPanel { Margin = new Thickness(0, 12, 0, 0) };   // two rows that never wrap into each other: Replace, then Letter case
+        var replaceRow = new StackPanel { Orientation = Orientation.Horizontal };
+        var caseRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 10, 0, 0) };
+        optionsRow.Children.Add(replaceRow);
+        optionsRow.Children.Add(caseRow);
+        TextBlock Label(string t, double left) => new() { Text = t, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(left, 0, 6, 0) };
+        replaceRow.Children.Add(Label("Replace", 0));
+        replaceRow.Children.Add(_findBox);
+        replaceRow.Children.Add(Label("with", 8));
+        replaceRow.Children.Add(_replaceBox);
+        replaceRow.Children.Add(_matchCase);
+        caseRow.Children.Add(Label("Letter case", 0));
+        foreach (var c in new[] { "Keep", "UPPER CASE", "lower case", "Proper Case", "Title Case" }) _caseBox.Items.Add(c);
+        _caseBox.SelectedIndex = 0;
+        caseRow.Children.Add(_caseBox);
+        _findBox.ToolTip = "Text to look for in the old names (the extension is not searched). Empty means no replacing. Capitals are ignored unless Match case is checked.";
+        _replaceBox.ToolTip = "What to put instead. Empty removes the found text.";
+        _caseBox.ToolTip = "Changes the letters of the new names (not the extensions). Proper Case capitalizes every word; Title Case leaves small words such as a, the and of in lower case.";
+        TextBoxMenu.Attach(_findBox);
+        TextBoxMenu.Attach(_replaceBox);
+        Grid.SetRow(optionsRow, 3);
+        grid.Children.Add(optionsRow);
+
         // The list: current name, new name, what is wrong.
         var view = new GridView();
         _oldColumn  = Column("Current name", nameof(Row.Old), 280);
@@ -121,11 +149,11 @@ public sealed class MultiRenameDialog : Window
         rowStyle.Setters.Add(new Setter(MinHeightProperty, 24.0));
         rowStyle.Setters.Add(new Setter(PaddingProperty, new Thickness(4, 1, 4, 1)));
         _list.ItemContainerStyle = rowStyle;
-        Grid.SetRow(_list, 3);
+        Grid.SetRow(_list, 4);
         grid.Children.Add(_list);
         _list.SizeChanged += (_, _) => FitColumns();
 
-        Grid.SetRow(_status, 4);
+        Grid.SetRow(_status, 5);
         grid.Children.Add(_status);
 
         // Buttons: "Use smart names" (only with music or video files selected) on the left, OK and Cancel on the right.
@@ -152,12 +180,16 @@ public sealed class MultiRenameDialog : Window
             smart.Click += (_, _) => { Outcome = MultiRenameOutcome.Smart; DialogResult = true; };
             buttonRow.Children.Add(smart);
         }
-        Grid.SetRow(buttonRow, 5);
+        Grid.SetRow(buttonRow, 6);
         grid.Children.Add(buttonRow);
         Content = grid;
 
         _nameBox.TextChanged += (_, _) => Refresh();
         _extBox.TextChanged  += (_, _) => Refresh();
+        _findBox.TextChanged += (_, _) => Refresh();
+        _replaceBox.TextChanged += (_, _) => Refresh();
+        _matchCase.Click += (_, _) => Refresh();
+        _caseBox.SelectionChanged += (_, _) => Refresh();
         _ok.Click += (_, _) => Accept();
         Loaded += (_, _) => { _nameBox.Focus(); _nameBox.SelectAll(); FitColumns(); };
         Refresh();
@@ -216,7 +248,8 @@ public sealed class MultiRenameDialog : Window
 
     private void Refresh()
     {
-        _plan = RenameMask.Plan(_items.Select(i => i.FullPath).ToList(), _nameBox.Text, _extBox.Text, Exists);
+        _plan = RenameMask.Plan(_items.Select(i => i.FullPath).ToList(), _nameBox.Text, _extBox.Text, Exists,
+            new RenameMask.Options(_findBox.Text, _replaceBox.Text, _matchCase.IsChecked == true, (RenameMask.CaseMode)Math.Max(0, _caseBox.SelectedIndex)));
 
         int changes  = _plan.Count(e => e.Changed && e.Problem == null);
         int problems = _plan.Count(e => e.Problem != null);

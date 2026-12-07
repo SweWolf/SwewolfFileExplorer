@@ -20,11 +20,17 @@ namespace SwewolfFileExplorer.Helpers;
 /// A name that an existing file has is refused even if that file is itself being renamed (no chains: a to b while b to c).
 /// </para>
 /// <para>
-/// History: 2026-12-06 first version (no counterpart in the sibling apps).
+/// History: 2026-12-06 first version (no counterpart in the sibling apps). 2026-12-06 later: <see cref="Options"/> (find and replace, letter case).
 /// </para>
 /// </summary>
 public static class RenameMask
 {
+    /// <summary>Letter case of the new name (not the extension).</summary>
+    public enum CaseMode { Keep, Upper, Lower, Proper, Title }
+
+    /// <summary>Find and replace in the old name (before the pattern) and the letter case (after it). An empty Find replaces nothing.</summary>
+    public sealed record Options(string Find = "", string Replace = "", bool MatchCase = false, CaseMode Case = CaseMode.Keep);
+
     /// <summary>The new name of one file; <see cref="Problem"/> is null when it can be used.</summary>
     public sealed record Entry(string Path, string OldName, string NewName, string? Problem)
     {
@@ -69,7 +75,7 @@ public static class RenameMask
     /// The new name of every file. <paramref name="exists"/> says whether a path is taken (by a file or a folder). A file that
     /// is not changed by the patterns gets no problem, whatever it is called.
     /// </summary>
-    public static List<Entry> Plan(IReadOnlyList<string> paths, string nameMask, string extMask, Func<string, bool> exists)
+    public static List<Entry> Plan(IReadOnlyList<string> paths, string nameMask, string extMask, Func<string, bool> exists, Options? options = null)
     {
         var entries = new List<Entry>(paths.Count);
         foreach (var path in paths)
@@ -77,7 +83,19 @@ public static class RenameMask
             var old = System.IO.Path.GetFileName(path);
             var (stem, ext, locked) = Split(old);
 
+            // Order: find and replace in the old name, then the pattern, then the letter case. The extension only meets its pattern.
+            if (options != null && options.Find.Length > 0)
+                stem = stem.Replace(options.Find, options.Replace, options.MatchCase ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
             var newStem = Apply(nameMask, stem);
+            if (options != null && newStem.Length > 0)
+                newStem = options.Case switch
+                {
+                    CaseMode.Upper  => SmartName.ToUpper(newStem),
+                    CaseMode.Lower  => SmartName.ToLower(newStem),
+                    CaseMode.Proper => SmartName.ToProper(newStem),
+                    CaseMode.Title  => SmartName.ToTitle(newStem),
+                    _ => newStem,
+                };
             var newExt  = locked ? ext : Apply(extMask, ext);
             var name    = newExt.Length > 0 ? newStem + "." + newExt : newStem;
 
