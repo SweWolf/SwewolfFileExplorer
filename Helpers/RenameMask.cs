@@ -21,6 +21,7 @@ namespace SwewolfFileExplorer.Helpers;
 /// </para>
 /// <para>
 /// History: 2026-12-06 first version (no counterpart in the sibling apps). 2026-12-06 later: <see cref="Options"/> (find and replace, letter case).
+    /// 2026-12-07: <c>folders</c> parameter of <see cref="Plan"/>: a folder has no extension, so the whole name is the name.
 /// </para>
 /// </summary>
 public static class RenameMask
@@ -75,13 +76,13 @@ public static class RenameMask
     /// The new name of every file. <paramref name="exists"/> says whether a path is taken (by a file or a folder). A file that
     /// is not changed by the patterns gets no problem, whatever it is called.
     /// </summary>
-    public static List<Entry> Plan(IReadOnlyList<string> paths, string nameMask, string extMask, Func<string, bool> exists, Options? options = null)
+    public static List<Entry> Plan(IReadOnlyList<string> paths, string nameMask, string extMask, Func<string, bool> exists, Options? options = null, bool folders = false)
     {
         var entries = new List<Entry>(paths.Count);
         foreach (var path in paths)
         {
             var old = System.IO.Path.GetFileName(path);
-            var (stem, ext, locked) = Split(old);
+            var (stem, ext, locked) = folders ? (old, "", false) : Split(old);   // a folder has no extension: a dot in its name is just a dot
 
             // Order: find and replace in the old name, then the pattern, then the letter case. The extension only meets its pattern.
             if (options != null && options.Find.Length > 0)
@@ -96,7 +97,7 @@ public static class RenameMask
                     CaseMode.Title  => SmartName.ToTitle(newStem),
                     _ => newStem,
                 };
-            var newExt  = locked ? ext : Apply(extMask, ext);
+            var newExt  = folders ? "" : locked ? ext : Apply(extMask, ext);
             var name    = newExt.Length > 0 ? newStem + "." + newExt : newStem;
 
             string? problem = string.Equals(name, old, StringComparison.Ordinal) ? null : NotAllowed(newStem, name);

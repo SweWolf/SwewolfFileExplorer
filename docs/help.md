@@ -709,7 +709,7 @@ Untick the box to get your own name back. **Rename All Selected Music Files and 
 Smart Rename** does this for all selected files at once. The **Undo** button in the info line takes
 a rename back (see [Undo](#undo)).
 
-### Renaming several files
+### Renaming several files or folders
 
 Select the files and press **F2** (or use **Rename...** or the Rename button). A window with two patterns opens, one for the name and one for the
 extension, like the command prompt's `ren`. Both start as `*`, which means nothing changes. The list shows the current and the new name of
@@ -724,8 +724,10 @@ every file while you type.
 
 **OK** is only possible when no name is wrong: a name that is not allowed, a name that a file in the folder has already, or the same new name
 for two files, is shown in red and nothing is renamed until that is fixed. If music or video files are selected, the button
-**Use smart names** gives them the smart names above instead. Folders in the selection are not renamed. Files that belong to a video or music
+**Use smart names** gives them the smart names above instead. Files that belong to a video or music
 file (subtitles, a poster) are asked about once, as for a single rename. *(New in the next version.)*
+
+You can also rename several **folders** this way (show them with the **Folders** button, select them and press **F2**). A folder has no extension, so there is only one pattern box and the whole name is the name. Select only files or only folders: with both selected, nothing is renamed and a message says so. *(New in the next version.)*
 
 ### Files That Belong Together
 

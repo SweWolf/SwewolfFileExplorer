@@ -3743,7 +3743,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
                     problem = $"Two files would get the name '{newName}'.";
                 if (problem != null)
                 {
-                    Ask(owner, "Rename files", $"Nothing was renamed.\n\n{problem}", new[] { "OK" }, 0, -1);
+                    Ask(owner, renames.All(r => r.Item.IsDirectory) ? "Rename folders" : "Rename files", $"Nothing was renamed.\n\n{problem}", new[] { "OK" }, 0, -1);
                     return renamed;
                 }
             }
@@ -3764,9 +3764,10 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
     private async Task<List<string>> ExecuteRenamesAsync(IReadOnlyList<(FileItemViewModel Item, string NewName)> renames, List<NotDone> left)
     {
         var pairs = renames.Select(r => (From: r.Item.FullPath, To: Path.Combine(Path.GetDirectoryName(r.Item.FullPath)!, r.NewName))).ToList();
+        var folderPaths = new HashSet<string>(renames.Where(r => r.Item.IsDirectory).Select(r => r.Item.FullPath), StringComparer.OrdinalIgnoreCase);   // folders: Directory.Move, never related files
 
         // The files that belong to them (subtitles, poster ...): asked once for all of them, before anything changes.
-        var media = pairs.Where(p => MediaPlayerLauncher.IsMedia(p.From)).ToList();
+        var media = pairs.Where(p => !folderPaths.Contains(p.From) && MediaPlayerLauncher.IsMedia(p.From)).ToList();
         if (!AskAboutRelated(media, null, rename: true, out var related, out var notDone)) return new List<string>();
         notDone.AddRange(left);
 
@@ -3781,9 +3782,11 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
                 {
                     try
                     {
-                        if (File.Exists(to) && !string.Equals(from, to, StringComparison.OrdinalIgnoreCase))
-                            throw new IOException("a file with the new name already exists");   // it appeared since the question
-                        File.Move(from, to);
+                        bool isFolder = folderPaths.Contains(from);
+                        if ((File.Exists(to) || Directory.Exists(to)) && !string.Equals(from, to, StringComparison.OrdinalIgnoreCase))
+                            throw new IOException("something with the new name already exists");   // it appeared since the question
+                        if (isFolder) Directory.Move(from, to);
+                        else          File.Move(from, to);
                         done.Add((from, to));
                     }
                     catch (Exception ex)
@@ -3802,8 +3805,12 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         var relatedDone = MoveRelated(related.Where(r => doneFrom.Contains(r.Owner)).ToList(), notDone, rename: true, title: "Multiple rename");   // tells about everything that was not done
 
         FileUndo.Set(new PairsUndo("Rename", done.Concat(relatedDone).ToList()));
+        if (folderPaths.Count > 0)
+            foreach (var parent in pairs.Where(p => folderPaths.Contains(p.From)).Select(p => Path.GetDirectoryName(p.From)!).Distinct(StringComparer.OrdinalIgnoreCase))
+                RefreshTreeFolder(parent);   // the tree must know the new names
         Refresh();
-        StatusText = $"{done.Count} {(done.Count == 1 ? "file" : "files")} renamed";
+        string noun = folderPaths.Count == pairs.Count ? "folder" : "file";
+        StatusText = $"{done.Count} {(done.Count == 1 ? noun : noun + "s")} renamed";
         return done.Select(d => d.To).ToList();
     }
 

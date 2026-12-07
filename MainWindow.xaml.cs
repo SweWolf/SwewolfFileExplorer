@@ -6686,7 +6686,7 @@ public partial class MainWindow : Window
     /// F2, the menu's Rename and the info line's Rename button. One item: the Rename box. Several items (2026-12-06, the user: a single
     /// rename of several selected files only renamed the first): the multiple rename window with a name pattern and an extension pattern
     /// (<see cref="MultiRenameDialog"/>), which for music and video files also has "Use smart names" (the smart rename of the selection).
-    /// Folders in the selection are left out; with no file in it a message says so, never a silent rename of just the first item.
+    /// All files or all folders (a folder has no extension); a mix gets a message, never a silent rename of just some items.
     /// </summary>
     private async void RenameSelectionFromList()
     {
@@ -6694,17 +6694,21 @@ public partial class MainWindow : Window
         if (selected.Count == 0) return;
         if (selected.Count == 1) { ShowRenameDialog(selected[0]); return; }
 
-        var files = selected.Where(i => !i.IsDirectory && !i.IsInArchive).ToList();
-        if (files.Count == 0)
+        // Files or folders, never both (2026-12-07, the user: a folder has no extension, a mixed list would be confusing).
+        bool anyFolder = selected.Any(i => i.IsDirectory), anyFile = selected.Any(i => !i.IsDirectory);
+        if (anyFolder && anyFile)
         {
             MessageBox.Show(this,
-                "Several folders cannot be renamed at once. Select a single folder, or select files.",
+                "The selection has both files and folders. Select only files or only folders to rename them together.",
                 AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
+        if (selected.Any(i => i.IsInArchive)) return;   // packed files are read-only
 
-        bool offerSmart = files.Any(i => SmartName.Applies(i.Name));
-        var dlg = MultiRenameDialog.Ask(this, files, selected.Count - files.Count, offerSmart);
+        var files = selected;
+        bool foldersOnly = anyFolder;
+        bool offerSmart = !foldersOnly && files.Any(i => SmartName.Applies(i.Name));
+        var dlg = MultiRenameDialog.Ask(this, files, 0, offerSmart, foldersOnly);
         switch (dlg.Outcome)
         {
             case MultiRenameOutcome.Smart:

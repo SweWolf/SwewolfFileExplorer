@@ -36,6 +36,7 @@ public sealed class MultiRenameDialog : Window
 
     private readonly List<FileItemViewModel> _items;
     private readonly int _skippedFolders;
+    private readonly bool _folders;   // the items are folders: no extension box
     private readonly Dictionary<string, HashSet<string>> _dirNames = new(StringComparer.OrdinalIgnoreCase);
 
     private readonly TextBox _nameBox = new() { Text = "*", Padding = new Thickness(6, 4, 6, 4), VerticalContentAlignment = VerticalAlignment.Center };
@@ -57,12 +58,13 @@ public sealed class MultiRenameDialog : Window
     /// <summary>The files that get a new name (only after <see cref="MultiRenameOutcome.Rename"/>).</summary>
     public List<(FileItemViewModel Item, string NewName)> Renames { get; private set; } = new();
 
-    public MultiRenameDialog(IReadOnlyList<FileItemViewModel> files, int skippedFolders, bool offerSmart)
+    public MultiRenameDialog(IReadOnlyList<FileItemViewModel> files, int skippedFolders, bool offerSmart, bool folders = false)
     {
         _items = files.ToList();
         _skippedFolders = skippedFolders;
+        _folders = folders;
 
-        Title = $"Rename {_items.Count} files";
+        Title = $"Rename {_items.Count} {(folders ? "folders" : "files")}";
         FontSize = 14;
         Width = 820;
         Height = 690;
@@ -89,8 +91,11 @@ public sealed class MultiRenameDialog : Window
         Grid.SetColumn(dot, 1);
         Grid.SetColumn(_extBox, 2);
         maskRow.Children.Add(_nameBox);
-        maskRow.Children.Add(dot);
-        maskRow.Children.Add(_extBox);
+        if (!folders)
+        {
+            maskRow.Children.Add(dot);
+            maskRow.Children.Add(_extBox);
+        }
         Grid.SetRow(maskRow, 1);
         grid.Children.Add(maskRow);
         _nameBox.ToolTip = "The new name without its extension. * keeps the rest of the old name, ? keeps one character, anything else is written as it is.";
@@ -101,8 +106,8 @@ public sealed class MultiRenameDialog : Window
         // One short explanation: the patterns would be a puzzle without it.
         var hint = new TextBlock
         {
-            Text = "* keeps the rest of the name and ? keeps one character. *_test adds _test at the end, ??? keeps the first three characters.\n" +
-                   "In the extension box, md gives every file the extension .md, and * keeps the old extensions.",
+            Text = "* keeps the rest of the name and ? keeps one character. *_test adds _test at the end, ??? keeps the first three characters." +
+                   (folders ? "" : "\nIn the extension box, md gives every file the extension .md, and * keeps the old extensions."),
             Opacity = 0.7,
             FontSize = 12.5,
             TextWrapping = TextWrapping.Wrap,
@@ -127,7 +132,7 @@ public sealed class MultiRenameDialog : Window
         foreach (var c in new[] { "Keep", "UPPER CASE", "lower case", "Proper Case", "Title Case" }) _caseBox.Items.Add(c);
         _caseBox.SelectedIndex = 0;
         caseRow.Children.Add(_caseBox);
-        _findBox.ToolTip = "Text to look for in the old names (the extension is not searched). Empty means no replacing. Capitals are ignored unless Match case is checked.";
+        _findBox.ToolTip = "Text to look for in the old names" + (folders ? "" : " (the extension is not searched)") + ". Empty means no replacing. Capitals are ignored unless Match case is checked.";
         _replaceBox.ToolTip = "What to put instead. Empty removes the found text.";
         _caseBox.ToolTip = "Changes the letters of the new names (not the extensions). Proper Case capitalizes every word; Title Case leaves small words such as a, the and of in lower case.";
         TextBoxMenu.Attach(_findBox);
@@ -196,9 +201,9 @@ public sealed class MultiRenameDialog : Window
     }
 
     /// <summary>Asks; <see cref="Outcome"/> says what the user chose.</summary>
-    public static MultiRenameDialog Ask(Window? owner, IReadOnlyList<FileItemViewModel> files, int skippedFolders, bool offerSmart)
+    public static MultiRenameDialog Ask(Window? owner, IReadOnlyList<FileItemViewModel> files, int skippedFolders, bool offerSmart, bool folders = false)
     {
-        var dlg = new MultiRenameDialog(files, skippedFolders, offerSmart) { Owner = owner is { IsVisible: true } ? owner : null };
+        var dlg = new MultiRenameDialog(files, skippedFolders, offerSmart, folders) { Owner = owner is { IsVisible: true } ? owner : null };
         if (dlg.Owner == null) dlg.WindowStartupLocation = WindowStartupLocation.CenterScreen;
         dlg.ShowDialog();
         return dlg;
@@ -249,7 +254,7 @@ public sealed class MultiRenameDialog : Window
     private void Refresh()
     {
         _plan = RenameMask.Plan(_items.Select(i => i.FullPath).ToList(), _nameBox.Text, _extBox.Text, Exists,
-            new RenameMask.Options(_findBox.Text, _replaceBox.Text, _matchCase.IsChecked == true, (RenameMask.CaseMode)Math.Max(0, _caseBox.SelectedIndex)));
+            new RenameMask.Options(_findBox.Text, _replaceBox.Text, _matchCase.IsChecked == true, (RenameMask.CaseMode)Math.Max(0, _caseBox.SelectedIndex)), _folders);
 
         int changes  = _plan.Count(e => e.Changed && e.Problem == null);
         int problems = _plan.Count(e => e.Problem != null);
@@ -266,11 +271,11 @@ public sealed class MultiRenameDialog : Window
 
         string text;
         if (problems > 0)
-            text = $"{problems} {(problems == 1 ? "file cannot" : "files cannot")} be renamed as typed (the red lines). Nothing is renamed until that is fixed.";
+            text = $"{problems} {(problems == 1 ? (_folders ? "folder cannot" : "file cannot") : (_folders ? "folders cannot" : "files cannot"))} be renamed as typed (the red lines). Nothing is renamed until that is fixed.";
         else if (changes == 0)
-            text = "No file gets a new name yet.";
+            text = _folders ? "No folder gets a new name yet." : "No file gets a new name yet.";
         else
-            text = $"{changes} {(changes == 1 ? "file gets" : "files get")} a new name." +
+            text = $"{changes} {(changes == 1 ? (_folders ? "folder gets" : "file gets") : (_folders ? "folders get" : "files get"))} a new name." +
                    (same > 0 ? $" {same} {(same == 1 ? "stays" : "stay")} as {(same == 1 ? "it is" : "they are")}." : "");
         if (_skippedFolders > 0)
             text += $" The {(_skippedFolders == 1 ? "selected folder is" : $"{_skippedFolders} selected folders are")} not renamed here.";
