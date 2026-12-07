@@ -353,7 +353,7 @@
                 </Button>
 
                 <!-- Pressed = the list shows icons (thumbnails) instead of the Details columns. Ctrl + mouse wheel or Ctrl + plus / minus changes their size. -->
-                <ToggleButton IsChecked="{Binding IsIconView}"
+                <ToggleButton IsChecked="{Binding IsIconView}" ContextMenuOpening="IconViewButton_ContextMenuOpening"
                               ToolTip="Show icons instead of details.&#10;Ctrl + mouse wheel or Ctrl + plus / minus changes the size."
                               Padding="6,4">
                     <StackPanel Orientation="Horizontal">
@@ -1092,7 +1092,17 @@
                                    Height="{Binding DataContext.IconViewSize, RelativeSource={RelativeSource AncestorType=Window}}"
                                    RenderOptions.BitmapScalingMode="HighQuality"/>
                             <TextBlock Grid.Row="1" Text="{Binding DisplayName, Mode=OneWay}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
-                                       TextAlignment="Center" HorizontalAlignment="Center"/>
+                                       TextAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding DataContext.ShowIconNames, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
                         </Grid>
                     </DataTemplate>
                 </ListView.Resources>

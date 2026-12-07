@@ -689,7 +689,21 @@ public class MainViewModel : INotifyPropertyChanged
 
     /// <summary>A tile of the Icons view: the picture with a margin, and room for two lines of the name (they follow the list's font size).</summary>
     public double IconCellWidth => IconViewSize + 28;
-    public double IconCellHeight => IconViewSize + 18 + 2 * ListFontSize * 1.4;
+    public double IconCellHeight => IconViewSize + 18 + (ShowIconNames ? 2 * ListFontSize * 1.4 : 0);
+
+    /// <summary>The Icons view shows the file name under each picture. Remembered.</summary>
+    public bool ShowIconNames
+    {
+        get => _shared.Settings.ShowIconNames;
+        set
+        {
+            if (_shared.Settings.ShowIconNames == value) return;
+            _shared.Settings.ShowIconNames = value;
+            AppSettingsStore.Save(_shared.Settings);
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IconCellHeight));
+        }
+    }
 
     public double ListFontSize
     {

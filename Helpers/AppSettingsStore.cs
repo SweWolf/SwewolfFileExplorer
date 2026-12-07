@@ -26,6 +26,9 @@ public class AppSettings
     /// <summary>The file list shows icons (thumbnails) instead of the Details columns: the toolbar's Icons button.</summary>
     public bool IconView { get; set; }
 
+    /// <summary>The Icons view shows the file name under each picture (right-click menu "Show file names"). The name is always the tooltip.</summary>
+    public bool ShowIconNames { get; set; } = true;
+
     public const int DefaultIconViewSize = 96;
     public const int MinIconViewSize = 48;
     public const int MaxIconViewSize = 256;

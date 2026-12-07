@@ -4462,6 +4462,7 @@ public partial class MainWindow : Window
 
     private static readonly HashSet<string> EmptyAreaItems = new()
     {
+        "Sort by",   // the Icons view's own item (see UpdateIconSortMenu)
         "Open in Windows Explorer", "Add to Bookmarks", "Paste", "Create playlist...", "Mirror to folder...", "Jump to last opened file",
         "Rating...", "Expectation...", "Open in Terminal", "Open in PowerShell", "Open in Command Prompt",
         "New folder", "New text document...", "New file from clipboard", "Look up this disc again", "Eject", "Properties", "More options"

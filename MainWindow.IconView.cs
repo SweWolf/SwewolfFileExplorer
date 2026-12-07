@@ -186,6 +186,17 @@ public partial class MainWindow
         FileContextMenu.Items.Insert(1, new Separator { Tag = IconSortTag });
     }
 
+    /// <summary>Right-click on the Icons button: a small menu with "Show file names", only while the Icons view is on.</summary>
+    private void IconViewButton_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        var button = (System.Windows.Controls.Primitives.ToggleButton)sender;
+        if (!_iconMode) { e.Handled = true; return; }   // nothing to set in Details: no menu
+
+        var names = new MenuItem { Header = "Show file names", IsCheckable = true, IsChecked = VM.ShowIconNames };
+        names.Click += (_, _) => VM.ShowIconNames = names.IsChecked;
+        button.ContextMenu = new ContextMenu { Items = { names } };
+    }
+
     /// <summary>The columns a list can be sorted by, then Ascending / Descending (the one in use is checked): for the Sort button and the right-click menu.</summary>
     private List<Control> BuildSortItems()
     {
