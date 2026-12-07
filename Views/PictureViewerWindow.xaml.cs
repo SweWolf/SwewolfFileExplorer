@@ -941,6 +941,14 @@ public partial class PictureViewerWindow : Window
             return;
         }
 
+        // Alt+Enter also toggles the information, as in Microsoft Photos (with Alt held the key arrives as Key.System, the real key is SystemKey).
+        if (e.Key == Key.System && e.SystemKey == Key.Return && Keyboard.Modifiers == ModifierKeys.Alt && !e.IsRepeat)
+        {
+            SetInfo(!InfoOn);
+            e.Handled = true;
+            return;
+        }
+
         switch (e.Key)
         {
             case Key.Right or Key.PageDown or Key.Space or Key.Return when plain:
