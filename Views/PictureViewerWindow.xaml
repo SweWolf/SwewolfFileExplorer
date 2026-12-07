@@ -17,20 +17,20 @@
     <!-- The viewer is always black, whatever the style chosen in Settings: it is about the picture. -->
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition x:Name="InfoColumn" Width="0"/>
-            <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition x:Name="InfoColumn" Width="0"/>
         </Grid.ColumnDefinitions>
 
         <!-- Show information (menu, key I): what the Explorer's info pane shows, in a column the picture makes room for. Always dark, like the viewer. -->
-        <ScrollViewer x:Name="InfoScroll" Grid.Column="0" Visibility="Collapsed" Background="#FF141414" Cursor="Arrow"
+        <ScrollViewer x:Name="InfoScroll" Grid.Column="2" Visibility="Collapsed" Background="#FF141414" Cursor="Arrow"
                       VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel x:Name="InfoPanel" Margin="14,12,14,14"/>
         </ScrollViewer>
         <GridSplitter x:Name="InfoSplitter" Grid.Column="1" Width="5" Visibility="Collapsed" Focusable="False" HorizontalAlignment="Center" VerticalAlignment="Stretch"
                       Background="#FF2A2A2A" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" DragCompleted="InfoSplitter_DragCompleted"/>
 
-    <Grid x:Name="Viewport" Grid.Column="2" Background="Black" ClipToBounds="True"
+    <Grid x:Name="Viewport" Grid.Column="0" Background="Black" ClipToBounds="True"
           SizeChanged="Viewport_SizeChanged"
           MouseLeftButtonDown="Viewport_MouseLeftButtonDown"
           MouseLeftButtonUp="Viewport_MouseLeftButtonUp"

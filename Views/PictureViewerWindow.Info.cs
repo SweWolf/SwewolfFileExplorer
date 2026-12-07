@@ -6,7 +6,7 @@ using SwewolfFileExplorer.Helpers;
 
 namespace SwewolfFileExplorer.Views;
 
-// "Show information" (right-click menu, key I): a column on the left of the viewer with what the Explorer's info pane shows for the picture:
+// "Show information" (right-click menu, key I): a column on the right of the viewer with what the Explorer's info pane shows for the picture:
 // name, type, size in pixels, size, dates, rating and expectation, the position, prompt / negative prompt / seed of an AI picture, and the three
 // strings of the Mark of the Web (Zone ID, Host URL, Referrer URL). The picture fits into the room that is left (the column is a column of the
 // window's grid, not a layer on the picture) and the edge between them can be dragged; the width is remembered. Off in every new run (the same
