@@ -725,9 +725,9 @@ every file while you type.
 **OK** is only possible when no name is wrong: a name that is not allowed, a name that a file in the folder has already, or the same new name
 for two files, is shown in red and nothing is renamed until that is fixed. If music or video files are selected, the button
 **Use smart names** gives them the smart names above instead. Files that belong to a video or music
-file (subtitles, a poster) are asked about once, as for a single rename. *(New in the next version.)*
+file (subtitles, a poster) are asked about once, as for a single rename. *(New in version 1.5.0.)*
 
-You can also rename several **folders** this way (show them with the **Folders** button, select them and press **F2**). A folder has no extension, so there is only one pattern box and the whole name is the name. Select only files or only folders: with both selected, nothing is renamed and a message says so. *(New in the next version.)*
+You can also rename several **folders** this way (show them with the **Folders** button, select them and press **F2**). A folder has no extension, so there is only one pattern box and the whole name is the name. Select only files or only folders: with both selected, nothing is renamed and a message says so. *(New in version 1.5.0.)*
 
 ### Files That Belong Together
 
