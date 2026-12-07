@@ -952,8 +952,8 @@ public partial class PictureViewerWindow : Window
                 UserNavigate(-1, e.Timestamp);
                 break;
 
-            case Key.Home when plain: GoTo(0); break;
-            case Key.End when plain:  GoTo(_files.Count - 1); break;
+            case Key.Home when plain || ctrl: GoTo(0); break;                  // Ctrl+Home / Ctrl+End as in the file list
+            case Key.End when plain || ctrl:  GoTo(_files.Count - 1); break;
 
             case Key.Escape or Key.X when plain:
                 // A message on the picture goes first: the first Esc only removes it, the next one closes the viewer.

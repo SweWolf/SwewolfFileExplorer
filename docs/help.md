@@ -846,7 +846,7 @@ the order of the list.
 |---|---|
 | Left / Right, Page Up / Page Down, Space, Backspace, Enter | Previous and next picture |
 | P, Pause | Pause or resume a slide show; with no slide show running: Show newest picture automatically on / off |
-| Home / End | First and last picture |
+| Home / End, Ctrl+Home / Ctrl+End | First and last picture |
 | Mouse wheel | Next and previous picture |
 | Click on the left third / the rest | Previous / next picture |
 | Num + / Num -, **Ctrl** + wheel | Zoom |
