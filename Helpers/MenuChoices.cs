@@ -52,7 +52,7 @@ public static class MenuChoices
     public static readonly Choice[] Tree =
     {
         new("Open in new tab", "Open in new tab"),
-        new("Find folder", "Find folder"),
+        new("Search for folders", "Search for folders"),
         new("Open in Windows Explorer", "Open in Windows Explorer"),
         new("Send to", "Send to"),
         new("Add to Bookmarks", "Add to Bookmarks"),

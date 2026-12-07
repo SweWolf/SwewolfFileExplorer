@@ -515,7 +515,7 @@
                                   Width="16" Height="16" Stretch="Uniform" SnapsToDevicePixels="True"/>
                         </ToggleButton>
                         <Button Width="28" Height="28" Margin="4,1,0,0" Padding="0" Click="FindFolderButton_Click"
-                                ToolTip="Find a folder by name">
+                                ToolTip="Search for folders by name, tag or date">
                             <TextBlock Text="&#xE721;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Button>
@@ -730,8 +730,8 @@
                         <ContextMenu x:Name="TreeContextMenu" Opened="TreeContextMenu_Opened" Closed="TreeContextMenu_Closed">
                             <MenuItem Header="Open"            Click="TreeCtxOpen_Click"/>
                             <MenuItem Header="Open in new tab" Click="TreeCtxOpenInNewTab_Click"/>
-                            <MenuItem Header="Find folder" Click="TreeCtxFindFolder_Click"
-                                      ToolTip="Find a folder by name below this folder"/>
+                            <MenuItem Header="Search for folders" Click="TreeCtxFindFolder_Click"
+                                      ToolTip="Search for folders by name, tag or date below this folder"/>
                             <MenuItem Header="Open in Windows Explorer" Click="TreeCtxExplorer_Click"
                                       ToolTip="Open this folder in Windows' own File Explorer"/>
                             <MenuItem Header="Send to" x:Name="TreeSendToMenu" PreviewMouseRightButtonUp="TreeSendToMenu_RightClick"

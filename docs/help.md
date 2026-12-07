@@ -177,10 +177,10 @@ Music and Videos) and **This PC**.
 
 Typing a letter in the tree selects the next visible folder that starts with it.
 
-### Finding a Folder
+### Searching for Folders
 
 Click the magnifier button in the tree's header, or right-click a folder in the tree and choose
-**Find folder** *(new in version 1.3.0)*, to find a folder by its name. A small window opens beside the main window and
+**Search for folders** *(new in version 1.3.0)*, to find a folder by its name, its tags or its dates. A small window opens beside the main window and
 starts reading the folders below the folder you are in (or the one you right-clicked). It keeps
 what it reads in memory only, and you can start typing at once.
 

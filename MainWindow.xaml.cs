@@ -5698,7 +5698,7 @@ public partial class MainWindow : Window
                 "Reset tree root"    => VM.HasTreeRoot,
                 "Send to"    => canChange || fileNode,
                 "Open in Windows Explorer" => realFolder || System.IO.File.Exists(path),   // a packed file is shown selected in its folder
-                "Find folder" => realFolder,
+                "Search for folders" => realFolder,
                 "Add to Bookmarks" => realFolder || fileNode || WebFolder.IsWebPath(path),   // not inside a compressed file; a web folder becomes an Internet shortcut
                 "Set tags..." => canChange,   // a folder on the disk, not a drive
                 "Cut"        => canChange || fileNode,

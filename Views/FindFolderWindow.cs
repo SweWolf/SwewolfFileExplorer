@@ -86,7 +86,7 @@ public sealed class FindFolderWindow : Window
     public FindFolderWindow(Window? owner, string scope, Action<string, FindFolderTarget> go)
     {
         _go = go;
-        Title = "Find folder";
+        Title = "Search for folders";
         Icon = IconHelper.GetStockIcon(IconHelper.SIID_FIND) ?? GlyphIcon.Make("");
         FontSize = 14;
         // 50 % wider than at first (the user), but never wider than a small screen can show.
