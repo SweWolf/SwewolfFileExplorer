@@ -51,8 +51,8 @@ public sealed class ConflictDialog : Window
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         for (int i = 0; i < 2; i++) grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
-        AddRow(grid, 0, "Existing file:", Describe(info.ExistingSize, info.ExistingWritten, null));
-        AddRow(grid, 1, info.Where + ":", Describe(info.SourceSize, info.SourceWritten, info));
+        AddRow(grid, 0, "Existing file:", Describe(info.ExistingSize, info.ExistingWritten, null, info.ExistingPath));
+        AddRow(grid, 1, info.Where + ":", Describe(info.SourceSize, info.SourceWritten, info, info.SourcePath));
         panel.Children.Add(grid);
 
         panel.Children.Add(new TextBlock
@@ -112,7 +112,7 @@ public sealed class ConflictDialog : Window
     }
 
     /// <summary>"1.2 MB (1,234,567 bytes), modified 2026-10-20 14:05" and, for the pasted file, how it compares with the existing one.</summary>
-    private static string Describe(long size, DateTime? written, ConflictInfo? compare)
+    private static string Describe(long size, DateTime? written, ConflictInfo? compare, string? path = null)
     {
         var text = size >= 0 ? $"{FormatSize(size)}" : "size not known";
         if (written is { } w) text += $", modified {Converters.DateTimeConverter.Format(w)}";
@@ -129,7 +129,24 @@ public sealed class ConflictDialog : Window
                 notes.Add(compare.SourceSize == compare.ExistingSize ? "same size" : compare.SourceSize > compare.ExistingSize ? "larger" : "smaller");
             if (notes.Count > 0) text += "  (" + string.Join(", ", notes) + ")";
         }
+        var version = VersionOf(path);
+        if (version != null) text += $"\nversion {version}";
         return text;
+    }
+
+    /// <summary>The file version of a program or library (its version information), or null for any other file.</summary>
+    private static string? VersionOf(string? path)
+    {
+        if (string.IsNullOrEmpty(path) || !AudioTagReader.HasVersionInfo(path)) return null;
+        try
+        {
+            var vi = System.Diagnostics.FileVersionInfo.GetVersionInfo(path);
+            var v = vi.FileVersion ?? vi.ProductVersion;
+            if (string.IsNullOrWhiteSpace(v)) return null;
+            int plus = v.IndexOf('+');
+            return (plus > 0 ? v[..plus] : v).Trim();
+        }
+        catch { return null; }
     }
 
     private static string FormatSize(long size) =>

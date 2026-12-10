@@ -82,6 +82,16 @@ public static class TextFiles
         catch { return null; }
     }
 
+    /// <summary>UTF-16 little endian text with no byte order mark (some .ini files): in the first bytes, nearly every odd byte is zero and no even byte is.</summary>
+    private static bool LooksUtf16NoBom(byte[] b)
+    {
+        int n = Math.Min(b.Length, 512) & ~1;
+        if (n < 4) return false;
+        int oddZero = 0, evenZero = 0;
+        for (int i = 0; i < n; i += 2) { if (b[i] == 0) evenZero++; if (b[i + 1] == 0) oddZero++; }
+        return evenZero == 0 && oddZero >= n / 2 * 0.9;
+    }
+
     public static string Decode(byte[] b)
     {
         if (b.Length >= 2 && b[0] == 0xFF && b[1] == 0xFE) return Encoding.Unicode.GetString(b, 2, b.Length - 2);

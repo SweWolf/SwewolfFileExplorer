@@ -290,7 +290,7 @@ public static class FileTransfer
         }
 
         var (choice, final, replace) = FileReplace.Decide(ctx.Policy, dest, info.Length, info.LastWriteTime,
-                                                          "Pasted file", SamePath(src, dest));
+                                                          "Pasted file", SamePath(src, dest), src);
         if (choice == ConflictChoice.Cancel) throw new OperationCanceledException();
         if (choice == ConflictChoice.Skip)
         {

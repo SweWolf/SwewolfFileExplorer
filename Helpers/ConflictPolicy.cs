@@ -10,7 +10,8 @@ public enum ConflictChoice { Replace, KeepBoth, KeepBothRenameOld, Skip, Cancel 
 /// <summary>What the "file exists" question shows: the file in the folder and the file being pasted (size and date; -1 / null if not known).</summary>
 public sealed record ConflictInfo(string Name, string Folder, long ExistingSize, DateTime ExistingWritten,
                                   long SourceSize, DateTime? SourceWritten, string Where, bool ReplaceIsPermanent,
-                                  bool IsMove = false, bool MultipleFiles = true, string? PermanentReason = null);
+                                  bool IsMove = false, bool MultipleFiles = true, string? PermanentReason = null,
+                                  string? ExistingPath = null, string? SourcePath = null);
 
 /// <summary>
 /// Decides what happens when a pasted file meets a file of the same name. The question is asked through <c>ask</c> (the window,
@@ -217,7 +218,7 @@ public static class FileReplace
     /// without a question (as Explorer's "Copy" in the same folder).
     /// </summary>
     public static (ConflictChoice Choice, string Final, bool Replace) Decide(ConflictPolicy? policy, string dest, long sourceSize,
-        DateTime? sourceWritten, string where, bool sourceIsDest)
+        DateTime? sourceWritten, string where, bool sourceIsDest, string? sourcePath = null)
     {
         if (!File.Exists(dest) && !Directory.Exists(dest)) return (ConflictChoice.KeepBoth, dest, false);
 
@@ -228,7 +229,7 @@ public static class FileReplace
 
         var existing = new FileInfo(dest);
         var whyNot = WhyNotRecycled(dest, existing.Length);
-        var info = new ConflictInfo(name, folder, existing.Length, existing.LastWriteTime, sourceSize, sourceWritten, where, whyNot != null, PermanentReason: whyNot);
+        var info = new ConflictInfo(name, folder, existing.Length, existing.LastWriteTime, sourceSize, sourceWritten, where, whyNot != null, PermanentReason: whyNot, ExistingPath: dest, SourcePath: sourcePath);
         var choice = (policy ?? new ConflictPolicy(null)).Resolve(info);
 
         return choice switch
