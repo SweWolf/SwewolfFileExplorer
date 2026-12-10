@@ -60,12 +60,26 @@
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="Style:" VerticalAlignment="Center" Margin="0,0,10,0"/>
                 <ComboBox x:Name="StyleBox" Width="140"
-                          ToolTip="Light, Dark, the same as Windows, or Cyber Cyan (light blue on black)">
+                          ToolTip="Light, Dark, the same as Windows, Cyber Cyan (light blue on black), or Custom (Light or Dark with a text color of your own)"
+                          SelectionChanged="StyleBox_SelectionChanged">
                     <ComboBoxItem Content="Light"/>
                     <ComboBoxItem Content="Dark"/>
                     <ComboBoxItem Content="System"/>
                     <ComboBoxItem Content="Cyber Cyan"/>
+                    <ComboBoxItem Content="Custom"/>
                 </ComboBox>
+                <StackPanel x:Name="CustomStylePanel" Orientation="Horizontal" Visibility="Collapsed" Margin="18,0,0,0">
+                    <TextBlock Text="Based on:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="CustomBaseBox" Width="90">
+                        <ComboBoxItem Content="Light"/>
+                        <ComboBoxItem Content="Dark"/>
+                    </ComboBox>
+                    <TextBlock Text="Text color:" VerticalAlignment="Center" Margin="18,0,8,0"/>
+                    <Button x:Name="CustomColorButton" Width="64" Height="26" Click="CustomColorButton_Click"
+                            ToolTip="Choose the color of the text. The backgrounds stay as in Light or Dark. A color that is hard to read on the background is made lighter or darker.">
+                        <Border x:Name="CustomColorSwatch" Width="48" Height="14" CornerRadius="2"/>
+                    </Button>
+                </StackPanel>
             </StackPanel>
         </GroupBox>
         <GroupBox Header="Font" Padding="8" Margin="0,8,0,0">

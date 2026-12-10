@@ -5,7 +5,27 @@ namespace SwewolfFileExplorer.Views;
 
 public partial class SettingsWindow : Window
 {
-    private static readonly string[] Styles = { "Light", "Dark", "System", "Cyber Cyan" };
+    private static readonly string[] Styles = { "Light", "Dark", "System", "Cyber Cyan", "Custom" };
+
+    private string _customColor = "#0078D4";   // the Custom style's color while the window is open (saved with OK)
+
+    private void StyleBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e) =>
+        CustomStylePanel.Visibility = StyleBox.SelectedIndex == Array.IndexOf(Styles, "Custom") ? Visibility.Visible : Visibility.Collapsed;
+
+    private void ShowCustomColor()
+    {
+        var c = TabColors.Parse(_customColor) ?? System.Windows.Media.Colors.DodgerBlue;
+        CustomColorSwatch.Background = TabColors.Brush(c);
+    }
+
+    private void CustomColorButton_Click(object sender, RoutedEventArgs e)
+    {
+        var chosen = TabColorDialog.Ask(this, _customColor, "Sample text", "Custom style text color", "Choose the text color of the Custom style:",
+            CustomBaseBox.SelectedIndex == 0 ? System.Windows.Media.Brushes.White : new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x20, 0x20, 0x20)));
+        if (chosen == null) return;
+        _customColor = chosen;
+        ShowCustomColor();
+    }
 
     // "When the Program Is Started Again": the box lists Use the Running Window, Start a New Window, Ask; the saved values are
     // SingleInstance.ModeUseRunning (1), ModeNewWindow (0), ModeAsk (2), so the box's order is not the value (an old settings.json stays valid).
@@ -88,6 +108,9 @@ public partial class SettingsWindow : Window
 
         var current = AppSettingsStore.Current;
         StyleBox.SelectedIndex = Math.Max(0, Array.IndexOf(Styles, current.Style));
+        CustomBaseBox.SelectedIndex = current.CustomBase == "Light" ? 0 : 1;
+        _customColor = current.CustomColor;
+        ShowCustomColor();
         // The font list: the first line is the program's usual font. Only that and the chosen font are there at first; the whole list
         // (every font written in itself) is made once the window is up, as making it takes about a second.
         FontBox.Items.Add(new System.Windows.Controls.ComboBoxItem { Content = DefaultFontLine(), Tag = "" });
@@ -398,6 +421,8 @@ public partial class SettingsWindow : Window
         settings.LogSearches      = LogSearchesBox.IsChecked == true;
         settings.SearchExcludedFolders = string.Join("\n", FileSearch.ParseExcluded(SearchExcludedBox.Text));   // tidied: no quotes, no doubles
         settings.Style = Styles[StyleBox.SelectedIndex];
+        settings.CustomBase  = CustomBaseBox.SelectedIndex == 0 ? "Light" : "Dark";
+        settings.CustomColor = _customColor;
         settings.FontFamily = (FontBox.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Tag as string ?? "";
         settings.UnreadBold   = UnreadBoldBox.IsChecked == true;
         settings.UnreadItalic = UnreadItalicBox.IsChecked == true;

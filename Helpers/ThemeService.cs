@@ -31,6 +31,12 @@ public static class ThemeService
 
     private static string _style = "System";
 
+    // What the Custom style put into the application resources (accent keys), to be removed when another style is chosen.
+    private static readonly List<object> CustomKeys = new();
+
+    // Entries of the theme's own dictionary that the Custom style replaced (dictionary, key, the theme's value), put back by the next Apply.
+    private static readonly List<(ResourceDictionary Dictionary, string Key, object? Original)> Replaced = new();
+
     // The theme brushes that Cyber replaced, to be removed again when another style is chosen.
     private static readonly List<string> CyberKeys = new();
 
@@ -51,7 +57,9 @@ public static class ThemeService
     {
         _style = style;
         bool cyber = style == "Cyber Cyan";
-        IsDark = cyber || style == "Dark" || (style == "System" && WindowsUsesDarkTheme());
+        bool custom = style == "Custom";
+        var settings = AppSettingsStore.Current;
+        IsDark = cyber || style == "Dark" || (style == "System" && WindowsUsesDarkTheme()) || (custom && settings.CustomBase == "Dark");
 
         var app = Application.Current;
         if (app == null) return;
@@ -63,10 +71,62 @@ public static class ThemeService
         CyberKeys.Clear();
         if (cyber) ApplyCyberColors(app);
 
+        foreach (var key in CustomKeys) app.Resources.Remove(key);
+        CustomKeys.Clear();
+        for (int i = Replaced.Count - 1; i >= 0; i--) { var r = Replaced[i]; if (r.Original != null) r.Dictionary[r.Key] = r.Original; }
+        Replaced.Clear();
+        Color? chosen = custom ? TabColors.Parse(settings.CustomColor) : null;
+        if (chosen is { } textColor) ApplyCustomText(app, ReadableOn(textColor, IsDark ? Color.FromRgb(0x20, 0x20, 0x20) : Colors.White));
+
         foreach (var (key, colors) in Palette)
         {
             var color = (Color)ColorConverter.ConvertFromString(cyber ? colors.Cyber : IsDark ? colors.Dark : colors.Light);
             app.Resources[key] = new SolidColorBrush(color);
+        }
+    }
+
+    /// <summary>The color <paramref name="amount"/> (0..1) of the way from <paramref name="from"/> to <paramref name="to"/>.</summary>
+    private static Color Mix(Color from, Color to, double amount)
+    {
+        byte M(byte a, byte b) => (byte)Math.Round(a + (b - a) * amount);
+        return Color.FromRgb(M(from.R, to.R), M(from.G, to.G), M(from.B, to.B));
+    }
+
+    /// <summary>The color moved towards white or black (keeping its hue) until it reads on <paramref name="background"/> (contrast 4.5 : 1).</summary>
+    private static Color ReadableOn(Color color, Color background)
+    {
+        var towards = TabColors.Luminance(background) < 0.5 ? Colors.White : Colors.Black;
+        for (int i = 0; i < 20 && TabColors.Contrast(color, background) < 4.5; i++) color = Mix(color, towards, 0.1);
+        return color;
+    }
+
+    /// <summary>
+    /// The Custom style: the text of the base style (Light or Dark) gets the user's color. The backgrounds stay as they are. Like Cyber Cyan,
+    /// the theme's text brushes are replaced (they are found by the controls in the theme's own dictionary, so the entries there are
+    /// replaced and the old values put back by the next Apply); a brush keeps its see-through value, so disabled and secondary text stay dimmer.
+    /// </summary>
+    private static void ApplyCustomText(Application app, Color text)
+    {
+        foreach (var dictionary in app.Resources.MergedDictionaries.ToList())
+        {
+            if (dictionary["ApplicationBackgroundBrush"] is not SolidColorBrush) continue;   // not the theme's dictionary
+
+            foreach (System.Collections.DictionaryEntry entry in dictionary.Cast<System.Collections.DictionaryEntry>().ToList())
+            {
+                if (entry.Key is not string key || entry.Value is not SolidColorBrush brush) continue;
+
+                bool isText = (key.Contains("Foreground") || key.StartsWith("TextFillColor"))
+                              && !key.Contains("Inverse") && !key.Contains("OnAccent") && !key.StartsWith("Accent");
+                // Only the theme's plain text: white in Dark, black in Light (any see-through value of them).
+                var c = brush.Color;
+                bool plain = IsDark ? c.R == 255 && c.G == 255 && c.B == 255 : c.R == 0 && c.G == 0 && c.B == 0;
+                if (!isText || !plain) continue;
+
+                Replaced.Add((dictionary, key, brush));
+                var replaced = new SolidColorBrush(Color.FromArgb(c.A, text.R, text.G, text.B));
+                replaced.Freeze();
+                dictionary[key] = replaced;
+            }
         }
     }
 

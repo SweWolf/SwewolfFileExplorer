@@ -83,6 +83,12 @@ public class AppSettings
     /// <summary>The window color scheme: "Light", "Dark", "System" (follow Windows) or "Cyber Cyan" (light blue on black).</summary>
     public string Style { get; set; } = "System";
 
+    /// <summary>Style "Custom": the backgrounds are those of "Light" or "Dark" (this value), the text has <see cref="CustomColor"/>.</summary>
+    public string CustomBase { get; set; } = "Dark";
+
+    /// <summary>Style "Custom": the text color the user chose, "#RRGGBB".</summary>
+    public string CustomColor { get; set; } = "#4CC2FF";
+
     /// <summary>How an unread file shows in the list: bold and/or italic (as in TeraTool). Both off = no difference.</summary>
     public bool UnreadBold { get; set; } = true;
     public bool UnreadItalic { get; set; }
@@ -325,7 +331,9 @@ public static class AppSettingsStore
             settings.ListFontSize = ClampFontSize(settings.ListFontSize);
             settings.TreeFontSize = ClampFontSize(settings.TreeFontSize);
             if (settings.Style == "Cyber") settings.Style = "Cyber Cyan";   // its name until 2026-10-18
-            if (settings.Style is not ("Light" or "Dark" or "System" or "Cyber Cyan")) settings.Style = "System";
+            if (settings.Style is not ("Light" or "Dark" or "System" or "Cyber Cyan" or "Custom")) settings.Style = "System";
+            if (settings.CustomBase is not ("Light" or "Dark")) settings.CustomBase = "Dark";
+            if (TabColors.Parse(settings.CustomColor) == null) settings.CustomColor = "#4CC2FF";
             return settings;
         }
         catch

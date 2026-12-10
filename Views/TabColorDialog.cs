@@ -20,10 +20,12 @@ public sealed class TabColorDialog : Window
     private readonly List<(Border Swatch, Color Color)> _swatches = new();
 
     private string? _result;
+    private readonly Brush? _textOn;   // set: the color is a text color, previewed on this background (the Custom style)
 
-    public TabColorDialog(string? current, string tabTitle)
+    public TabColorDialog(string? current, string tabTitle, string windowTitle = "Tab color", string heading = "Choose a color for this tab:", Brush? textOn = null)
     {
-        Title = "Tab color";
+        _textOn = textOn;
+        Title = windowTitle;
         FontSize = 14;
         SizeToContent = SizeToContent.WidthAndHeight;
         ResizeMode = ResizeMode.NoResize;
@@ -32,7 +34,7 @@ public sealed class TabColorDialog : Window
         UseLayoutRounding = true;
 
         var panel = new StackPanel { Margin = new Thickness(24) };
-        panel.Children.Add(new TextBlock { Text = "Choose a color for this tab:", Margin = new Thickness(0, 0, 0, 10) });
+        panel.Children.Add(new TextBlock { Text = heading, Margin = new Thickness(0, 0, 0, 10) });
 
         var grid = new UniformGrid { Columns = 6 };
         foreach (var hex in TabColors.Palette)
@@ -105,14 +107,15 @@ public sealed class TabColorDialog : Window
             _previewText.Foreground = (Brush)FindResource(SystemColors.ControlTextBrushKey);
             return;
         }
+        if (_textOn != null) { _preview.Background = _textOn; _previewText.Foreground = TabColors.Brush(col); return; }
         _preview.Background = TabColors.Brush(col);
         _previewText.Foreground = TabColors.Brush(TabColors.TextFor(col));
     }
 
     /// <summary>Asks; returns the chosen color as "#RRGGBB", or null if the user canceled.</summary>
-    public static string? Ask(Window? owner, string? current, string tabTitle)
+    public static string? Ask(Window? owner, string? current, string tabTitle, string windowTitle = "Tab color", string heading = "Choose a color for this tab:", Brush? textOn = null)
     {
-        var dlg = new TabColorDialog(current, tabTitle) { Owner = owner is { IsVisible: true } ? owner : null };
+        var dlg = new TabColorDialog(current, tabTitle, windowTitle, heading, textOn) { Owner = owner is { IsVisible: true } ? owner : null };
         if (dlg.Owner == null) dlg.WindowStartupLocation = WindowStartupLocation.CenterScreen;
         return dlg.ShowDialog() == true ? dlg._result : null;
     }
