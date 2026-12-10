@@ -134,14 +134,14 @@ public sealed class ConflictDialog : Window
         return text;
     }
 
-    /// <summary>The file version of a program or library (its version information), or null for any other file.</summary>
+    /// <summary>The product version of a program or library (its version information), or null for any other file.</summary>
     private static string? VersionOf(string? path)
     {
         if (string.IsNullOrEmpty(path) || !AudioTagReader.HasVersionInfo(path)) return null;
         try
         {
             var vi = System.Diagnostics.FileVersionInfo.GetVersionInfo(path);
-            var v = vi.FileVersion ?? vi.ProductVersion;
+            var v = vi.ProductVersion ?? vi.FileVersion;
             if (string.IsNullOrWhiteSpace(v)) return null;
             int plus = v.IndexOf('+');
             return (plus > 0 ? v[..plus] : v).Trim();
