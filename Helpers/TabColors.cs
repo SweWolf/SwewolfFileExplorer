@@ -9,13 +9,21 @@ namespace SwewolfFileExplorer.Helpers;
 /// </summary>
 public static class TabColors
 {
-    /// <summary>The colors the color window offers (the user can also type any #RRGGBB).</summary>
+    /// <summary>
+    /// The ready colors the color window offers (the user can also type any #RRGGBB or use Windows' color window): 4 rows of 10, row by row.
+    /// Each column is one hue, from a light shade at the top to a dark one at the bottom; the last column is gray.
+    /// </summary>
     public static readonly string[] Palette =
     {
-        "#C62828", "#EF6C00", "#F9A825", "#2E7D32",
-        "#00897B", "#00ACC1", "#1565C0", "#3949AB",
-        "#7B1FA2", "#D81B60", "#6D4C41", "#607D8B",
+        //  red       orange     yellow     green      teal       cyan       blue       purple     pink       gray
+        "#E57373", "#FFB74D", "#FFF176", "#81C784", "#4DB6AC", "#4DD0E1", "#64B5F6", "#BA68C8", "#F48FB1", "#BDBDBD",
+        "#E53935", "#FB8C00", "#FDD835", "#43A047", "#00897B", "#00ACC1", "#1E88E5", "#8E24AA", "#D81B60", "#757575",
+        "#B71C1C", "#E65100", "#F9A825", "#2E7D32", "#00695C", "#00838F", "#1565C0", "#6A1B9A", "#AD1457", "#424242",
+        "#7F0000", "#A33C00", "#B58105", "#1B5E20", "#004D40", "#006064", "#0D47A1", "#4A148C", "#880E4F", "#000000",
     };
+
+    /// <summary>The color a new choice starts with (a medium blue).</summary>
+    public const string DefaultChoice = "#1565C0";
 
     /// <summary>"#RRGGBB" (the # is optional, case ignored) as a color; null for anything else.</summary>
     public static Color? Parse(string? text)

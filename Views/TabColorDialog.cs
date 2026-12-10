@@ -36,7 +36,7 @@ public sealed class TabColorDialog : Window
         var panel = new StackPanel { Margin = new Thickness(24) };
         panel.Children.Add(new TextBlock { Text = heading, Margin = new Thickness(0, 0, 0, 10) });
 
-        var grid = new UniformGrid { Columns = 6 };
+        var grid = new UniformGrid { Columns = 10 };
         foreach (var hex in TabColors.Palette)
         {
             var color = TabColors.Parse(hex)!.Value;
@@ -59,6 +59,17 @@ public sealed class TabColorDialog : Window
         var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0) };
         row.Children.Add(new TextBlock { Text = "Or type a color (#RRGGBB):", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) });
         row.Children.Add(_hex);
+        var browse = new Button
+        {
+            Content = "Show color", Padding = new Thickness(14, 4, 14, 4), Margin = new Thickness(8, 0, 0, 0),
+            ToolTip = "Show the Windows color window, with the full palette. There you can pick any color, or type its red, green and blue values. Some of the ready colors above are in its custom squares.",
+        };
+        browse.Click += (_, _) =>
+        {
+            var start = TabColors.Parse(_hex.Text) ?? Colors.DodgerBlue;
+            if (ColorPicker.Pick(this, start) is { } picked) _hex.Text = TabColors.ToHex(picked);
+        };
+        row.Children.Add(browse);
         panel.Children.Add(row);
         panel.Children.Add(_problem);
 
@@ -81,7 +92,7 @@ public sealed class TabColorDialog : Window
         ok.Click += (_, _) => Accept();
         Loaded += (_, _) => { _hex.Focus(); _hex.SelectAll(); };
 
-        _hex.Text = TabColors.Parse(current) is { } cur ? TabColors.ToHex(cur) : TabColors.Palette[6];
+        _hex.Text = TabColors.Parse(current) is { } cur ? TabColors.ToHex(cur) : TabColors.DefaultChoice;
         UpdatePreview();
     }
 
