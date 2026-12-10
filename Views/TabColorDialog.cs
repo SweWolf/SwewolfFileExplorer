@@ -44,7 +44,11 @@ public sealed class TabColorDialog : Window
                 Background = TabColors.Brush(color), BorderThickness = new Thickness(2), BorderBrush = Brushes.Transparent,
                 Cursor = Cursors.Hand, ToolTip = hex,
             };
-            swatch.MouseLeftButtonUp += (_, e) => { _hex.Text = hex; if (e.ClickCount >= 2) Accept(); };   // a double-click is also OK
+            swatch.PreviewMouseLeftButtonDown += (_, e) =>
+            {
+                _hex.Text = hex;
+                if (e.ClickCount >= 2) { e.Handled = true; Accept(); }   // a double-click is also OK
+            };
             _swatches.Add((swatch, color));
             grid.Children.Add(swatch);
         }
