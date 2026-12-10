@@ -41,7 +41,9 @@ public partial class App : Application
 
         // What the command line names, in this order: a workspace / session file, a folder, a picture (shown first, alone), any other
         // file (its folder opens with the file selected). The sibling programs send a path, usually in quotes; quotes are not required.
-        var args = MovedTab.Extract(e.Args, out var moved);   // --move-tab <file> is not a path to open: it is taken out first
+        var appearanceArgs = AppearanceSafety.Extract(e.Args);   // --safe-appearance / --reset-appearance / Shift held: before anything is shown
+        bool specialStart = appearanceArgs.Length != e.Args.Length || AppearanceSafety.Active;
+        var args = MovedTab.Extract(appearanceArgs, out var moved);   // --move-tab <file> is not a path to open: it is taken out first
         StartupMovedTab = moved;
         var target = StartupTarget.Parse(args);
         StartupFile = target.TabSetFile;
@@ -85,6 +87,7 @@ public partial class App : Application
             // NotRunning: this start is the new window that opens the session.
         }
 
+        if (specialStart) startAgain = SingleInstance.ModeNewWindow;   // the way out of a bad appearance is a window of its own
         if (!owner && startAgain != SingleInstance.ModeNewWindow && !sessionFileArg)
         {
             // Asked once the running window is known to be ready; true = use it, false = open a new window, null = cancel.

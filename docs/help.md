@@ -986,7 +986,7 @@ Windows' own **More options** menu is not covered: Windows asks for itself there
 
 Open **Tools > Settings**. The window has the tabs **General**, **Files**, **Menus**, **Search**, **Security**, **Picture viewer**, **Scrapers** and **Troubleshooting**, and a **Media Player** tab when the player is found. Among other things you can choose:
 
-- **Appearance, Style:** Light, Dark, System (follows Windows) or Cyber Cyan.
+- **Appearance, Style:** Light, Dark, System (follows Windows), Cyber Cyan or Custom. Custom is Light or Dark (**Based on**) with a **Text color** of your own; the backgrounds stay as they are, and a color that is hard to read on the background is made lighter or darker.
 - **Font:** the font of the file list and the folder tree (the size is set with Ctrl + mouse wheel).
 - **Progress bars:** **Square** or **Rounded**.
 - **Unread files:** how unread files look (bold, italic).
@@ -1111,6 +1111,9 @@ Errors are written to `errors.log` in
 - **Log all internet calls:** `internet.log`, what the program asked the internet for (TMDB, MusicBrainz and so on).
 
 ## Troubleshooting
+
+**The colors or the font are unreadable and I cannot change them in Settings.**
+Start the program with `--safe-appearance` (add it at the end of the Target of a shortcut), or hold **Shift** while it starts: that run uses the System style and the usual font, and nothing is saved, so you can open **Tools > Settings** and fix it. `--reset-appearance` does the same and also puts the default style, text color and font back for good. Either way the program opens in a window of its own.
 
 **The file list does not show a folder I made in another program.**
 Press **F5**. The list follows changes by itself, but a few places (some network drives) cannot be watched.

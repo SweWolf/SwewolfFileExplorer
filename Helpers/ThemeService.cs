@@ -55,6 +55,7 @@ public static class ThemeService
 
     public static void Apply(string style)
     {
+        if (AppearanceSafety.Active) style = "System";   // --safe-appearance: this run only, nothing is saved
         _style = style;
         bool cyber = style == "Cyber Cyan";
         bool custom = style == "Custom";

@@ -781,7 +781,7 @@ public class MainViewModel : INotifyPropertyChanged
     {
         get
         {
-            var name = _shared.Settings.FontFamily;
+            var name = AppearanceSafety.Active ? "" : _shared.Settings.FontFamily;
             if (!string.IsNullOrWhiteSpace(name))
             {
                 try { return new System.Windows.Media.FontFamily(name); } catch { /* a font that is gone: the usual one */ }
