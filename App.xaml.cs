@@ -6,6 +6,9 @@ namespace SwewolfFileExplorer;
 
 public partial class App : Application
 {
+    /// <summary>A tab moved here from another window ("Move tab to new window", <c>--move-tab file</c>): the main window shows it instead of the start tab.</summary>
+    public static SwewolfFileExplorer.Helpers.TabState? StartupMovedTab { get; private set; }
+
     /// <summary>A workspace or session file (.json) given on the command line; the main window opens it.</summary>
     public static string? StartupFile { get; private set; }
 
@@ -38,7 +41,9 @@ public partial class App : Application
 
         // What the command line names, in this order: a workspace / session file, a folder, a picture (shown first, alone), any other
         // file (its folder opens with the file selected). The sibling programs send a path, usually in quotes; quotes are not required.
-        var target = StartupTarget.Parse(e.Args);
+        var args = MovedTab.Extract(e.Args, out var moved);   // --move-tab <file> is not a path to open: it is taken out first
+        StartupMovedTab = moved;
+        var target = StartupTarget.Parse(args);
         StartupFile = target.TabSetFile;
         StartupFolder = target.Folder;
         StartupImage = target.Image;

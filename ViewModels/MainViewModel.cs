@@ -164,17 +164,42 @@ public class MainViewModel : INotifyPropertyChanged
 
     /// <summary>Ctrl+N: always a new window of the program, whatever "When the Program Is Started Again" says.
     /// The new process is told so through SWEWOLF_START_AGAIN=0 (no hand-over to a running window).</summary>
-    private static void OpenNewWindow()
+    private static void OpenNewWindow() => StartNewWindow(null);
+
+    /// <summary>Starts a new process of the program (never handed over to a running window); <paramref name="moveTabFile"/> is a tab for it to show.</summary>
+    private static bool StartNewWindow(string? moveTabFile)
     {
         try
         {
             var exe = Environment.ProcessPath;
-            if (string.IsNullOrEmpty(exe)) return;
+            if (string.IsNullOrEmpty(exe)) return false;
             var psi = new System.Diagnostics.ProcessStartInfo(exe) { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(exe) ?? "" };
             psi.Environment["SWEWOLF_START_AGAIN"] = "0";
-            System.Diagnostics.Process.Start(psi);
+            if (moveTabFile != null) { psi.ArgumentList.Add(MovedTab.Switch); psi.ArgumentList.Add(moveTabFile); }
+            return System.Diagnostics.Process.Start(psi) != null;
         }
-        catch (Exception ex) { LogFiles.AppendError("Could not open a new window: " + ex.Message); }
+        catch (Exception ex) { LogFiles.AppendError("Could not open a new window: " + ex.Message); return false; }
+    }
+
+    /// <summary>
+    /// "Move tab to new window": the tab's state (folder, tree root, name, selected file) goes to a new window of the program and the tab is
+    /// closed here. The tab is closed first (a playlist with unsaved changes asks, and Cancel stops everything); if the new window cannot be
+    /// started the tab is brought back. Not the only tab of the window (the window would be empty), not a search.
+    /// </summary>
+    public void MoveTabToNewWindow(FolderTabViewModel tab)
+    {
+        if (Tabs.Count < 2 || tab.InSearch || !Tabs.Contains(tab)) return;
+
+        var state = tab.CaptureState();
+        CloseTab(tab);
+        if (Tabs.Contains(tab)) return;   // the user canceled the question about a playlist
+
+        var file = MovedTab.Write(state);
+        if (file != null && StartNewWindow(file)) return;
+
+        if (file != null) { try { File.Delete(file); } catch { } }
+        ReopenTabCommand.Execute(null);   // not moved: the tab comes back where it was
+        MessageBox.Show("The new window could not be opened, so the tab stays in this window.", AppInfo.Name, System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
     }
     public RelayCommand CloseTabCommand    { get; }
     public RelayCommand NextTabCommand     { get; }

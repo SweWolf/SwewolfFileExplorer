@@ -233,7 +233,9 @@ public partial class MainWindow : Window
         // A workspace or session file given on the command line is opened (replacing the tab the program starts with).
         Loaded += (_, _) =>
         {
-            if (App.StartupFile != null) OpenTabSet(App.StartupFile, atStartup: true);
+            if (App.StartupMovedTab != null)
+                VM.RestoreTabs(new TabSetFile { Format = WorkspaceStore.WorkspaceFormat, Tabs = { App.StartupMovedTab } }, replace: true);
+            else if (App.StartupFile != null) OpenTabSet(App.StartupFile, atStartup: true);
             else if (App.StartupFolder != null) VM.SetTreeRoot(App.StartupFolder);   // a folder on the command line is the root of the tree
             else if (App.StartupSelectFile != null) GoToFile(App.StartupSelectFile);
         };
@@ -1203,9 +1205,17 @@ public partial class MainWindow : Window
         var duplicate = new MenuItem { Header = "Duplicate tab", ToolTip = "Open the same folder in a new tab next to this one" };
         duplicate.Click += (_, _) => VM.DuplicateTab(tab);
 
+        var moveOut = new MenuItem
+        {
+            Header = "Move tab to new window",
+            IsEnabled = VM.Tabs.Count > 1 && !tab.InSearch,
+            ToolTip = tab.InSearch ? "A search cannot be moved to another window" : "Open this tab in a new window and close it here",
+        };
+        moveOut.Click += (_, _) => VM.MoveTabToNewWindow(tab);
+
         new ContextMenu
         {
-            Items = { rename, reset, new Separator(), close, closeOthers, closeLeft, closeRight, duplicate },
+            Items = { rename, reset, new Separator(), duplicate, moveOut, close, closeOthers, closeLeft, closeRight },
             Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint, IsOpen = true,
         };
     }
