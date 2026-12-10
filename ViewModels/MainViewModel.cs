@@ -253,7 +253,7 @@ public class MainViewModel : INotifyPropertyChanged
             if (s == _activeTab && e.PropertyName == nameof(FolderTabViewModel.FolderStatusLine)) OnPropertyChanged(nameof(ShowFolderInfoRow));
 
             // A session follows every tab: the folder it shows (the title changes when a navigation succeeded) and its root.
-            if (e.PropertyName is nameof(FolderTabViewModel.Title) or nameof(FolderTabViewModel.CustomTitle) or nameof(FolderTabViewModel.HasTreeRoot))
+            if (e.PropertyName is nameof(FolderTabViewModel.Title) or nameof(FolderTabViewModel.CustomTitle) or nameof(FolderTabViewModel.TabColor) or nameof(FolderTabViewModel.HasTreeRoot))
                 Session.TouchStructure();
         };
         tab.SelectionRemembered += Session.TouchSelection;

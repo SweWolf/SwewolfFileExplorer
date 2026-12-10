@@ -21,6 +21,10 @@ public sealed class TabState
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Name { get; set; }
 
+    /// <summary>The color the user gave the tab ("#RRGGBB", Select color for this tab); null for the style's own tab color. Older files and older versions have none.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Color { get; set; }
+
     /// <summary>The file that was selected (sessions only).</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? SelectedFile { get; set; }

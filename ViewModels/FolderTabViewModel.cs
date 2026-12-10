@@ -87,6 +87,30 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(CustomTitle));
     }
 
+    private string? _tabColor;           // the user's own color for the tab ("#RRGGBB"), if any
+
+    /// <summary>The color the user gave this tab ("#RRGGBB"); null for the style's own. Saved in workspaces and sessions.</summary>
+    public string? TabColor => _tabColor;
+
+    /// <summary>The tab has a color of its own: the tab strip then draws it with this color and a text color that contrasts with it.</summary>
+    public bool HasTabColor => _tabColor != null;
+
+    public System.Windows.Media.Brush? TabBrush      => TabColors.Parse(_tabColor) is { } c ? TabColors.Brush(c) : null;
+    public System.Windows.Media.Brush? TabHoverBrush => TabColors.Parse(_tabColor) is { } c ? TabColors.Brush(TabColors.Hover(c)) : null;
+    public System.Windows.Media.Brush? TabTextBrush  => TabColors.Parse(_tabColor) is { } c ? TabColors.Brush(TabColors.TextFor(c)) : null;
+
+    /// <summary>Gives the tab a color of its own ("#RRGGBB"; null or anything else: the style's own tab color again).</summary>
+    public void SetTabColor(string? color)
+    {
+        var parsed = TabColors.Parse(color);
+        _tabColor = parsed is { } c ? TabColors.ToHex(c) : null;
+        OnPropertyChanged(nameof(TabColor));
+        OnPropertyChanged(nameof(HasTabColor));
+        OnPropertyChanged(nameof(TabBrush));
+        OnPropertyChanged(nameof(TabHoverBrush));
+        OnPropertyChanged(nameof(TabTextBrush));
+    }
+
     private void UpdateTitle()
     {
         var title = (_customTitle ?? _baseTitle) + (_unavailable ? " (unavailable)" : "");
@@ -1244,6 +1268,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         Root         = RootPath ?? _pendingRoot,
         SelectedFile = LastSelectedPath,
         Name         = _customTitle,
+        Color        = _tabColor,
     };
 
     /// <summary>
@@ -1276,6 +1301,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         _pendingSelect   = state.SelectedFile;
 
         if (!string.IsNullOrWhiteSpace(state.Name)) SetCustomTitle(state.Name);   // the name the user gave the tab
+        if (!string.IsNullOrWhiteSpace(state.Color)) SetTabColor(state.Color);    // and the color
     }
 
     // A tab restored from a workspace or session that is not the one on screen is not filled until it is shown for the first time:

@@ -167,6 +167,20 @@
                                                 <Setter TargetName="TabBorder" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.AccentColorBrushKey}}"/>
                                                 <Setter TargetName="TabContent" Property="TextElement.FontWeight" Value="Bold"/>
                                             </Trigger>
+                                            <!-- A tab with a color of its own (Select color for this tab): the whole tab in that color, the text in black or
+                                                 white, whichever contrasts (TabColors). These come last, so they win over the style's own idle / hover /
+                                                 selected colors; the active tab is still told apart by its bold text and the accent line on top. -->
+                                            <DataTrigger Binding="{Binding HasTabColor}" Value="True">
+                                                <Setter TargetName="TabBorder" Property="Background" Value="{Binding TabBrush}"/>
+                                                <Setter TargetName="TabContent" Property="TextElement.Foreground" Value="{Binding TabTextBrush}"/>
+                                            </DataTrigger>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding HasTabColor}" Value="True"/>
+                                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource TemplatedParent}}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter TargetName="TabBorder" Property="Background" Value="{Binding TabHoverBrush}"/>
+                                            </MultiDataTrigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
                                 </Setter.Value>
@@ -190,6 +204,9 @@
                             </DockPanel>
                             <!-- The x is dim on a tab that is not the active one or under the mouse, so it does not look like a divider -->
                             <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding HasTabColor}" Value="True">
+                                    <Setter TargetName="CloseButton" Property="Foreground" Value="{Binding TabTextBrush}"/>
+                                </DataTrigger>
                                 <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
                                     <Setter TargetName="CloseButton" Property="Opacity" Value="1"/>
                                 </DataTrigger>

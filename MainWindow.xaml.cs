@@ -1205,6 +1205,16 @@ public partial class MainWindow : Window
         var duplicate = new MenuItem { Header = "Duplicate tab", ToolTip = "Open the same folder in a new tab next to this one" };
         duplicate.Click += (_, _) => VM.DuplicateTab(tab);
 
+        var pickColor = new MenuItem { Header = "Select color for this tab...", ToolTip = "Give this tab a color of its own. It is saved in workspaces and sessions." };
+        pickColor.Click += (_, _) =>
+        {
+            var chosen = TabColorDialog.Ask(this, tab.TabColor, tab.Title);
+            if (chosen != null) tab.SetTabColor(chosen);
+        };
+
+        var resetColor = new MenuItem { Header = "Reset color for this tab", ToolTip = "Show this tab in the color of the style again", IsEnabled = tab.HasTabColor };
+        resetColor.Click += (_, _) => tab.SetTabColor(null);
+
         var moveOut = new MenuItem
         {
             Header = "Move tab to new window",
@@ -1215,7 +1225,7 @@ public partial class MainWindow : Window
 
         new ContextMenu
         {
-            Items = { rename, reset, new Separator(), duplicate, moveOut, close, closeOthers, closeLeft, closeRight },
+            Items = { rename, reset, new Separator(), pickColor, resetColor, new Separator(), duplicate, moveOut, close, closeOthers, closeLeft, closeRight },
             Placement = System.Windows.Controls.Primitives.PlacementMode.MousePoint, IsOpen = true,
         };
     }
