@@ -2533,6 +2533,9 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
     /// <summary>Raised after the list was brought in line in place with values that may change the order (size, dates): the window sorts again.</summary>
     public event Action? ItemsChangedInPlace;
 
+    /// <summary>The folder watcher found files or folders that were made in the folder shown (by another program, or by this one): the new items.</summary>
+    public event Action<IReadOnlyList<FileItemViewModel>>? ItemsAdded;
+
     /// <summary>Called by MainViewModel when this tab becomes the active tab (true) or stops being it (false).</summary>
     public void SetActive(bool active)
     {
@@ -2821,6 +2824,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         bool structural = false, valuesChanged = false, sidecarChanged = false;
         var changedFiles = new List<FileItemViewModel>();
         var present = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var addedItems = new List<FileItemViewModel>();
 
         foreach (var item in CurrentItems.ToList())
         {
@@ -2858,6 +2862,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
             if (present.Contains(name)) continue;
             var vm = w.Info is DirectoryInfo d ? NewDirItem(d, w.Hidden) : NewFileItem((FileInfo)w.Info, w.Hidden);
             CurrentItems.Add(vm);
+            addedItems.Add(vm);
             vm.LoadIconAsync();
             structural = true;
             if (IsPictureSidecar(name)) sidecarChanged = true;
@@ -2900,6 +2905,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         }
         if (changedFiles.Count > 0) ReloadTags(changedFiles);   // a changed music file may have other tags now
         if (valuesChanged) ItemsChangedInPlace?.Invoke();
+        if (addedItems.Count > 0) ItemsAdded?.Invoke(addedItems);
     }
 
     // ── Item actions ─────────────────────────────────────────────────────────

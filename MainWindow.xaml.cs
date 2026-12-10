@@ -95,6 +95,7 @@ public partial class MainWindow : Window
             new System.Windows.Controls.ScrollChangedEventHandler((_, _) => PrioritizeVisibleTags()));
         FileListView.SizeChanged += (_, _) => PrioritizeVisibleTags();
         VM.TagsLoaded += () => { if (IsTagColumn(_sortColumn)) ApplySort(_sortColumn, _sortAscending); QueueAutoFit(); };
+        VM.ItemsAdded += ScrollToNewFiles;
         VM.ItemsChangedInPlace += () => { if (_sortColumn != SortColumn.None) ApplySort(_sortColumn, _sortAscending); QueueAutoFit(); };   // a file changed size or date: the order may too
 
         UpdateFoldersTip();

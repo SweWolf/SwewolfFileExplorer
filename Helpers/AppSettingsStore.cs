@@ -137,6 +137,9 @@ public class AppSettings
     /// <summary>Tools > Settings > General > Address bar (on by default): the Tab key in the address bar suggests a folder, as in the Command Prompt. Off: Tab moves to the next control.</summary>
     public bool TabSuggestsFolders { get; set; } = true;
 
+    /// <summary>Tools > Settings > General > File list (on by default): the list scrolls to show a file another program made in the folder, as long as the selected file stays in view.</summary>
+    public bool ScrollToNewFiles { get; set; } = true;
+
     /// <summary>Cut, Copy, Paste, Rename and Delete icon buttons in the info line under the list (Settings > General > File buttons).</summary>
     public bool ShowFileButtons { get; set; } = true;
 

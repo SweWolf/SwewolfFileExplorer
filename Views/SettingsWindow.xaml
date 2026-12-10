@@ -108,6 +108,10 @@
             <CheckBox x:Name="TabSuggestsFoldersBox" Content="Use the tab key in the address bar to suggest folders"
                       ToolTip="On: type the first letters of a folder name and press Tab to get the first folder that starts with them; press Tab again for the next one (Shift+Tab goes back), as in the Command Prompt. Only folders are suggested. Press Enter to go to the folder.&#10;Off: Tab moves to the next control, as everywhere in Windows."/>
         </GroupBox>
+        <GroupBox Header="File list" Padding="8" Margin="0,8,0,0">
+            <CheckBox x:Name="ScrollToNewFilesBox" Content="Scroll the list to show new files"
+                      ToolTip="On: when another program makes a file in the folder shown, the list scrolls to show it, but never so far that a selected file leaves the screen. Nothing scrolls if nothing is selected or if you have scrolled away from the selection.&#10;Off: the list stays where it is."/>
+        </GroupBox>
         <GroupBox Header="File buttons" Padding="8" Margin="0,8,0,0">
             <CheckBox x:Name="ShowFileButtonsBox" Content="Show cut, copy, paste, rename, and delete buttons"
                       ToolTip="On: five small icon buttons sit in the middle of the line under the file list.&#10;Off: the buttons are hidden. The same commands are in the right-click menu and on the keyboard."/>

@@ -261,6 +261,7 @@ public class MainViewModel : INotifyPropertyChanged
         tab.FolderCreated  += item => { if (tab == _activeTab) FolderCreated?.Invoke(item); };
         tab.TagsLoaded += () => { if (tab == _activeTab) TagsLoaded?.Invoke(); };
         tab.ItemsChangedInPlace += () => { if (tab == _activeTab) ItemsChangedInPlace?.Invoke(); };
+        tab.ItemsAdded += added => { if (tab == _activeTab) ItemsAdded?.Invoke(added); };
         tab.SelectPathRequested += path => { if (tab == _activeTab) SelectPathRequested?.Invoke(path); };
         tab.ViewOrder = () => ViewOrder?.Invoke() ?? new List<FileItemViewModel>();
         tab.SelectPathsRequested += paths => { if (tab == _activeTab) SelectPathsRequested?.Invoke(paths); };
@@ -822,6 +823,7 @@ public class MainViewModel : INotifyPropertyChanged
 
     /// <summary>The list was brought in line with the disk in place (a file changed size or date): the window sorts again.</summary>
     public event Action? ItemsChangedInPlace;
+    public event Action<IReadOnlyList<FileItemViewModel>>? ItemsAdded;
 
     /// <summary>Tells whether a column that needs the tags of music files is in use; if so the active tab reads them.</summary>
     public void SetTagColumnsVisible(bool visible)

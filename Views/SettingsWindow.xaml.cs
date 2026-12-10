@@ -136,6 +136,7 @@ public partial class SettingsWindow : Window
         StartWithFullTreeBox.IsChecked = current.StartWithFullTree;
         DisableDragDropBox.IsChecked       = current.DisableInternalDragDrop;
         TabSuggestsFoldersBox.IsChecked    = current.TabSuggestsFolders;
+        ScrollToNewFilesBox.IsChecked      = current.ScrollToNewFiles;
         ShowFileButtonsBox.IsChecked       = current.ShowFileButtons;
         PreloadPlayerBox.IsChecked         = current.PreloadMediaPlayer;
         ViewerTransitionBox.SelectedIndex  = Math.Clamp(current.ViewerTransition, 0, 6);
@@ -442,6 +443,7 @@ public partial class SettingsWindow : Window
         settings.StartWithFullTree = StartWithFullTreeBox.IsChecked == true;
         settings.DisableInternalDragDrop = DisableDragDropBox.IsChecked == true;
         settings.TabSuggestsFolders = TabSuggestsFoldersBox.IsChecked == true;
+        settings.ScrollToNewFiles = ScrollToNewFilesBox.IsChecked == true;
         settings.ShowFileButtons = ShowFileButtonsBox.IsChecked == true;
         settings.PreloadMediaPlayer      = PreloadPlayerBox.IsChecked == true;
         settings.ViewerTransition        = Math.Max(0, ViewerTransitionBox.SelectedIndex);
