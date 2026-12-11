@@ -1837,6 +1837,9 @@
                                 <ComboBoxItem Content="Intro play"/>
                                 <ComboBoxItem Content="Random order"/>
                             </ComboBox>
+                            <CheckBox x:Name="PlaySubfoldersBox" Content="Include subfolders" FontSize="12" Margin="10,0,0,0" VerticalAlignment="Center"
+                                      Checked="PlaySetting_Changed" Unchecked="PlaySetting_Changed"
+                                      ToolTip="Random order only: also play the files of all the subfolders of the folder shown, not just the files in the list. How a file is picked is chosen in Tools > Settings > General > Play."/>
 
                             <TextBlock Text="Time per file (s)" FontSize="12" Margin="12,0,6,0" VerticalAlignment="Center"/>
                             <TextBox x:Name="PlaySecondsBox" Width="80" MinWidth="80" FontSize="12" Margin="0,2,0,2" MaxLength="4" TextAlignment="Right"

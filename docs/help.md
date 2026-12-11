@@ -865,7 +865,7 @@ the order of the list.
 
 ### The Right-Click Menu of the Viewer
 
-- **Close**, **Rotate clockwise**, **Rotate counterclockwise**, **Toggle fullscreen**, **Normal size** and **Stretch** do what the keys above do.
+- **Close and open folder in new tab** (only in a Random order run with **Include subfolders**) closes the viewer, opens the folder of the picture shown in a new tab and selects the picture. **Close**, **Rotate clockwise**, **Rotate counterclockwise**, **Toggle fullscreen**, **Normal size** and **Stretch** do what the keys above do.
 - **Show newest picture automatically** watches the folder of the picture on show. When another program makes a picture
   there (an image generator, a scanner, a phone that syncs) the viewer waits until the file can be read and shows it. Turning
   it on shows the newest picture of the folder at once. It is off every time the viewer opens.
@@ -915,6 +915,7 @@ gets the keys itself).
 
 - **Previous**, **Play** (it becomes **Pause** while something plays) and **Next**.
 - **Play mode:** Continuous play (also called Slide Show), Single play, Repeat, Demo play, Intro play or Random order.
+- **Include subfolders:** shown only when the play mode is Random order. The files of all the subfolders of the folder shown are played too, each once, until all are done. Under **Tools > Settings > General > Play** you choose how the next file is picked: every file equally likely (a folder with many files comes up more often), or a folder first and then a file in it (a file in a small folder is more likely).
 - **Time per file (s)**, **End of list action** (Go to next folder, Start from beginning or Close),
   **Ask first** and **Time-out (s)**.
 - **Stop** (the square button) closes SweWolf Media Player and ends the list. **Show Media Player**, at the right, brings the player

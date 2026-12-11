@@ -561,7 +561,7 @@ public partial class PictureViewerWindow : Window
     /// </summary>
     private bool TryRefreshList()
     {
-        if (RefreshPictures == null || IsPlaylist || _files.Count == 0) return false;
+        if (RefreshPictures == null || IsPlaylist || KeepList || _files.Count == 0) return false;
 
         string current = CurrentPath;
         if (!File.Exists(current)) return false;   // inside an archive: nothing changes there while it is open
@@ -635,6 +635,9 @@ public partial class PictureViewerWindow : Window
     /// </summary>
     /// <summary>The pictures are those of an M3U playlist: there is no folder after it, so the end of the list only offers Start from Beginning or Close.</summary>
     public bool IsPlaylist { get; set; }
+
+    /// <summary>The pictures are a run of a list the Play bar plays (random order, several folders): at its end the viewer does not look at the folder again and take its pictures instead.</summary>
+    public bool KeepList { get; set; }
 
     private void AskAtEndOfList(int defaultIndex = 0, int countdownSeconds = 10)
     {
@@ -1179,6 +1182,7 @@ public partial class PictureViewerWindow : Window
     {
         _menuOpen = true;
         UndoTrashMenuItem.IsEnabled = _trashed.Count > 0;
+        ShowInFolderMenuItem.Visibility = CanShowInFolder && _files.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         ShowCursor();
     }
 
@@ -1201,6 +1205,18 @@ public partial class PictureViewerWindow : Window
     /// Null: the viewer just closes.
     /// </summary>
     public Action? CloseToExplorerHandler { get; set; }
+
+    /// <summary>Set by the Explorer for a Random order run with Include subfolders: "Close and open folder in new tab" is offered.</summary>
+    public bool CanShowInFolder { get; set; }
+
+    /// <summary>The viewer was closed with "Close and open folder in new tab": the Explorer opens the folder of <see cref="CurrentPath"/> in a new tab and selects it.</summary>
+    public bool ShowInFolder { get; private set; }
+
+    private void MenuShowInFolder_Click(object sender, RoutedEventArgs e)
+    {
+        ShowInFolder = true;
+        MenuClose_Click(sender, e);   // the same way out as Close (with a program started on a picture, the Explorer is made ready first)
+    }
 
     private void MenuClose_Click(object sender, RoutedEventArgs e)
     {

@@ -4133,6 +4133,15 @@ public partial class MainWindow : Window
     {
         if (viewer.AnyDeleted)
             VM.RefreshCommand.Execute(null);   // pictures went to the Recycle Bin
+        if (viewer.ShowInFolder && viewer.CurrentPath.Length > 0)
+        {
+            // "Close and open folder in new tab": the folder of the picture last shown is opened in a new tab and the picture is selected. A program
+            // started on a picture (no owner) has just one tab, made ready for this: it is used.
+            if (viewer.Owner != null)
+                VM.OpenNewTab(System.IO.Path.GetDirectoryName(viewer.CurrentPath) ?? "", activate: true);
+            GoToItem(viewer.CurrentPath);
+            return;
+        }
         SelectInList(viewer.CurrentPath);
         FileListView.Focus();
     }

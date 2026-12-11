@@ -1,3 +1,4 @@
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -62,6 +63,7 @@ public partial class MainWindow
     {
         var s = AppSettingsStore.Current;
         PlayModeBox.SelectedIndex = ModeSlideShow;   // the program always starts in Slide Show (the mode is not kept between runs)
+        PlaySubfoldersBox.IsChecked = s.PlayIncludeSubfolders;
         s.PlayMode = ModeSlideShow;
         PlaySecondsBox.Text       = Math.Clamp(s.PlaySeconds, 1, 3600).ToString();
         PlayEndBox.SelectedIndex  = Math.Clamp(s.PlayEndAction, 0, 2);
@@ -144,6 +146,7 @@ public partial class MainWindow
     {
         var s = AppSettingsStore.Current;
         s.PlayMode      = Math.Max(0, PlayModeBox.SelectedIndex);
+        s.PlayIncludeSubfolders = PlaySubfoldersBox.IsChecked == true;
         s.PlaySeconds   = ParseOr(PlaySecondsBox.Text, 1, 3600, 10);
         s.PlayEndAction = Math.Max(0, PlayEndBox.SelectedIndex);
         s.PlayAskFirst  = PlayAskBox.IsChecked == true;
@@ -157,6 +160,7 @@ public partial class MainWindow
         int mode = PlayModeBox.SelectedIndex;
         bool continuous = mode != ModeSingle;
         PlaySecondsBox.IsEnabled = mode is ModeSlideShow or ModeDemo or ModeIntro or ModeRandom;   // Repeat has no time
+        PlaySubfoldersBox.Visibility = mode == ModeRandom ? Visibility.Visible : Visibility.Collapsed;   // only Random order takes the subfolders (so far), so the check box shows only then
         PlayEndBox.IsEnabled     = continuous;
         PlayAskBox.IsEnabled     = continuous;
         PlayTimeoutBox.IsEnabled = continuous && PlayAskBox.IsChecked == true;
@@ -200,6 +204,11 @@ public partial class MainWindow
         bool slideshow = AppSettingsStore.Current.PlayMode != ModeSingle;   // Slide Show, Repeat, Demo Play, Intro Play and Random Order go on by themselves
         bool anyMedia = items.Any(MediaPlayerLauncher.IsMedia);
         bool random = AppSettingsStore.Current.PlayMode == ModeRandom;
+        if (random && UseSubfolders())
+        {
+            _ = StartRandomTreeAsync(first: null);
+            return;
+        }
         if (random)
         {
             items = Shuffled(items);   // Play scrambles all the files and plays them from the top
@@ -246,6 +255,11 @@ public partial class MainWindow
         var items = PlaylistInList();
         int start = items.FindIndex(p => string.Equals(p, item.FullPath, StringComparison.OrdinalIgnoreCase));
         if (start < 0) return false;
+        if (AppSettingsStore.Current.PlayMode == ModeRandom && UseSubfolders())
+        {
+            _ = StartRandomTreeAsync(first: item.FullPath);   // the file chosen plays first, the others come from the folder and its subfolders
+            return true;
+        }
         if (AppSettingsStore.Current.PlayMode == ModeRandom)   // the file chosen plays first, the others follow in random order
         {
             items = Shuffled(items, first: item.FullPath);
@@ -268,6 +282,59 @@ public partial class MainWindow
                                                     s.PlayAskFirst, Math.Clamp(s.PlayTimeout, 0, 600));
         viewer.ShowDialog();
         AfterViewer(viewer);
+    }
+
+    // ── Random order with subfolders ──────────────────────────────────────────
+
+    private bool _treeRun;           // the run in progress plays files of a folder and its subfolders (Random order, Include subfolders)
+    private string? _treeRoot;       // the folder it started in
+    private bool _treeScanning;      // the folders are being listed: another Play waits
+
+    /// <summary>Random order with Include subfolders on, and a folder on the disk shown (not a packed file, a playlist, a search or This PC).</summary>
+    private bool UseSubfolders()
+    {
+        var path = VM.ActiveTab.CurrentPath;
+        return AppSettingsStore.Current.PlayIncludeSubfolders && !_treeScanning && !VM.InPlaylist && !VM.InSearch
+               && !string.IsNullOrEmpty(path) && Directory.Exists(path);
+    }
+
+    /// <summary>The files of the folder and all its subfolders in a random order, on a background thread; null if there is nothing to play.</summary>
+    private async Task<List<string>?> RandomTreeOrderAsync(string root, string? first, string? notFirst)
+    {
+        bool folderFirst = AppSettingsStore.Current.PlayRandomPick == 1;
+        _treeScanning = true;
+        var previousCursor = Mouse.OverrideCursor;
+        Mouse.OverrideCursor = Cursors.Wait;
+        try
+        {
+            var result = await Task.Run(() => RandomTree.Build(root, name => ThumbnailLoader.IsImage(name) || MediaPlayerLauncher.IsMedia(name),
+                                                               folderFirst, first, notFirst, CancellationToken.None));
+            if (result.Capped)
+                VM.ActiveTab.StatusText = $"Random order: only the first {RandomTree.MaxFiles:N0} files found were taken.";
+            return result.Order.Count == 0 ? null : result.Order;
+        }
+        finally
+        {
+            Mouse.OverrideCursor = previousCursor;
+            _treeScanning = false;
+        }
+    }
+
+    /// <summary>Plays the folder shown and its subfolders in random order, from <paramref name="first"/> if the user chose a file.</summary>
+    private async Task StartRandomTreeAsync(string? first)
+    {
+        var root = VM.ActiveTab.CurrentPath;
+        if (string.IsNullOrEmpty(root)) return;
+        var items = await RandomTreeOrderAsync(root, first, notFirst: null);
+        if (items == null)
+        {
+            MessageBox.Show(this, "There are no pictures, music or video files in this folder or its subfolders to play.", AppInfo.Name, MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        _treeRun = true;
+        _treeRoot = root;
+        try { await RunPlaylistAsync(items, 0); }
+        finally { _treeRun = false; _treeRoot = null; }
     }
 
     // ── The playlist: the explorer decides everything ─────────────────────────
@@ -306,7 +373,7 @@ public partial class MainWindow
 
     private async Task RunPlaylistAsync(List<string> items, int index)
     {
-        _runInPlaylist = VM.InPlaylist;
+        _runInPlaylist = VM.InPlaylist || _treeRun;   // an M3U playlist or a random run over subfolders has no next folder at its end
         SetPlayButton(true, false);
         _resumeAllowed = true;
         bool shuffled = AppSettingsStore.Current.PlayMode == ModeRandom;   // the caller has scrambled the list already
@@ -326,7 +393,9 @@ public partial class MainWindow
                     var again = await EndOfPlaylistAsync(items);
                     if (again == null) break;
                     // Random Order: a new round (the folder again, or the next folder) is in a new random order, and does not start with the file that ended the last one.
-                    if (AppSettingsStore.Current.PlayMode == ModeRandom) again = Shuffled(again, notFirst: items.Count > 0 ? items[^1] : null);
+                    if (_treeRun && _treeRoot != null)
+                        again = await RandomTreeOrderAsync(_treeRoot, first: null, notFirst: items.Count > 0 ? items[^1] : null) ?? again;   // the folders are listed again
+                    else if (AppSettingsStore.Current.PlayMode == ModeRandom) again = Shuffled(again, notFirst: items.Count > 0 ? items[^1] : null);
                     items = again;
                     index = 0;
                     if (items.Count == 0) break;
@@ -343,6 +412,8 @@ public partial class MainWindow
                     var viewer = CreateViewer(items.GetRange(index, end - index + 1), path, owner: this);
                     var s = AppSettingsStore.Current;
                     // The viewer closes by itself at the end of the run (end action Close, no question); the playlist goes on from here.
+                    viewer.KeepList = true;
+                    viewer.CanShowInFolder = _treeRun;   // Random order with Include subfolders: the picture may be in any folder below
                     viewer.Slideshow = new SlideshowOptions(Math.Clamp(s.PlaySeconds, 1, 3600), EndOfListAction.Close, false, 0);
                     viewer.ShowDialog();
                     AfterViewer(viewer);
@@ -356,7 +427,8 @@ public partial class MainWindow
                 if (outcome == MediaOutcome.Jump)
                 {
                     int jump = items.FindIndex(p => string.Equals(p, _jumpTo, StringComparison.OrdinalIgnoreCase));
-                    if (jump < 0) { items = PlaylistInList(); if (AppSettingsStore.Current.PlayMode == ModeRandom) items = Shuffled(items, first: _jumpTo); jump = items.FindIndex(p => string.Equals(p, _jumpTo, StringComparison.OrdinalIgnoreCase)); }
+                    if (jump < 0 && _treeRun && _jumpTo != null) { items.Insert(index, _jumpTo); jump = index; }   // a file of the folder, played next
+                    else if (jump < 0) { items = PlaylistInList(); if (AppSettingsStore.Current.PlayMode == ModeRandom) items = Shuffled(items, first: _jumpTo); jump = items.FindIndex(p => string.Equals(p, _jumpTo, StringComparison.OrdinalIgnoreCase)); }
                     index = Math.Max(0, jump);
                     _resumeAllowed = true;
                     continue;
@@ -473,7 +545,7 @@ public partial class MainWindow
         {
             if (s.PlayAskFirst)
             {
-                var ask = new ChoiceDialog("This is the last file in the playlist.", new[] { "Start from beginning", "Close" },
+                var ask = new ChoiceDialog(_treeRun ? "All the files have been played." : "This is the last file in the playlist.", new[] { "Start from beginning", "Close" },
                                            defaultIndex: action == EndOfListAction.StartOver ? 0 : 1, cancelIndex: 1)
                 {
                     Owner = this,

@@ -137,6 +137,7 @@ public partial class SettingsWindow : Window
         DisableDragDropBox.IsChecked       = current.DisableInternalDragDrop;
         TabSuggestsFoldersBox.IsChecked    = current.TabSuggestsFolders;
         ScrollToNewFilesBox.IsChecked      = current.ScrollToNewFiles;
+        (current.PlayRandomPick == 1 ? PickFolderFirstBox : PickEqualBox).IsChecked = true;
         ShowFileButtonsBox.IsChecked       = current.ShowFileButtons;
         PreloadPlayerBox.IsChecked         = current.PreloadMediaPlayer;
         ViewerTransitionBox.SelectedIndex  = Math.Clamp(current.ViewerTransition, 0, 6);
@@ -444,6 +445,7 @@ public partial class SettingsWindow : Window
         settings.DisableInternalDragDrop = DisableDragDropBox.IsChecked == true;
         settings.TabSuggestsFolders = TabSuggestsFoldersBox.IsChecked == true;
         settings.ScrollToNewFiles = ScrollToNewFilesBox.IsChecked == true;
+        settings.PlayRandomPick   = PickFolderFirstBox.IsChecked == true ? 1 : 0;
         settings.ShowFileButtons = ShowFileButtonsBox.IsChecked == true;
         settings.PreloadMediaPlayer      = PreloadPlayerBox.IsChecked == true;
         settings.ViewerTransition        = Math.Max(0, ViewerTransitionBox.SelectedIndex);

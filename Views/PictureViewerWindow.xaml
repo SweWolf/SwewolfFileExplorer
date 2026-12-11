@@ -64,6 +64,8 @@
                 <Separator/>
                 <MenuItem Header="Picture viewer settings" Click="MenuViewerSettings_Click" ToolTip="Open the settings window on the Picture viewer tab"/>
                 <Separator/>
+                <MenuItem x:Name="ShowInFolderMenuItem" Header="Close and open folder in new tab" Click="MenuShowInFolder_Click"
+                          ToolTip="Close the viewer and open the folder of this picture in a new tab, with the picture selected"/>
                 <MenuItem Header="Close" InputGestureText="Esc" Click="MenuClose_Click"/>
             </ContextMenu>
         </Grid.ContextMenu>

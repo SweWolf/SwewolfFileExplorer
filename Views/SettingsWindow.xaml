@@ -108,6 +108,16 @@
             <CheckBox x:Name="TabSuggestsFoldersBox" Content="Use the tab key in the address bar to suggest folders"
                       ToolTip="On: type the first letters of a folder name and press Tab to get the first folder that starts with them; press Tab again for the next one (Shift+Tab goes back), as in the Command Prompt. Only folders are suggested. Press Enter to go to the folder.&#10;Off: Tab moves to the next control, as everywhere in Windows."/>
         </GroupBox>
+        <GroupBox Header="Play" Padding="8" Margin="0,8,0,0"
+                  ToolTip="How Random order picks the next file when Include subfolders is checked on the Play bar">
+            <StackPanel>
+                <TextBlock Text="Random order with subfolders picks:" Margin="0,0,0,4"/>
+                <RadioButton x:Name="PickEqualBox" Content="Every file equally likely" GroupName="RandomPick"
+                             ToolTip="A plain shuffle of all the files. A folder with many files comes up more often than a folder with few."/>
+                <RadioButton x:Name="PickFolderFirstBox" Content="A folder first, then a file in it" GroupName="RandomPick" Margin="0,4,0,0"
+                             ToolTip="A random folder is picked, then a random file in that folder. A file in a folder with few files is more likely to come up than one in a folder with many."/>
+            </StackPanel>
+        </GroupBox>
         <GroupBox Header="File list" Padding="8" Margin="0,8,0,0">
             <CheckBox x:Name="ScrollToNewFilesBox" Content="Auto scroll the list to show new files"
                       ToolTip="On: when another program makes a file in the folder shown, the list scrolls to show it, but never so far that a selected file leaves the screen. Nothing scrolls if nothing is selected or if you have scrolled away from the selection.&#10;Off: the list stays where it is."/>
