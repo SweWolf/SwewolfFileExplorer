@@ -1762,10 +1762,17 @@ public partial class MainWindow : Window
     private void MenuCreateShortcut_Click(object sender, RoutedEventArgs e) =>
         new CreateShortcutWindow { Owner = this }.ShowDialog();
 
-    private void MenuSettings_Click(object sender, RoutedEventArgs e)
+    private void MenuSettings_Click(object sender, RoutedEventArgs e) => OpenSettings(showPlay: false);
+
+    /// <summary>Right-click on Include subfolders > Settings: the settings window opens at the Play group (how Random order picks a file).</summary>
+    private void PlaySubfoldersSettings_Click(object sender, RoutedEventArgs e) => OpenSettings(showPlay: true);
+
+    private void OpenSettings(bool showPlay)
     {
+        var window = new SettingsWindow { Owner = this };
+        if (showPlay) window.ShowPlayGroup();
         // The list of hidden extensions may have changed: read the folder again.
-        if (new SettingsWindow { Owner = this }.ShowDialog() == true)
+        if (window.ShowDialog() == true)
         {
             VM.RefreshCommand.Execute(null);
             UpdateFileButtons();

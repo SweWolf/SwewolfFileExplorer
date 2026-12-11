@@ -108,7 +108,7 @@
             <CheckBox x:Name="TabSuggestsFoldersBox" Content="Use the tab key in the address bar to suggest folders"
                       ToolTip="On: type the first letters of a folder name and press Tab to get the first folder that starts with them; press Tab again for the next one (Shift+Tab goes back), as in the Command Prompt. Only folders are suggested. Press Enter to go to the folder.&#10;Off: Tab moves to the next control, as everywhere in Windows."/>
         </GroupBox>
-        <GroupBox Header="Play" Padding="8" Margin="0,8,0,0"
+        <GroupBox x:Name="PlayGroup" Header="Play" Padding="8" Margin="0,8,0,0"
                   ToolTip="How Random order picks the next file when Include subfolders is checked on the Play bar">
             <StackPanel>
                 <TextBlock Text="Random order with subfolders picks:" Margin="0,0,0,4"/>

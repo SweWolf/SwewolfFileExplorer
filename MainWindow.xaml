@@ -1804,7 +1804,7 @@
                             </Button.Template>
                             <TextBlock Text="&#x2715;" FontSize="11" FontFamily="Segoe UI"/>
                         </Button>
-                        <Button x:Name="ShowPlayerButton" DockPanel.Dock="Right" Click="ShowPlayer_Click" Content="Show Media Player" FontSize="12" Padding="12,2" Margin="8,2,0,2"
+                        <Button x:Name="ShowPlayerButton" DockPanel.Dock="Right" Visibility="Collapsed" Click="ShowPlayer_Click" Content="Show Media Player" FontSize="12" Padding="12,2" Margin="8,2,0,2"
                                 ToolTip="Bring SweWolf Media Player to the front (and back from the taskbar if it was minimized)"/>
                         <WrapPanel Orientation="Horizontal">
                             <Button x:Name="PlayButton" Click="PlayButton_Click" ToolTip="Play the pictures of the list from the selected one" Padding="12,2" Margin="0,2,4,2" MinWidth="76">
@@ -1839,14 +1839,21 @@
                             </ComboBox>
                             <CheckBox x:Name="PlaySubfoldersBox" Content="Include subfolders" FontSize="12" Margin="10,0,0,0" VerticalAlignment="Center"
                                       Checked="PlaySetting_Changed" Unchecked="PlaySetting_Changed"
-                                      ToolTip="Random order only: also play the files of all the subfolders of the folder shown, not just the files in the list. How a file is picked is chosen in Tools > Settings > General > Play."/>
+                                      ToolTip="Random order only: also play the files of all the subfolders of the folder shown, not just the files in the list.&#10;Right-click to choose how a file is picked.">
+                                <CheckBox.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Settings" Click="PlaySubfoldersSettings_Click"
+                                                  ToolTip="Open Tools &gt; Settings at how Random order picks a file"/>
+                                    </ContextMenu>
+                                </CheckBox.ContextMenu>
+                            </CheckBox>
 
-                            <TextBlock Text="Time per file (s)" FontSize="12" Margin="12,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="PlaySecondsLabel" Text="Time per file (s)" FontSize="12" Margin="12,0,6,0" VerticalAlignment="Center"/>
                             <TextBox x:Name="PlaySecondsBox" Width="80" MinWidth="80" FontSize="12" Margin="0,2,0,2" MaxLength="4" TextAlignment="Right"
                                      PreviewTextInput="PlayNumber_PreviewTextInput" LostFocus="PlayNumber_LostFocus"
                                      ToolTip="How many seconds each picture stays in a slide show, and how long each music or video file plays in Demo Play and Intro Play (10 if this is not a positive number)"/>
 
-                            <TextBlock Text="End of list action" FontSize="12" Margin="12,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="PlayEndLabel" Text="End of list action" FontSize="12" Margin="12,0,6,0" VerticalAlignment="Center"/>
                             <ComboBox x:Name="PlayEndBox" Width="160" FontSize="12" Margin="0,2,0,2" SelectionChanged="PlaySetting_Changed"
                                       ToolTip="What a slide show does after the last picture">
                                 <ComboBoxItem Content="Go to next folder"/>
@@ -1857,7 +1864,7 @@
                             <CheckBox x:Name="PlayAskBox" Content="Ask first" FontSize="12" Margin="10,0,0,0" VerticalAlignment="Center"
                                       Checked="PlaySetting_Changed" Unchecked="PlaySetting_Changed"
                                       ToolTip="Ask at the end of the list what to do. The action above is taken by itself when the time-out is over."/>
-                            <TextBlock Text="Time-out (s)" FontSize="12" Margin="10,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="PlayTimeoutLabel" Text="Time-out (s)" FontSize="12" Margin="10,0,6,0" VerticalAlignment="Center"/>
                             <TextBox x:Name="PlayTimeoutBox" Width="74" MinWidth="74" FontSize="12" Margin="0,2,0,2" MaxLength="3" TextAlignment="Right"
                                      PreviewTextInput="PlayNumber_PreviewTextInput" LostFocus="PlayNumber_LostFocus"
                                      ToolTip="Seconds before the question at the end of the list takes the action above by itself (0 = wait for the answer)"/>

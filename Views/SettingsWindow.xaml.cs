@@ -85,6 +85,13 @@ public partial class SettingsWindow : Window
             if (tab != PictureViewerTab) tab.IsEnabled = false;
     }
 
+    /// <summary>Opened from the Play bar (right-click on Include subfolders): the General tab is shown, scrolled to the Play group.</summary>
+    public void ShowPlayGroup()
+    {
+        SettingsTabs.SelectedIndex = 0;
+        Loaded += (_, _) => PlayGroup.BringIntoView();
+    }
+
     public SettingsWindow()
     {
         InitializeComponent();

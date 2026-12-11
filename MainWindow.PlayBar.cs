@@ -70,6 +70,10 @@ public partial class MainWindow
         PlayAskBox.IsChecked      = s.PlayAskFirst;
         PlayTimeoutBox.Text       = Math.Clamp(s.PlayTimeout, 0, 600).ToString();
         UpdatePlayControls();
+        var playerWatch = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        playerWatch.Tick += (_, _) => UpdateShowPlayerButton();
+        playerWatch.Start();
+        UpdateShowPlayerButton();
         PlayBar.SizeChanged += (_, e) => ApplyPlayBarSpace(PlayBar.Visibility == Visibility.Visible ? e.NewSize.Height : 0);
         _playBarReady = true;
     }
@@ -86,6 +90,7 @@ public partial class MainWindow
         PlayToggle.IsChecked = show;
         PlayBar.Visibility   = show ? Visibility.Visible : Visibility.Collapsed;
         PlayLineDivider.Visibility = PlayBar.Visibility;
+        if (show) UpdateShowPlayerButton();
         if (!show) ApplyPlayBarSpace(0);   // a collapsed element raises no size change
     }
 
@@ -154,16 +159,22 @@ public partial class MainWindow
         AppSettingsStore.Save(s);
     }
 
-    /// <summary>Single Play has no time per file and no end of the list: those controls are of no use then.</summary>
+    /// <summary>
+    /// Controls that a mode does not use are hidden, not greyed out (the bar is crowded). Single Play and Repeat have no time per file
+    /// and no end of the list (Repeat plays the same file again and again), so the time, the end action, Ask first and the time-out go.
+    /// </summary>
     private void UpdatePlayControls()
     {
         int mode = PlayModeBox.SelectedIndex;
-        bool continuous = mode != ModeSingle;
-        PlaySecondsBox.IsEnabled = mode is ModeSlideShow or ModeDemo or ModeIntro or ModeRandom;   // Repeat has no time
+        bool continuous = mode is not (ModeSingle or ModeRepeat);
+        Visibility Show(bool on) => on ? Visibility.Visible : Visibility.Collapsed;
+        PlaySecondsLabel.Visibility = PlaySecondsBox.Visibility = Show(continuous);
+        PlayEndLabel.Visibility     = PlayEndBox.Visibility     = Show(continuous);
+        PlayAskBox.Visibility       = Show(continuous);
         PlaySubfoldersBox.Visibility = mode == ModeRandom ? Visibility.Visible : Visibility.Collapsed;   // only Random order takes the subfolders (so far), so the check box shows only then
-        PlayEndBox.IsEnabled     = continuous;
-        PlayAskBox.IsEnabled     = continuous;
-        PlayTimeoutBox.IsEnabled = continuous && PlayAskBox.IsChecked == true;
+        var timeout = Show(continuous && PlayAskBox.IsChecked == true);   // only used when the end question is asked
+        PlayTimeoutLabel.Visibility = timeout;
+        PlayTimeoutBox.Visibility   = timeout;
     }
 
     // ── Play, Previous, Next ──────────────────────────────────────────────────
@@ -649,6 +660,24 @@ public partial class MainWindow
 
         try { FindPlayerProcess()?.CloseMainWindow(); }   // an older player without the pipe
         catch (Exception) { /* it was gone already */ }
+    }
+
+    /// <summary>Show Media Player is only there while SweWolf Media Player runs (it does nothing else): looked at every 2 seconds.</summary>
+    private void UpdateShowPlayerButton()
+    {
+        if (PlayBar.Visibility != Visibility.Visible) return;
+        bool running = _link != null && _link.Connected;
+        if (!running)
+        {
+            try
+            {
+                var found = System.Diagnostics.Process.GetProcessesByName("SwewolfMediaPlayer");
+                running = found.Length > 0;
+                foreach (var p in found) p.Dispose();
+            }
+            catch (Exception) { /* cannot look: the button stays as it is */ return; }
+        }
+        ShowPlayerButton.Visibility = running ? Visibility.Visible : Visibility.Collapsed;
     }
 
     /// <summary>Show Media Player: brings the player to the front; a minimized window comes back as it was before (maximized stays maximized).</summary>

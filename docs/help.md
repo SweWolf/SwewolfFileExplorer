@@ -915,10 +915,10 @@ gets the keys itself).
 
 - **Previous**, **Play** (it becomes **Pause** while something plays) and **Next**.
 - **Play mode:** Continuous play (also called Slide Show), Single play, Repeat, Demo play, Intro play or Random order.
-- **Include subfolders:** shown only when the play mode is Random order. The files of all the subfolders of the folder shown are played too, each once, until all are done. Under **Tools > Settings > General > Play** you choose how the next file is picked: every file equally likely (a folder with many files comes up more often), or a folder first and then a file in it (a file in a small folder is more likely).
+- **Include subfolders:** shown only when the play mode is Random order. The files of all the subfolders of the folder shown are played too, each once, until all are done. Right-click the check box and choose **Settings** (or go to **Tools > Settings > General > Play**) to choose how the next file is picked: a folder first and then a file in it (the default; a file in a small folder is more likely), or every file equally likely (a folder with many files comes up more often).
 - **Time per file (s)**, **End of list action** (Go to next folder, Start from beginning or Close),
-  **Ask first** and **Time-out (s)**.
-- **Stop** (the square button) closes SweWolf Media Player and ends the list. **Show Media Player**, at the right, brings the player
+  **Ask first** and **Time-out (s)** (shown only when **Ask first** is checked). These four are hidden in **Single play** and **Repeat**, which have no time per file and no end of the list.
+- **Stop** (the square button) closes SweWolf Media Player and ends the list. **Show Media Player**, at the right (shown only while the player runs), brings the player
   to the front.
 
 Pictures are shown in the picture viewer. Music and videos play in SweWolf Media Player, which
