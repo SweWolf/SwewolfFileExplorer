@@ -121,6 +121,14 @@ public static class TerminalLauncher
             var info = new ProcessStartInfo(exe) { UseShellExecute = false };
             info.ArgumentList.Add("-d");
             info.ArgumentList.Add(folder);
+            if (HasWildcardChars(folder))
+            {
+                // Windows PowerShell (Terminal's usual profile) treats [ ] as wildcards in its start folder and falls back to System32.
+                info.ArgumentList.Add("powershell.exe");
+                info.ArgumentList.Add("-NoExit");
+                info.ArgumentList.Add("-Command");
+                info.ArgumentList.Add($"Set-Location -LiteralPath '{folder.Replace("'", "''")}'");
+            }
             Process.Start(info)?.Dispose();
             return;
         }
@@ -137,7 +145,7 @@ public static class TerminalLauncher
             case TerminalKind.WindowsTerminal:   // only as the administrator (the other way is above)
                 start.Arguments = path.Contains(' ') ? $"-d \"{path}\"" : $"-d {path}";   // a drive's root has no space, so it is never quoted (a closing \ would escape the quote)
                 break;
-            case TerminalKind.PowerShell when admin:
+            case TerminalKind.PowerShell when admin || HasWildcardChars(folder):
                 start.Arguments = $"-NoExit -Command Set-Location -LiteralPath '{folder.Replace("'", "''")}'";
                 break;
             case TerminalKind.CommandPrompt when admin:
@@ -147,6 +155,8 @@ public static class TerminalLauncher
 
         Process.Start(start)?.Dispose();
     }
+
+    private static bool HasWildcardChars(string s) => s.IndexOfAny(new[] { '[', ']' }) >= 0;
 
     /// <summary>The error number of "the user said no in the UAC question".</summary>
     public const int UserDeclined = 1223;
