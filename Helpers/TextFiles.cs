@@ -19,7 +19,7 @@ public static class TextFiles
         "toml", "css", "scss", "js", "ts", "jsx", "tsx", "cs", "vb", "py", "sql", "bat", "cmd", "ps1", "sh", "xaml", "csproj", "sln",
         "props", "targets", "config", "manifest", "srt", "vtt", "ass", "ssa", "sub", "reg", "inf", "nfo", "diz", "tex", "rst", "diff",
         "patch", "properties", "gitignore", "gitattributes", "editorconfig", "c", "h", "cpp", "hpp", "java", "kt", "go", "rs", "php",
-        "rb", "pl", "lua", "r", "swift", "vbs", "wsf", "url", "lnk.txt", "readme"
+        "rb", "pl", "lua", "r", "swift", "vbs", "wsf", "url", "lnk.txt", "readme", "xmp"
     };
 
     /// <summary>Is this a file whose first lines the preview pane shows as text (by extension; a file with no extension is looked into)?</summary>
