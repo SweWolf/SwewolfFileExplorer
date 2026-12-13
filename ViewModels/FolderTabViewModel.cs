@@ -3997,6 +3997,11 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
             }
             catch (Exception ex) when (!item.IsInArchive && FileTransfer.IsAccessDenied(ex))   // a folder's Directory.Move reports it as an IOException
             {
+                // A folder that is open in another program (Explorer, a terminal ...) is also refused with "access denied" by Windows, although
+                // the user may rename the parent's content: when the folder around it can be written to, it is probably in use, not protected.
+                // Not the administrator then (it would fail the same way) but the question below, Try again.
+                if (item.IsDirectory && await Task.Run(() => CanWriteTo(Path.GetDirectoryName(item.FullPath)!))) throw;
+
                 // A protected folder (Program Files ...): the same as for copy and delete, the elevated helper does it.
                 LogFiles.AppendWarning($"Rename of \"{item.FullPath}\" to \"{newName}\" failed: {ex.GetType().Name}: {ex.Message} (administrator permission is needed)");
                 if (!await RenameAsAdministratorAsync(item.FullPath, newPath)) return;
@@ -4037,11 +4042,12 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
         catch (Exception ex)
         {
             // Say who holds the file when it is in use (Windows' Restart Manager), and keep it in the log.
-            var holders = ex is IOException ? await FileLockInfo.WhoUsesAsync(item.FullPath, TimeSpan.FromSeconds(4)) : new List<string>();
+            bool busy = ex is IOException or UnauthorizedAccessException;
+            var holders = busy ? await FileLockInfo.WhoUsesAsync(item.FullPath, TimeSpan.FromSeconds(4)) : new List<string>();
             string who = holders.Count > 0 ? "\n\nIn use by: " + string.Join(", ", holders) : "";
             LogFiles.AppendError($"Rename failed: {item.FullPath} -> {newName}: {ex.GetType().Name}: {ex.Message}" +
                                  (holders.Count > 0 ? " In use by: " + string.Join(", ", holders) : ""));
-            if (ex is IOException && await Task.Run(() => FileLockInfo.IsLocked(item.FullPath)))
+            if (busy && IsBusyError(ex) && await Task.Run(() => FileLockInfo.IsLocked(item.FullPath) || item.IsDirectory))   // a folder open in another program is not always found by the lock check
             {
                 // Another program has it open: the user may be able to close it, so Try Again runs the whole rename once more.
                 var again = Ask(Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow, AppInfo.Name,
@@ -4054,6 +4060,10 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
+
+    /// <summary>"Another program is using it" (sharing violation or access denied), as opposed to a name that is taken, a path that is too long ...</summary>
+    private static bool IsBusyError(Exception ex) =>
+        ex is UnauthorizedAccessException || ((uint)ex.HResult >> 16) == 0x8007 && (ex.HResult & 0xFFFF) is 5 or 32 or 33;
 
     public void CreateNewFolder() => CreateNewFolderIn(_currentPath);
 
