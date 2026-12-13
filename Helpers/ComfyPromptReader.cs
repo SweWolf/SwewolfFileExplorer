@@ -17,6 +17,8 @@ namespace SwewolfFileExplorer.Helpers;
 ///               (File Info Viewer skips the compression flag), and the PNG chunk reader is part of this file.
 ///   2026-10-24  The result type is AiInfo (AiInfoReader.cs), shared with the Automatic1111 and Wan2GP readers; FromChunks and the
 ///               public PNG chunk reader let AiInfoReader read a file once.
+///   2026-12-12  The switch of a switch node may be a link to a Boolean node (Ideogram 4.6 workflow: "Magic prompt" on / off); the
+///               Ideogram46MagicPrompt node counts as an enhancer (its caption is made at run time, so the typed prompt is shown).
 ///   2026-11-09  A switch node (ComfySwitchNode) whose chosen branch holds the text or number itself, not a link, gives that value
 ///               (Qwen Image 2.1 workflow: Text Encode > Preview as Text > If/Else Switch with the prompt typed in on_false).
 ///               A Preview Any node ("source") is passed through when the caller looks for another input name (the Qwen node
@@ -250,7 +252,12 @@ public static class ComfyPromptReader
         // A Preview Any node only passes its input on ("source"), whatever input name the caller looks for
         if (inputs.TryGetProperty("source", out _) && !keys.Contains("source")) keys = [.. keys, "source"];
 
-        if (inputs.TryGetProperty("switch", out var on) && on.ValueKind is JsonValueKind.True or JsonValueKind.False)
+        if (inputs.TryGetProperty("switch", out var on) && on.ValueKind == JsonValueKind.Array
+            && depth < MaxDepth && TryFollow(root, on, out var switchNode) && TryInputs(switchNode, out var switchInputs)
+            && switchInputs.TryGetProperty("value", out var switchValue))
+            on = switchValue;   // the switch is a link to a Boolean node (Ideogram 4.6: Magic prompt on / off)
+
+        if (inputs.TryGetProperty("switch", out _) && on.ValueKind is JsonValueKind.True or JsonValueKind.False)
         {
             var branch = on.GetBoolean() ? "on_true" : "on_false";
             if (!inputs.TryGetProperty(branch, out var link)) return null;
@@ -264,7 +271,7 @@ public static class ComfyPromptReader
 
         var result = ResolveScalar(root, inputs, keys, depth, trace);
         if (result != null && trace != null && node.TryGetProperty("class_type", out var classType)
-            && classType.GetString() == "TextGenerate")
+            && classType.GetString() is "TextGenerate" or "Ideogram46MagicPrompt")
             trace.Enhanced = true;
         return result;
     }
