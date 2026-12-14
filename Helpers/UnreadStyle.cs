@@ -59,18 +59,38 @@ public sealed class UnreadStyle : INotifyPropertyChanged
     }
 
     /// <summary>Is the folder one of the listed ones, or below one of them?</summary>
-    public static bool IsInList(string folder, string? listText)
+    public static bool IsInList(string folder, string? listText) => ListedEntry(folder, listText) != null;
+
+    /// <summary>The entry of the list that covers the folder (the folder itself, or the nearest folder above it that is listed), else null.</summary>
+    public static string? ListedEntry(string folder, string? listText)
     {
         string full;
-        try { full = Path.GetFullPath(folder); } catch { return false; }
+        try { full = Path.GetFullPath(folder); } catch { return null; }
+        string? best = null;
         foreach (var entry in ParseFolders(listText))
         {
-            if (full.Equals(entry, StringComparison.OrdinalIgnoreCase)) return true;
             var prefix = entry.EndsWith('\\') ? entry : entry + "\\";
-            if (full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return true;
+            if ((full.Equals(entry, StringComparison.OrdinalIgnoreCase) || full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                && (best == null || entry.Length > best.Length)) best = entry;
         }
-        return false;
+        return best;
     }
+
+    /// <summary>Does the drive of this folder keep its tracking data locally (on the drive itself)? Then the font style is always on there.</summary>
+    public static bool IsOnLocalDataDrive(string folder) => OnLocalDataDrive(folder);
+
+    /// <summary>Puts the folder on the list (and saves the setting). Nothing happens when it is on the list already.</summary>
+    public static void AddFolder(string folder)
+    {
+        var s = AppSettingsStore.Current;
+        var list = ParseFolders(s.UnreadStyleFolders);
+        var full = ParseFolders(folder).FirstOrDefault();
+        if (full == null || list.Contains(full, StringComparer.OrdinalIgnoreCase)) return;
+        list.Add(full);
+        s.UnreadStyleFolders = string.Join("\n", list);
+        AppSettingsStore.Save(s);
+    }
+
 
     public void Refresh()
     {

@@ -994,7 +994,7 @@ Open **Tools > Settings**. The window has the tabs **General**, **Tracking data*
 - **Unread files** (Tracking data tab): how unread files look (bold, italic) and where. **Show unread files with a different font style** has
   three choices: **For all files**; **For configured folders and for volumes with locally stored tracking data** (the folders you list, with
   their subfolders, and every drive that keeps its tracking data on the drive itself); and **Only for volumes with locally stored tracking
-  data**. A drive that keeps its tracking data locally always shows unread files with the font style; to turn it off everywhere, uncheck both **Bold** and **Italic**.
+  data**. With the second choice, right-click the status line under the folder tree (for example **Status: unread**) and choose **Show unread files with a different font style for this folder** to add the folder you are in (and its subfolders) to the list. The menu is not there when the folder is covered already. To take a folder off the list, remove its line in the Settings window. A drive that keeps its tracking data locally always shows unread files with the font style; to turn it off everywhere, uncheck both **Bold** and **Italic**.
 - **Drag and drop:** turn off dropping files into the program.
 - **Hidden files** (Files tab): the extensions that count as hidden, extra extensions to hide inside archives, and the warning when
   all files are selected but hidden items are not.

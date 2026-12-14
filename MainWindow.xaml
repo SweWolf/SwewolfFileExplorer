@@ -671,7 +671,15 @@
                 <!-- Under the tree: has the current folder been read? (as in TeraTool) -->
                 <Border DockPanel.Dock="Bottom" Padding="10,6"
                         Background="{DynamicResource PaneBrush}"
-                        BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,1,0">
+                        BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,1,0"
+                        ContextMenuOpening="FolderStatus_ContextMenuOpening">
+                    <Border.ContextMenu>
+                        <ContextMenu x:Name="FolderStatusMenu">
+                            <MenuItem x:Name="FolderStatusUnreadStyleItem" Header="Show unread files with a different font style for this folder"
+                                      ToolTip="Unread files in this folder and its subfolders get the font style chosen in Tools > Settings > Tracking data (bold and/or italic). To take the folder off the list again, use the Settings window."
+                                      Click="FolderStatusUnreadStyle_Click"/>
+                        </ContextMenu>
+                    </Border.ContextMenu>
                     <StackPanel Orientation="Horizontal">
                         <!-- Only while the folder picture is hidden: brings it back. A small picture (frame, hill, sun) says what it is. -->
                         <Button Command="{Binding ShowFolderPictureCommand}" Focusable="False" Padding="3" Margin="0,0,8,0" VerticalAlignment="Center"
