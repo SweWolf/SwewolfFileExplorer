@@ -1571,6 +1571,25 @@ public partial class MainWindow : Window
             return;
         }
 
+        // Ctrl+H: show / hide the hidden items. With the folder tree in focus it is the hidden folders of the tree (the line under the tree),
+        // anywhere else the hidden files and folders of the list (the line under the list). It toggles: a second press hides them again.
+        if (e.Key == Key.H && Keyboard.Modifiers == ModifierKeys.Control
+            && Keyboard.FocusedElement is not (System.Windows.Controls.Primitives.TextBoxBase or System.Windows.Controls.PasswordBox))
+        {
+            e.Handled = true;
+            if (NavigationTree.IsKeyboardFocusWithin)
+            {
+                if (VM.HasTreeHiddenFolders) { VM.ToggleTreeHiddenCommand.Execute(null); TreeHiddenLink_Click(this, new RoutedEventArgs()); }
+                else FlashTitle("No hidden folders in this folder");
+            }
+            else if (VM.HasFolder)
+            {
+                if (VM.HasHiddenItems) { VM.ToggleHiddenCommand.Execute(null); ListHiddenLink_Click(this, new RoutedEventArgs()); }
+                else FlashTitle("No hidden items in this folder");
+            }
+            return;
+        }
+
         // Ctrl+Tab: the list would take it for moving the focus out of it.
         if (e.Key == Key.Tab && Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
         {
@@ -6287,7 +6306,7 @@ public partial class MainWindow : Window
         bool archive  = IsArchiveFileOnDisk(node.FullPath);
         bool playlist = PlaylistFile.IsPlaylist(node.FullPath) || archive;   // a file: the extension has its own box
         var dlg = new InputDialog(archive ? "Rename compressed file" : playlist ? "Rename playlist" : "Rename folder", "Enter new name:", node.Name,
-            name => FolderTabViewModel.CheckNewName(node.FullPath, name), keepExtension: playlist, extensionReadOnly: playlist, currentName: node.Name) { Owner = this };
+            name => FolderTabViewModel.CheckNewName(node.FullPath, name), caseButtons: !playlist, keepExtension: playlist, extensionReadOnly: playlist, currentName: node.Name) { Owner = this };
         if (dlg.ShowDialog() == true && !string.IsNullOrWhiteSpace(dlg.InputText))
             VM.RenameFolder(node.FullPath, dlg.InputText);
     }

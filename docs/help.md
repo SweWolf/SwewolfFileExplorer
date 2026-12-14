@@ -1084,6 +1084,7 @@ The program's own switch:- `--open-last-picture` (with a folder): the picture in
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous tab |
 | Ctrl+F | Filter bar |
 | Ctrl+Shift+F | Search |
+| Ctrl+H | Show or hide hidden items (the hidden folders when the folder tree has the focus, else the hidden files and folders of the list) |
 | Esc | Close the filter bar |
 | Ctrl+D | Add to Bookmarks |
 | Ctrl+Shift+O | Go to the Bookmarks |
