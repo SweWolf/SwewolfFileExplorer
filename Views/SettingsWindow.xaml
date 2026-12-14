@@ -97,13 +97,6 @@
                              ToolTip="The progress bar of a copy, move or delete has rounded corners"/>
             </StackPanel>
         </GroupBox>
-        <GroupBox Header="Unread files" Padding="8" Margin="0,8,0,0"
-                  ToolTip="How a file that has not been opened in this app yet looks in the file list">
-            <StackPanel Orientation="Horizontal">
-                <CheckBox x:Name="UnreadBoldBox"   Content="Bold"   Margin="0,0,16,0"/>
-                <CheckBox x:Name="UnreadItalicBox" Content="Italic"/>
-            </StackPanel>
-        </GroupBox>
         <GroupBox Header="Address bar" Padding="8" Margin="0,8,0,0">
             <CheckBox x:Name="TabSuggestsFoldersBox" Content="Use the tab key in the address bar to suggest folders"
                       ToolTip="On: type the first letters of a folder name and press Tab to get the first folder that starts with them; press Tab again for the next one (Shift+Tab goes back), as in the Command Prompt. Only folders are suggested. Press Enter to go to the folder.&#10;Off: Tab moves to the next control, as everywhere in Windows."/>
@@ -145,6 +138,43 @@
         <GroupBox Header="Updates" Padding="8" Margin="0,8,0,0">
             <CheckBox x:Name="CheckUpdatesBox" Content="Check for a new version at startup"
                       ToolTip="On: a few seconds after the program starts it asks GitHub whether a newer version has been released. If there is one, a link appears at the right end of the menu bar. Nothing is downloaded or installed, and nothing is sent except the request itself."/>
+        </GroupBox>
+                </StackPanel></ScrollViewer>
+            </TabItem>
+            <TabItem Header="Tracking data">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="8">
+        <GroupBox Header="Unread files" Padding="8" Margin="0,8,0,0"
+                  ToolTip="How a file that has not been opened in this app yet looks in the file list. Whether a file has been read is remembered in every folder, also where it is not shown.">
+            <StackPanel>
+                <TextBlock Text="Show unread files with a different font style:" Margin="0,0,0,4"/>
+                <ComboBox x:Name="UnreadStyleModeBox" HorizontalAlignment="Left" MinWidth="480" SelectionChanged="UnreadStyleModeBox_SelectionChanged"
+                          ToolTip="For all files: every folder.&#10;For configured folders and for volumes with locally stored tracking data: the folders in the list below, and every drive that keeps its tracking data on the drive itself.&#10;Only for volumes with locally stored tracking data: only those drives.">
+                    <ComboBoxItem Content="For all files"/>
+                    <ComboBoxItem Content="For configured folders and for volumes with locally stored tracking data"/>
+                    <ComboBoxItem Content="Only for volumes with locally stored tracking data"/>
+                </ComboBox>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <TextBlock Text="Font style:" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <CheckBox x:Name="UnreadBoldBox"   Content="Bold"   Margin="0,0,16,0"
+                              ToolTip="Unread files are shown in bold. With both Bold and Italic unchecked, unread files look like the others."/>
+                    <CheckBox x:Name="UnreadItalicBox" Content="Italic"
+                              ToolTip="Unread files are shown in italic. With both Bold and Italic unchecked, unread files look like the others."/>
+                </StackPanel>
+                <TextBlock x:Name="UnreadFoldersLabel" Text="Configured folders:" Margin="0,12,0,0"/>
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="UnreadFoldersBox" MinHeight="130" AcceptsReturn="True" TextWrapping="NoWrap"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+                             ToolTip="One full path per line, for example D:\Comics. A folder in the list includes its subfolders."/>
+                    <Button x:Name="UnreadFoldersAddButton" Grid.Column="1" Content="Add folder..." VerticalAlignment="Top" Padding="16,5" Margin="8,0,0,0"
+                            Click="UnreadFoldersAdd_Click"/>
+                </Grid>
+                <TextBlock x:Name="UnreadFoldersHint" Margin="0,8,0,0" TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left" Opacity="0.75"
+                           Text="The list is used only with the second choice. Drives that keep their tracking data on the drive itself always show unread files with the font style."/>
+            </StackPanel>
         </GroupBox>
                 </StackPanel></ScrollViewer>
             </TabItem>
@@ -220,11 +250,17 @@
             <StackPanel>
                 <TextBlock TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left"
                            Text="One folder per line. In the Search window the check box Exclude Folders from the Search leaves these out of a search, which can make a search on a big drive much faster."/>
-                <TextBox x:Name="SearchExcludedBox" Margin="0,8,0,0" MinHeight="150" AcceptsReturn="True" TextWrapping="NoWrap"
-                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
-                         ToolTip="A full path, for example C:\MyFolder (that folder and everything below it is skipped), or just a name, for example node_modules (every folder with that name, anywhere, is skipped)."/>
-                <Button x:Name="SearchExcludedAddButton" Content="Add folder..." HorizontalAlignment="Left" Padding="16,5" Margin="0,8,0,0"
-                        Click="SearchExcludedAdd_Click"/>
+                <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="SearchExcludedBox" MinHeight="150" AcceptsReturn="True" TextWrapping="NoWrap"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+                             ToolTip="A full path, for example C:\MyFolder (that folder and everything below it is skipped), or just a name, for example node_modules (every folder with that name, anywhere, is skipped)."/>
+                    <Button x:Name="SearchExcludedAddButton" Grid.Column="1" Content="Add folder..." VerticalAlignment="Top" Padding="16,5" Margin="8,0,0,0"
+                            Click="SearchExcludedAdd_Click"/>
+                </Grid>
                 <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left" Opacity="0.75"
                            Text="A line with a backslash is a full path. A line without one is a folder name, for example node_modules, __pycache__ or .git. The folder you search in is never skipped, only what lies below it."/>
             </StackPanel>

@@ -934,7 +934,8 @@ with the drive. Any other drive can be told to do the same (see
 [Where the Tracking Data Is Kept](#where-the-tracking-data-is-kept)).
 
 - **Read marks:** a file counts as read once you open it. Unread files are shown in bold (you can
-  choose bold, italic or both in the settings). A folder is **Unread**, **Partly read** or **Read**, and the
+  choose bold, italic or both, and in which folders, in **Tools > Settings > Tracking data**). Whether a file has been
+  read is remembered in every folder, also where unread files are not shown differently. A folder is **Unread**, **Partly read** or **Read**, and the
   status is shown under the tree. **Mark as read** and **Mark as unread** in the menus change it, also for whole folders.
 - **Jump to last opened file** goes to the file you opened last in a folder.
 - **The N and J buttons** *(new in version 1.2.0)* at the right end of the info line: **J** does the same as
@@ -985,12 +986,15 @@ Windows' own **More options** menu is not covered: Windows asks for itself there
 
 ## Settings
 
-Open **Tools > Settings**. The window has the tabs **General**, **Files**, **Menus**, **Search**, **Security**, **Picture viewer**, **Scrapers** and **Troubleshooting**, and a **Media Player** tab when the player is found. Among other things you can choose:
+Open **Tools > Settings**. The window has the tabs **General**, **Tracking data**, **Files**, **Menus**, **Search**, **Security**, **Picture viewer**, **Scrapers** and **Troubleshooting**, and a **Media Player** tab when the player is found. Among other things you can choose:
 
 - **Appearance, Style:** Light, Dark, System (follows Windows), Cyber Cyan or Custom. Custom is Light or Dark (**Based on**) with a **Text color** of your own; the backgrounds stay as they are, and a color that is hard to read on the background is made lighter or darker.
 - **Font:** the font of the file list and the folder tree (the size is set with Ctrl + mouse wheel).
 - **Progress bars:** **Square** or **Rounded**.
-- **Unread files:** how unread files look (bold, italic).
+- **Unread files** (Tracking data tab): how unread files look (bold, italic) and where. **Show unread files with a different font style** has
+  three choices: **For all files**; **For configured folders and for volumes with locally stored tracking data** (the folders you list, with
+  their subfolders, and every drive that keeps its tracking data on the drive itself); and **Only for volumes with locally stored tracking
+  data**. A drive that keeps its tracking data locally always shows unread files with the font style; to turn it off everywhere, uncheck both **Bold** and **Italic**.
 - **Drag and drop:** turn off dropping files into the program.
 - **Hidden files** (Files tab): the extensions that count as hidden, extra extensions to hide inside archives, and the warning when
   all files are selected but hidden items are not.

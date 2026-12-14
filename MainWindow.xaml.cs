@@ -1794,6 +1794,7 @@ public partial class MainWindow : Window
         if (window.ShowDialog() == true)
         {
             VM.RefreshCommand.Execute(null);
+            VM.UnreadStyleRuleChanged();    // so may the folders where unread files get their own font
             UpdateFileButtons();
             VM.FontFamilyChanged();       // the font of the list and the tree may have changed
             VM.ExtensionSettingChanged();   // "Hide extensions for known file types" may have changed: every tab and the button follow

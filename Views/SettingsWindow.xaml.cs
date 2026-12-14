@@ -127,6 +127,8 @@ public partial class SettingsWindow : Window
         Loaded += (_, _) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, FillFontList);
         UnreadBoldBox.IsChecked   = current.UnreadBold;
         UnreadItalicBox.IsChecked = current.UnreadItalic;
+        UnreadFoldersBox.Text     = current.UnreadStyleFolders.Replace("\n", Environment.NewLine);
+        UnreadStyleModeBox.SelectedIndex = Math.Clamp(current.UnreadStyleMode, 0, 2);   // also shows or greys the list
         HiddenExtensionsBox.Text  = current.HiddenExtensions;
         HiddenExtensionsInArchivesBox.Text = current.HiddenExtensionsInArchives;
         HideShellExtensionsBox.IsChecked   = current.HideShellExtensions;
@@ -300,6 +302,25 @@ public partial class SettingsWindow : Window
     private void CoverSourceUp_Click(object sender, RoutedEventArgs e) => MoveCoverSource(-1);
     private void CoverSourceDown_Click(object sender, RoutedEventArgs e) => MoveCoverSource(1);
 
+    /// <summary>The list of folders is used only with the second choice: the box is greyed otherwise (its text is kept).</summary>
+    private void UnreadStyleModeBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        bool listUsed = UnreadStyleModeBox.SelectedIndex == UnreadStyle.ModeConfigured;
+        UnreadFoldersBox.IsEnabled = listUsed;
+        UnreadFoldersAddButton.IsEnabled = listUsed;
+        UnreadFoldersLabel.Opacity = listUsed ? 1 : 0.5;
+    }
+
+    /// <summary>Add folder...: the folder picker; the chosen folder goes on a new line of the list.</summary>
+    private void UnreadFoldersAdd_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = "Choose a folder where unread files get a different font style" };
+        if (dlg.ShowDialog(this) != true) return;
+        var text = UnreadFoldersBox.Text.TrimEnd();
+        UnreadFoldersBox.Text = (text.Length > 0 ? text + Environment.NewLine : "") + dlg.FolderName;
+        UnreadFoldersBox.CaretIndex = UnreadFoldersBox.Text.Length;
+    }
+
     /// <summary>Add Folder...: the folder picker; the chosen folder goes on a new line of the exclude list.</summary>
     private void SearchExcludedAdd_Click(object sender, RoutedEventArgs e)
     {
@@ -435,6 +456,8 @@ public partial class SettingsWindow : Window
         settings.FontFamily = (FontBox.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Tag as string ?? "";
         settings.UnreadBold   = UnreadBoldBox.IsChecked == true;
         settings.UnreadItalic = UnreadItalicBox.IsChecked == true;
+        settings.UnreadStyleMode    = Math.Max(0, UnreadStyleModeBox.SelectedIndex);
+        settings.UnreadStyleFolders = string.Join("\n", UnreadStyle.ParseFolders(UnreadFoldersBox.Text));   // tidied: full paths only, no quotes, no doubles
         settings.HiddenExtensions = string.Join(";", HiddenItems.Parse(HiddenExtensionsBox.Text));   // tidied: no dots or blanks
         settings.HiddenExtensionsInArchives = string.Join(";", HiddenItems.Parse(HiddenExtensionsInArchivesBox.Text));
         settings.HideShellExtensions = HideShellExtensionsBox.IsChecked == true;

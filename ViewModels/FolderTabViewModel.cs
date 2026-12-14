@@ -3172,6 +3172,7 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
 
     private void ApplyReadState(FolderInfo info)
     {
+        ApplyUnreadStyleRule();
         foreach (var item in CurrentItems)
             if (!item.IsDirectory && !ArchiveSupport.IsTreeArchiveName(item.Name))
                 item.SetUnread(!item.IsHidden && !info.ReadNames.Contains(item.Name));
@@ -3183,6 +3184,23 @@ public partial class FolderTabViewModel : INotifyPropertyChanged
             FolderState.Read       => "Status: read",
             _                      => "",
         };
+    }
+
+    /// <summary>
+    /// Tells every item whether its folder shows unread files in the unread font (Settings > Tracking data). Only the look: the read state is
+    /// untouched. Asks per folder, not per item (a search result list or a playlist holds files from several folders).
+    /// Also called when the setting, or where a drive keeps its tracking data, changed.
+    /// </summary>
+    public void ApplyUnreadStyleRule()
+    {
+        var byFolder = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+        foreach (var item in CurrentItems)
+        {
+            if (item.IsDirectory) continue;
+            var folder = Path.GetDirectoryName(item.FullPath) ?? "";
+            if (!byFolder.TryGetValue(folder, out var allowed)) byFolder[folder] = allowed = UnreadStyle.AppliesTo(folder);
+            item.SetStyleAllowed(allowed);
+        }
     }
 
     /// <summary>The library says the state of a folder changed (a file was marked, a tree was marked): update if it is the one shown.</summary>

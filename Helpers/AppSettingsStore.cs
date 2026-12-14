@@ -93,6 +93,16 @@ public class AppSettings
     public bool UnreadBold { get; set; } = true;
     public bool UnreadItalic { get; set; }
 
+    /// <summary>
+    /// In which folders unread files get that font (Settings > Tracking data): 0 all folders (the default, as before),
+    /// 1 the folders of <see cref="UnreadStyleFolders"/> and the drives that keep their tracking data locally,
+    /// 2 only the drives that keep their tracking data locally. Read marks are kept in every case.
+    /// </summary>
+    public int UnreadStyleMode { get; set; }
+
+    /// <summary>The folders of mode 1, one full path per line; a folder on the list includes its subfolders.</summary>
+    public string UnreadStyleFolders { get; set; } = "";
+
     /// <summary>Files with these extensions count as hidden (shown only with "click to show"), like the hidden attribute does.</summary>
     public string HiddenExtensions { get; set; } = HiddenItems.DefaultExtensions;
 

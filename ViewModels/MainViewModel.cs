@@ -667,6 +667,12 @@ public class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    /// <summary>Settings > Tracking data changed (or a drive now keeps its data elsewhere): every tab works out again which folders show unread files in the unread font.</summary>
+    public void UnreadStyleRuleChanged()
+    {
+        foreach (var tab in Tabs) tab.ApplyUnreadStyleRule();
+    }
+
     /// <summary>The names the lists show are worked out again in every tab (also after Settings changed the setting), and the button follows.</summary>
     public void ExtensionSettingChanged()
     {

@@ -1082,7 +1082,7 @@
                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                         <Setter Property="VerticalContentAlignment"   Value="Top"/>
                         <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsUnread}" Value="True">
+                            <DataTrigger Binding="{Binding UnreadStyled}" Value="True">
                                 <Setter Property="FontWeight" Value="{Binding Weight, Source={x:Static helpers:UnreadStyle.Instance}}"/>
                                 <Setter Property="FontStyle"  Value="{Binding Style,  Source={x:Static helpers:UnreadStyle.Instance}}"/>
                             </DataTrigger>
@@ -1131,8 +1131,8 @@
                         <Setter Property="Padding"   Value="4,1"/>
                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>   <!-- a cell fills its column: the Size column is right-aligned -->
                         <Style.Triggers>
-                            <!-- A file that was never opened in the app: bold and/or italic, as chosen in Settings -->
-                            <DataTrigger Binding="{Binding IsUnread}" Value="True">
+                            <!-- A file that was never opened in the app: bold and/or italic, as chosen in Settings, in the folders Settings > Tracking data says -->
+                            <DataTrigger Binding="{Binding UnreadStyled}" Value="True">
                                 <Setter Property="FontWeight" Value="{Binding Weight, Source={x:Static helpers:UnreadStyle.Instance}}"/>
                                 <Setter Property="FontStyle"  Value="{Binding Style,  Source={x:Static helpers:UnreadStyle.Instance}}"/>
                             </DataTrigger>

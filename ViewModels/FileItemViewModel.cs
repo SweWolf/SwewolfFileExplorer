@@ -178,7 +178,24 @@ public class FileItemViewModel : INotifyPropertyChanged
         if (IsUnread == value) return;
         IsUnread = value;
         OnPropertyChanged(nameof(IsUnread));
+        OnPropertyChanged(nameof(UnreadStyled));
     }
+
+    private bool _styleAllowed = true;
+
+    /// <summary>
+    /// The folder of the item is one where unread files get their own font (Settings > Tracking data). Only the look depends on it:
+    /// <see cref="IsUnread"/> is the same either way, so the read marks are kept whatever the setting says.
+    /// </summary>
+    public void SetStyleAllowed(bool value)
+    {
+        if (_styleAllowed == value) return;
+        _styleAllowed = value;
+        OnPropertyChanged(nameof(UnreadStyled));
+    }
+
+    /// <summary>The list draws the item in the unread font (bold and/or italic): it is unread and its folder is one that shows it.</summary>
+    public bool UnreadStyled => IsUnread && _styleAllowed;
 
     /// <summary>The item is inside an archive: it is not on the disk, so its icon and type come from its name.</summary>
     public bool IsInArchive { get; set; }
