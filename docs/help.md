@@ -936,7 +936,7 @@ with the drive. Any other drive can be told to do the same (see
 - **Read marks:** a file counts as read once you open it. Unread files are shown in bold (you can
   choose bold, italic or both, and in which folders, in **Tools > Settings > Tracking data**). Whether a file has been
   read is remembered in every folder, also where unread files are not shown differently. A folder is **Unread**, **Partly read** or **Read**, and the
-  status is shown under the tree. **Mark as read** and **Mark as unread** in the menus change it, also for whole folders.
+  status is shown under the tree. **Mark as read** and **Mark as unread** in the menus change it, also for whole folders. The status under the tree has the same two items in its own right-click menu.
 - **Jump to last opened file** goes to the file you opened last in a folder.
 - **The N and J buttons** *(new in version 1.2.0)* at the right end of the info line: **J** does the same as
   **Jump to last opened file**, and **N** goes to the next new file, the unread file created right after the newest
@@ -994,7 +994,7 @@ Open **Tools > Settings**. The window has the tabs **General**, **Tracking data*
 - **Unread files** (Tracking data tab): how unread files look (bold, italic) and where. **Show unread files with a different font style** has
   three choices: **For all files**; **For configured folders and for volumes with locally stored tracking data** (the folders you list, with
   their subfolders, and every drive that keeps its tracking data on the drive itself); and **Only for volumes with locally stored tracking
-  data**. With the second choice, right-click the status line under the folder tree (for example **Status: unread**) and choose **Show unread files with a different font style for this folder** to add the folder you are in (and its subfolders) to the list. The menu is not there when the folder is covered already. To take a folder off the list, remove its line in the Settings window. A drive that keeps its tracking data locally always shows unread files with the font style; to turn it off everywhere, uncheck both **Bold** and **Italic**.
+  data**. With the second choice, right-click the status line under the folder tree (for example **Status: unread**) and choose **Show unread files with a different font style for this folder** to add the folder you are in (and its subfolders) to the list. The same menu has **Mark as read** and **Mark as unread** for the folder you are in (and its subfolders). The font style item is not there when the folder is covered already. To take a folder off the list, remove its line in the Settings window. A drive that keeps its tracking data locally always shows unread files with the font style; to turn it off everywhere, uncheck both **Bold** and **Italic**.
 - **Drag and drop:** turn off dropping files into the program.
 - **Hidden files** (Files tab): the extensions that count as hidden, extra extensions to hide inside archives, and the warning when
   all files are selected but hidden items are not.

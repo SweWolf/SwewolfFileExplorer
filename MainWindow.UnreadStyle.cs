@@ -21,12 +21,33 @@ public partial class MainWindow
 
     private void FolderStatus_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
-        // No menu unless the setting is "configured folders", a real folder is shown and nothing covers it yet.
-        if (AppSettingsStore.Current.UnreadStyleMode != UnreadStyle.ModeConfigured
-            || UnreadStyleFolder() is not { } folder
-            || UnreadStyle.IsOnLocalDataDrive(folder)
-            || UnreadStyle.IsInList(folder, AppSettingsStore.Current.UnreadStyleFolders))
-            e.Handled = true;
+        // No menu when no real folder is shown. Mark as read / unread hide when they would change nothing (as in the tree's menu);
+        // the font style item only shows with the setting "configured folders" and while nothing covers the folder yet.
+        if (UnreadStyleFolder() is not { } folder) { e.Handled = true; return; }
+
+        var status = VM.FolderStatusText;
+        var markRead = status != "Status: read";
+        var markUnread = status != "Status: unread";
+        var style = AppSettingsStore.Current.UnreadStyleMode == UnreadStyle.ModeConfigured
+                    && !UnreadStyle.IsOnLocalDataDrive(folder)
+                    && !UnreadStyle.IsInList(folder, AppSettingsStore.Current.UnreadStyleFolders);
+
+        FolderStatusMarkReadItem.Visibility = markRead ? Visibility.Visible : Visibility.Collapsed;
+        FolderStatusMarkUnreadItem.Visibility = markUnread ? Visibility.Visible : Visibility.Collapsed;
+        FolderStatusUnreadStyleItem.Visibility = style ? Visibility.Visible : Visibility.Collapsed;
+        FolderStatusSeparator.Visibility = style && (markRead || markUnread) ? Visibility.Visible : Visibility.Collapsed;
+
+        if (!markRead && !markUnread && !style) e.Handled = true;   // nothing to offer
+    }
+
+    private void FolderStatusMarkRead_Click(object sender, RoutedEventArgs e)
+    {
+        if (UnreadStyleFolder() is { } folder) VM.MarkFolderTree(folder, read: true);
+    }
+
+    private void FolderStatusMarkUnread_Click(object sender, RoutedEventArgs e)
+    {
+        if (UnreadStyleFolder() is { } folder) VM.MarkFolderTree(folder, read: false);
     }
 
     private void FolderStatusUnreadStyle_Click(object sender, RoutedEventArgs e)
