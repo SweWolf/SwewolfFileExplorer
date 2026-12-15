@@ -189,8 +189,8 @@ what it reads in memory only, and you can start typing at once.
   finds either. A word without a star is looked for anywhere in the name; `lisa*` finds names that
   start with it, `*lisa` names that end with it, and `?` is any one letter. **Approximate matching**
   ignores capitals, accents and punctuation, also with a star (`lisato*` finds "Lisa Tonn").
-- **Name / Tags** *(new in version 1.4.0)*: the box next to the text box chooses whether you search by the name of a folder or by
-  its tags (the tags you set with **Set tags...**). **Exclude folders from the search** leaves out the folders of your list from
+- **Name / Tags / Name and tags** *(new in version 1.4.0)*: the box next to the text box chooses whether you search by the name of a folder, by
+  its tags (the tags you set with **Set tags...**), or by either: **Name and tags** finds a folder when its name or one of its tags fits. **Exclude folders from the search** leaves out the folders of your list from
   **Tools > Settings > Search**.
 - **Look in:** the folder to look in. Type a folder and press Enter, or use the three dots. The
   button next to it reads the folders again (F5).

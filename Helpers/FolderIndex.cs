@@ -9,6 +9,7 @@ namespace SwewolfFileExplorer.Helpers;
 //   2026-11-27  First version.
 //   2026-12-02  Search by tag: the tags of every folder (its desktop.ini) are read in the background only when the user asks for tags
 //               (StartReadingTags); TagMatcher = whole-tag match, ";" separates the tags, * and ? allowed, approximate matching optional.
+//   2026-12-14  FolderQuery.AlsoByName: "Name and tags" finds a folder by its name or by one of its tags.
 
 /// <summary>
 /// One folder of the index. <see cref="Location"/> is the folder it lies in. <see cref="Hidden"/>: it is hidden, or lies inside a hidden folder.
@@ -23,10 +24,11 @@ public sealed record FolderEntry(string Name, string FullPath, string Location, 
 /// <summary>
 /// What the user typed in the Find Folder window. Dates are whole days: "to" includes that day. A null date is open on that side.
 /// <paramref name="ByTag"/>: the text is a list of tags (separated by ;) and the folder's tags are tested instead of its name.
+/// <paramref name="AlsoByName"/>: with ByTag, the name is tested too and a folder is found by either.
 /// </summary>
 public sealed record FolderQuery(string Text, bool Approximate, SearchHidden Hidden,
                                  DateTime? ModifiedFrom, DateTime? ModifiedTo, DateTime? CreatedFrom, DateTime? CreatedTo,
-                                 int SortColumn, bool Ascending, bool ByTag = false);
+                                 int SortColumn, bool Ascending, bool ByTag = false, bool AlsoByName = false);
 
 public sealed record FolderQueryResult(List<FolderEntry> Rows, int Total);
 
@@ -294,7 +296,7 @@ public sealed class FolderIndex
             if (q.Hidden == SearchHidden.VisibleOnly && e.Hidden) continue;
             if (q.Hidden == SearchHidden.HiddenOnly && !e.Hidden) continue;
             if (!DateFits(e.Modified, q.ModifiedFrom, q.ModifiedTo) || !DateFits(e.Created, q.CreatedFrom, q.CreatedTo)) continue;
-            if (tagMatches != null ? !tagMatches(e.Tags) : !matches(e.Name, true)) continue;
+            if (tagMatches != null ? !(tagMatches(e.Tags) || (q.AlsoByName && matches(e.Name, true))) : !matches(e.Name, true)) continue;
             found.Add(e);
         }
 

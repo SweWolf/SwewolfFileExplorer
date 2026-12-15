@@ -33,8 +33,8 @@ public sealed class FindFolderWindow : Window
         Content = "Approximate matching", Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
         ToolTip = "Capitals, accents (å = a), spaces, dots, underscores and other punctuation are ignored, and a letter written twice counts once (Shuter Island finds Shutter Island). Digits count."
     };
-    private readonly ComboBox _searchBy = new() { Width = 100, Margin = new Thickness(0, 10, 14, 0), VerticalAlignment = VerticalAlignment.Center,
-                                                  ToolTip = "Search by the name of a folder, or by its tags (the tags you set with Set Tags)." };
+    private readonly ComboBox _searchBy = new() { Width = 130, Margin = new Thickness(0, 10, 14, 0), VerticalAlignment = VerticalAlignment.Center,
+                                                  ToolTip = "Search by the name of a folder, by its tags (the tags you set with Set tags), or by either." };
     private readonly ComboBox _hidden = new() { Width = 220 };
 
     // Folders to leave out of the reading: checked at every start of the window (not remembered); the list starts as the standard list of Tools > Settings > Search.
@@ -71,7 +71,10 @@ public sealed class FindFolderWindow : Window
     private const string TagTip = "Type one or more tags, separated by a semicolon (;). A folder is found when any of them is one of its tags.\n" +
                                   "A tag must match completely: foot does not find football. Use * for any letters and ? for one letter: foot* finds football.\n" +
                                   "Enter goes to the first folder in the list (or the selected one); Ctrl+Enter opens it in a new tab.";
-    private bool ByTag => _searchBy.SelectedIndex == 1;
+    private const string NameAndTagTip = "A folder is found when its name fits (every word in it, in any order; * and ? must fit the whole name; quotes for a phrase; OR between words finds either) or when one of its tags fits (a tag must match completely: foot does not find football, foot* does; separate several tags with ;).\n" +
+                                         "Enter goes to the first folder in the list (or the selected one); Ctrl+Enter opens it in a new tab.";
+    private bool ByTag => _searchBy.SelectedIndex >= 1;          // Tags, or Name and tags: the tags are read and shown
+private bool AlsoByName => _searchBy.SelectedIndex == 2;      // Name and tags: a folder is found by either
     private int _sortColumn;   // the id of the column the list is sorted by (the same ids as FolderQuery.SortColumn)
     private bool _sortAscending = true;
 
@@ -114,7 +117,7 @@ public sealed class FindFolderWindow : Window
         _colModified = new GridViewColumn { Header = ColumnTitles[3], Width = 130, DisplayMemberBinding = new Binding(nameof(FolderEntry.Modified)) { StringFormat = "g" } };
         _colTags = new GridViewColumn { Header = ColumnTitles[4], Width = 240, DisplayMemberBinding = new Binding(nameof(FolderEntry.TagsText)) };
         _columnId[_colName] = 0; _columnId[_colLocation] = 1; _columnId[_colCreated] = 2; _columnId[_colModified] = 3; _columnId[_colTags] = 4;
-        foreach (var s in new[] { "Name", "Tags" }) _searchBy.Items.Add(s);
+        foreach (var s in new[] { "Name", "Tags", "Name and tags" }) _searchBy.Items.Add(s);
         _searchBy.SelectedIndex = 0;
         _order = ParseOrder(AppSettingsStore.Current.FindFolderColumns);
         _list.View = _grid;
@@ -391,12 +394,12 @@ public sealed class FindFolderWindow : Window
 
     private FolderQuery BuildQuery() => new(_name.Text, _approx.IsChecked == true, (SearchHidden)Math.Max(0, _hidden.SelectedIndex),
                                            _modFrom.SelectedDate, _modTo.SelectedDate, _creFrom.SelectedDate, _creTo.SelectedDate,
-                                           _sortColumn, _sortAscending, ByTag);
+                                           _sortColumn, _sortAscending, ByTag, AlsoByName);
 
     /// <summary>Name or Tags was chosen: the tags are read (once) when they are first asked for, the Tags column shows, and the list is made again.</summary>
     private void SearchByChanged()
     {
-        _name.ToolTip = ByTag ? TagTip : NameTip;
+        _name.ToolTip = AlsoByName ? NameAndTagTip : ByTag ? TagTip : NameTip;
         if (ByTag) _index?.StartReadingTags();
         RebuildColumns();
         Requery();
