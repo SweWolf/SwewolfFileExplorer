@@ -4520,14 +4520,14 @@ public partial class MainWindow : Window
     private static readonly HashSet<string> EmptyAreaItems = new()
     {
         "Sort by",   // the Icons view's own item (see UpdateIconSortMenu)
-        "Open in Windows Explorer", "Add to Bookmarks", "Paste", "Create playlist...", "Mirror to folder...", "Jump to last opened file",
+        "Open in Windows Explorer", "Add to Bookmarks", "Paste", "Create playlist...", "Mirror to folder...",
         "Rating...", "Expectation...", "Open in Terminal", "Open in PowerShell", "Open in Command Prompt",
         "New folder", "New text document...", "New file from clipboard", "Look up this disc again", "Eject", "Properties", "More options"
     };
 
     private static readonly HashSet<string> FolderOnlyItems = new()
     {
-        "Paste", "Create playlist...", "Jump to last opened file", "Open in Terminal", "Open in PowerShell", "Open in Command Prompt",
+        "Paste", "Create playlist...", "Open in Terminal", "Open in PowerShell", "Open in Command Prompt",
         "New folder", "New text document...", "New file from clipboard", "Look up this disc again", "Eject"
     };
 
@@ -4687,7 +4687,6 @@ public partial class MainWindow : Window
                 "New file from clipboard" => !inArchive && menuFolderOk
                                              && !FolderTabViewModel.IsUnderBookmarks(menuFolder) && ClipboardFile.Detect() != ClipboardFile.Kind.None,
                 "Properties" => !inArchive && (hasSelection || hasFolder),
-                "Jump to last opened file" => hasFolder,
                 "More options" => !inArchive && (hasSelection || (hasFolder && System.IO.Directory.Exists(VM.CurrentPath))),
                 _            => true
             };
@@ -5864,13 +5863,6 @@ public partial class MainWindow : Window
     }
 
     // ── Jump to Last Opened File (as in TeraTool's folder menu) ──────────────
-
-    private void TreeCtxJumpLast_Click(object sender, RoutedEventArgs e)
-    {
-        if (_treeMenuNode != null) JumpToLastOpened(_treeMenuNode.FullPath);
-    }
-
-    private void CtxJumpLast_Click(object sender, RoutedEventArgs e) => JumpToLastOpened(ListMenuFolder());
 
     /// <summary>
     /// Goes to the folder (if it is not the one shown) and selects the file that was opened last in it: a file opened in this

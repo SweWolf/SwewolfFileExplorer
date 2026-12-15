@@ -937,9 +937,7 @@ with the drive. Any other drive can be told to do the same (see
   choose bold, italic or both, and in which folders, in **Tools > Settings > Tracking data**). Whether a file has been
   read is remembered in every folder, also where unread files are not shown differently. A folder is **Unread**, **Partly read** or **Read**, and the
   status is shown under the tree. **Mark as read** and **Mark as unread** in the menus change it, also for whole folders. The status under the tree has the same two items in its own right-click menu.
-- **Jump to last opened file** goes to the file you opened last in a folder.
-- **The N and J buttons** *(new in version 1.2.0)* at the right end of the info line: **J** does the same as
-  **Jump to last opened file**, and **N** goes to the next new file, the unread file created right after the newest
+- **The N and J buttons** *(new in version 1.2.0)* at the right end of the info line: **J** goes to the file you opened last in the folder, and **N** goes to the next new file, the unread file created right after the newest
   file you have already read. Handy for a folder that another program keeps filling.
 - **Rating and expectation** (**Ctrl+R** and **Ctrl+E**): your own numbers from 1 to 10 for files and
   folders. A rating is a whole number; an expectation may have decimals. An empty box removes the value.
