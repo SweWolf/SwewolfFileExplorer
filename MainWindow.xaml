@@ -730,7 +730,7 @@
                         <TextBlock FontSize="12" Text="{Binding TreeCountsText}" Margin="0,0,5,0"
                                    ToolTip="How many subfolders and archive files (zip, rar, 7z ...) the current folder has"/>
                         <TextBlock FontSize="12" Visibility="{Binding HasTreeHiddenFolders, Converter={StaticResource BoolToVisibility}}"
-                                   ToolTip="Click to show or hide the hidden and system subfolders of the current folder in the tree">
+                                   ToolTip="Click to show or hide the hidden and system subfolders of the current folder in the tree (Ctrl+H)">
                             <Hyperlink Command="{Binding ToggleTreeHiddenCommand}" Click="TreeHiddenLink_Click">
                                 <Run Text="{Binding TreeHiddenText, Mode=OneWay}"/>
                             </Hyperlink>
@@ -1690,7 +1690,7 @@
 
                         <TextBlock FontSize="12" Margin="68,0,16,0"
                                    Visibility="{Binding HasHiddenItems, Converter={StaticResource BoolToVisibility}}"
-                                   ToolTip="Click to show or hide the hidden and system items of this folder">
+                                   ToolTip="Click to show or hide the hidden and system items of this folder (Ctrl+H)">
                             <Hyperlink Command="{Binding ToggleHiddenCommand}" Click="ListHiddenLink_Click">
                                 <Run Text="{Binding HiddenText, Mode=OneWay}"/>
                             </Hyperlink>

@@ -203,6 +203,12 @@ public sealed class StartProgramDialog : Window
             if (referrer != null) AddUrlLine(_origin, "Referrer URL", referrer);
             if (note != null) _origin.Inlines.Add(new Run(note));
             if (_origin.Inlines.Count > 0) _origin.Visibility = Visibility.Visible;
+            // The window grew when the details came in: move it up if its bottom (the buttons) is now below the screen.
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                var area = SystemParameters.WorkArea;
+                if (Top + ActualHeight > area.Bottom) Top = Math.Max(area.Top, area.Bottom - ActualHeight);
+            }), System.Windows.Threading.DispatcherPriority.Loaded);
 
             if (foundEditor != null && !ProgramTypes.IsScript(shownName) && !ProgramTypes.IsBinaryType(shownName)
                 && await Task.Run(() => ProgramTypes.LooksLikeText(program)))
@@ -269,7 +275,11 @@ public sealed class StartProgramDialog : Window
         block.Inlines.Add(new Run(label + ": "));
         if (Uri.TryCreate(url, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
         {
-            var link = new Run(url) { TextDecorations = TextDecorations.Underline, Cursor = System.Windows.Input.Cursors.Hand, ToolTip = "Open in the default browser" };
+            // A long address (a download link with a signed token can be 800 characters) is shortened on the screen only; the link and tooltip use all of it.
+            const int maxShown = 90;
+            var shown = url.Length > maxShown ? url[..maxShown] + "..." : url;
+            var link = new Run(shown) { TextDecorations = TextDecorations.Underline, Cursor = System.Windows.Input.Cursors.Hand,
+                ToolTip = url.Length > maxShown ? "Open in the default browser:\n" + (url.Length > 600 ? url[..600] + "..." : url) : "Open in the default browser" };
             link.MouseLeftButtonUp += (_, _) =>
             {
                 try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true }); } catch { }
