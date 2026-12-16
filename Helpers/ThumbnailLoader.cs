@@ -8,7 +8,7 @@ public static class ThumbnailLoader
 {
     private static readonly HashSet<string> Extensions = new(StringComparer.OrdinalIgnoreCase)
     {
-        ".jpg", ".jpeg", ".jpe", ".jfif", ".png", ".bmp", ".gif", ".tif", ".tiff", ".ico", ".webp", ".jxl", ".svg", ".svgz", ".psd", ".psb", ".heic", ".heif"
+        ".jpg", ".jpeg", ".jpe", ".jfif", ".png", ".bmp", ".gif", ".tif", ".tiff", ".ico", ".webp", ".jxl", ".svg", ".svgz", ".psd", ".psb", ".heic", ".heif", ".avif"
     };
 
     /// <summary>
