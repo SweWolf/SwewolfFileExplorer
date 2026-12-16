@@ -2285,7 +2285,7 @@ public partial class MainWindow : Window
         SplitterColumn.Width = new GridLength(show ? 4 : 0);
         TreePane.Visibility  = TreeSplitter.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
         ShowTreeButton.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
-        Dispatcher.BeginInvoke(new Action(FitAddressBar), System.Windows.Threading.DispatcherPriority.Background);
+        FitAddressBar();   // in the same step, so the items right of the address bar do not move
     }
 
     private void NavigationTree_SelectedItemChanged(object sender,

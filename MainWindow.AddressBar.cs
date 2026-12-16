@@ -22,13 +22,19 @@ public partial class MainWindow
         if (MainToolBar == null || AddressFrame == null || !IsLoaded) return;
 
         // What the other items need at their natural size (measured, so an item that is in the overflow panel counts too).
+        // The "show the folder tree" button counts as there even while it is hidden: its room is given to the address bar then, so the items to
+        // the right of the address bar stay where they are when F8 hides and shows the tree (2026-12-15, asked by the user).
         double others = 0;
         foreach (var item in MainToolBar.Items)
         {
             if (item is not FrameworkElement fe || ReferenceEquals(fe, AddressFrame)) continue;
+            if (ReferenceEquals(fe, ShowTreeButton) && fe.Visibility != Visibility.Visible) continue;
             fe.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             others += fe.DesiredSize.Width;
         }
+        double treeButton = ShowTreeButtonWidth();
+        bool buttonHidden = ShowTreeButton.Visibility != Visibility.Visible;
+        if (buttonHidden) others += treeButton;
 
         double frame = AddressFrame.Margin.Left + AddressFrame.Margin.Right
                        + AddressFrame.BorderThickness.Left + AddressFrame.BorderThickness.Right
@@ -36,8 +42,24 @@ public partial class MainWindow
         double chrome = ToolBarChrome();
 
         double width = MainToolBarTray.ActualWidth - others - frame - chrome;
+        bool roomForExtra = width >= AddressBarMinWidth;
         width = Math.Clamp(Math.Floor(width), AddressBarMinWidth, AddressBarWidth);
+        if (buttonHidden && roomForExtra) width += treeButton;   // the button's place, taken from the address bar when the button shows
         if (Math.Abs(AddressBar.Width - width) >= 1) AddressBar.Width = width;
+    }
+
+    private double _treeButtonWidth;
+
+    /// <summary>The width of the button that shows the tree (measured once, also while it is collapsed).</summary>
+    private double ShowTreeButtonWidth()
+    {
+        if (_treeButtonWidth > 0) return _treeButtonWidth;
+        var was = ShowTreeButton.Visibility;
+        ShowTreeButton.Visibility = Visibility.Visible;
+        ShowTreeButton.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        _treeButtonWidth = ShowTreeButton.DesiredSize.Width;
+        ShowTreeButton.Visibility = was;
+        return _treeButtonWidth;
     }
 
     /// <summary>The room the toolbar itself takes besides its items: the overflow button, the padding and the border.</summary>
