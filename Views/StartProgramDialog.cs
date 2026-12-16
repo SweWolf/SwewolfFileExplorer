@@ -204,7 +204,7 @@ public sealed class StartProgramDialog : Window
             if (note != null) _origin.Inlines.Add(new Run(note));
             if (_origin.Inlines.Count > 0) _origin.Visibility = Visibility.Visible;
             // The window grew when the details came in: move it up if its bottom (the buttons) is now below the screen.
-            Dispatcher.BeginInvoke(new Action(() =>
+            _ = Dispatcher.InvokeAsync(new Action(() =>
             {
                 var area = SystemParameters.WorkArea;
                 if (Top + ActualHeight > area.Bottom) Top = Math.Max(area.Top, area.Bottom - ActualHeight);
