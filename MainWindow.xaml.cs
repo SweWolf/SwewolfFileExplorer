@@ -3340,7 +3340,10 @@ public partial class MainWindow : Window
             if (version != _thumbnailVersion) return;   // another item was selected meanwhile
 
             ThumbnailImage.Source = bitmap;
-            ShowPreviewFrame(false);
+            // A HEIC / AVIF that Windows cannot decode: a frame with a hint, so the user sees why nothing is shown.
+            bool codecHint = bitmap == null && ThumbnailLoader.MissingCodecHint(path) != null;
+            ShowPreviewFrame(codecHint);
+            if (codecHint) PreviewEmptyText.Text = "Cannot show this picture. Windows may need the HEIF / HEVC / AV1 extensions from the Microsoft Store.";
             if (bitmap != null) _previewItem = item;
             return;
         }
@@ -3421,6 +3424,7 @@ public partial class MainWindow : Window
         PreviewLoadingText.Visibility = Visibility.Collapsed;
         PreviewBox.BorderThickness = new Thickness(show ? 1 : 0);
         PreviewBox.SetResourceReference(Border.BorderBrushProperty, "LineBrush");
+        PreviewEmptyText.Text = "No preview picture";   // a hint for a picture that cannot be shown replaces it after this call
         PreviewEmptyText.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
     }
 

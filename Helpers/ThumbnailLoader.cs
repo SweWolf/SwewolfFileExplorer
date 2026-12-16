@@ -17,6 +17,17 @@ public static class ThumbnailLoader
     /// </summary>
     public static bool IsImage(string path) => Extensions.Contains(Path.GetExtension(path)) || RawPreview.IsRaw(path);
 
+    /// <summary>
+    /// For a HEIC / HEIF / AVIF file that could not be read: which Microsoft extensions Windows needs to show it (the program has no
+    /// decoder of its own for these). Null for any other file. The file may of course also be damaged, so the text says "may".
+    /// </summary>
+    public static string? MissingCodecHint(string path) => Path.GetExtension(path).ToLowerInvariant() switch
+    {
+        ".heic" or ".heif" => "may need Microsoft's HEIF Image Extensions and HEVC Video Extensions (Microsoft Store)",
+        ".avif"            => "may need Microsoft's HEIF Image Extensions and AV1 Video Extension (Microsoft Store)",
+        _                  => null,
+    };
+
     /// <summary>The frame with the most pixels (an .ico holds several sizes), or null if there is none.</summary>
     public static BitmapFrame? BiggestFrame(BitmapDecoder decoder) =>
         decoder.Frames.OrderByDescending(f => (long)f.PixelWidth * f.PixelHeight).FirstOrDefault();
