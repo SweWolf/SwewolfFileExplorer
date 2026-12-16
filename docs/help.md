@@ -163,7 +163,7 @@ Music and Videos) and **This PC**.
   open it in the picture viewer.
 - **Set as tree root:** right-click a folder in the tree to make it the top of the tree (also
   possible for an archive). Up and Backspace then stop there. **Reset tree root** brings back the normal tree.
-- Press **F8**, or click **Tree** in the toolbar, to hide and show the tree.
+- Press **F8**, or click the **x** in the tree's header, to hide the tree. While it is hidden, a button at the far left of the toolbar (before Back) shows it again, and so does **F8**.
 - **Hide parents** *(new in version 1.3.0)*: the tree icon above the tree, next to the magnifier, is pressed by default: the tree shows
   everything, as always. Click it to turn it off, and the tree shows only a few folders: the top of the
   tree and what is below it. **Bookmarks**, **Quick Access**, **This PC** and the folders above the top are hidden.
