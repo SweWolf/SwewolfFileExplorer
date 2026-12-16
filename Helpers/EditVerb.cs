@@ -44,13 +44,14 @@ public static class EditVerb
         return key != null;
     }
 
-    /// <summary>Starts the editor of the file's type, in the file's own folder. False if the user said no to an administrator question.</summary>
+    /// <summary>Starts the editor of the file's type, in the file's own folder. A type with no "edit" verb (an .html file on a computer where
+    /// the browser has none) is opened in the program that .txt files open in instead. False if the user said no to an administrator question.</summary>
     public static bool Run(string path)
     {
+        var folder = Path.GetDirectoryName(path);
         try
         {
             var psi = new ProcessStartInfo { FileName = path, Verb = "edit", UseShellExecute = true };
-            var folder = Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(folder) && Directory.Exists(folder)) psi.WorkingDirectory = folder;
             Process.Start(psi);
             return true;
@@ -59,5 +60,30 @@ public static class EditVerb
         {
             return false;
         }
+        catch (Win32Exception ex) when (ex.NativeErrorCode is 1155 or 2 or 1004)   // no application is associated with this operation
+        {
+            var psi = new ProcessStartInfo { FileName = TextProgram(), UseShellExecute = false };
+            psi.ArgumentList.Add(path);
+            if (!string.IsNullOrEmpty(folder) && Directory.Exists(folder)) psi.WorkingDirectory = folder;
+            Process.Start(psi);
+            return true;
+        }
     }
+
+    /// <summary>The program Windows opens .txt files with (Notepad unless the user chose another), else Notepad.</summary>
+    private static string TextProgram()
+    {
+        try
+        {
+            var size = 520;
+            var sb = new System.Text.StringBuilder(size);
+            if (AssocQueryStringW(0, 2 /* ASSOCSTR_EXECUTABLE */, ".txt", "open", sb, ref size) == 0 && File.Exists(sb.ToString()))
+                return sb.ToString();
+        }
+        catch { /* Notepad below */ }
+        return "notepad.exe";
+    }
+
+    [System.Runtime.InteropServices.DllImport("shlwapi.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    private static extern int AssocQueryStringW(int flags, int str, string assoc, string? extra, System.Text.StringBuilder output, ref int outLen);
 }
