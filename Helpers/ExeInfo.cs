@@ -9,6 +9,17 @@ namespace SwewolfFileExplorer.Helpers;
 /// </summary>
 public static class ExeInfo
 {
+    /// <summary>
+    /// The version number alone, without what builds add after it: "4.6.26515.06 @BuiltBy: x @Branch: y" gives "4.6.26515.06", and
+    /// "1.2.3+a1b2c3" gives "1.2.3". The text is cut at the first space or "+"; a plain version stays as it is.
+    /// </summary>
+    public static string ShortVersion(string? version)
+    {
+        var v = (version ?? "").Trim();
+        int cut = v.IndexOfAny(new[] { ' ', '\t', '+', '@' });
+        return cut > 0 ? v[..cut] : v;
+    }
+
     /// <summary>The "Product name" of the file, or null if it has none or cannot be read (not a program, no access).</summary>
     public static string? ProductName(string path) => Read(path, v => v.ProductName);
 

@@ -115,7 +115,7 @@ public class FileItemViewModel : INotifyPropertyChanged
         Width      = tags.Width;
         Height      = tags.Height;
         ProductName    = tags.ProductName;
-        ProductVersion = tags.ProductVersion;
+        ProductVersion = Helpers.ExeInfo.ShortVersion(tags.ProductVersion);   // the column and the sort show the number only
         DateTaken      = tags.DateTaken;
         Comment        = tags.Comment;
         Year           = tags.Year;

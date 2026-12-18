@@ -126,7 +126,8 @@ public partial class MainWindow
         {
             Row("Type", item.TypeName);
             Row("Product name", tags?.ProductName);
-            Row("Product version", tags?.ProductVersion);
+            Row("Product version", Helpers.ExeInfo.ShortVersion(tags?.ProductVersion));
+            if (tags?.ProductVersion is { } fullVersion) _detailsTips["Product version"] = fullVersion.Trim();   // the whole text as the tooltip
             Row("Size", size);
             Row("Date modified", modified);
         }
@@ -152,6 +153,9 @@ public partial class MainWindow
         RenderDetails(header, rows, fileForViewer: !item.IsDirectory);
     }
 
+    /// <summary>A row's tooltip when it should say more than the row (the full product version); filled while the rows are made, used by RenderDetails.</summary>
+    private readonly Dictionary<string, string> _detailsTips = new();
+
     private static string FormatLength(TimeSpan d) =>
         d.TotalHours >= 1 ? $"{(int)d.TotalHours}:{d.Minutes:00}:{d.Seconds:00}" : $"{d.Minutes}:{d.Seconds:00}";
 
@@ -159,6 +163,8 @@ public partial class MainWindow
     private void RenderDetails(string title, List<(string Label, string Value)> rows, string? nodePath = null, bool fileForViewer = false)
     {
         DetailsPanel.Children.Clear();
+        var tips = _detailsTips.ToDictionary(p => p.Key, p => p.Value);
+        _detailsTips.Clear();
 
         var name = new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, FontSize = 13, Margin = new Thickness(0, 0, 0, 4),
                                    TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = title };
@@ -173,7 +179,7 @@ public partial class MainWindow
 
             var labelText = new TextBlock { Text = label, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis };
             labelText.SetResourceReference(TextBlock.ForegroundProperty, SystemColors.GrayTextBrushKey);
-            var valueText = new TextBlock { Text = value, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = value };
+            var valueText = new TextBlock { Text = value, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = tips.TryGetValue(label, out var tip) ? tip : value };
             Grid.SetColumn(valueText, 1);
 
             grid.Children.Add(labelText);
