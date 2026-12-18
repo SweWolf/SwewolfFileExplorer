@@ -18,9 +18,22 @@ public partial class MainWindow : Window
 {
     private MainViewModel VM => (MainViewModel)DataContext;
 
+    /// <summary>
+    /// Right-click on the Undo button: "Dismiss" takes the offer away for good (the user has decided never to undo it). There is one undo
+    /// step for the whole program, so Ctrl+Z has nothing to undo afterwards either; the next file operation brings the button back.
+    /// Made in code, as every menu on a WPF item with handlers is (see the notes on the tab strip).
+    /// </summary>
+    private void InitUndoDismissMenu()
+    {
+        var dismiss = new MenuItem { Header = "Dismiss", ToolTip = "Remove this Undo offer. Ctrl+Z will not undo it either." };
+        dismiss.Click += (_, _) => FileUndo.Clear();
+        UndoButton.ContextMenu = new ContextMenu { Items = { dismiss } };
+    }
+
     public MainWindow()
     {
         InitializeComponent();
+        InitUndoDismissMenu();
         StartProgramDialog.VirusTotalCheck = (path, owner) => SendToVirusTotalAsync(path, owner);   // the button of the question before a program starts
         InitPlayBar();
         InitDragOut();
