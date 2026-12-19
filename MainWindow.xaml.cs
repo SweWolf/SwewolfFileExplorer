@@ -6522,6 +6522,7 @@ public partial class MainWindow : Window
         if (DropProgramUnder(e, DroppedFiles(e.Data)) != null) { e.Effects = DropProgramEffect(e); return; }
         var folder = ListDropFolder(e);
         if (folder == null) { e.Effects = DragDropEffects.None; return; }
+        if (DroppedFiles(e.Data) == null && !DroppedImage.CanAccept(e.Data)) FileZillaDrop.Log("DragOver (not accepted)", e.Data, folder);
         if (DroppedImage.CanAccept(e.Data)) { e.Effects = VM.ActiveTab.IsBookmarksFolder(folder) ? DragDropEffects.None : DragDropEffects.Copy; return; }
         e.Effects = DroppedFiles(e.Data) is { } files ? FileDropEffect(e, folder, files) : DragDropEffects.None;
     }
@@ -6594,8 +6595,19 @@ public partial class MainWindow : Window
         }
 
         var files = DroppedFiles(e.Data);
+        FileZillaDrop.Log("Drop", e.Data, folder);
         if (files == null) return;
         var effect = FileDropEffect(e, folder, files);
+
+        if (FileZillaDrop.IsDummy(e.Data, files) && !VM.ActiveTab.IsBookmarksFolder(folder) && !AppSettingsStore.Current.DisableInternalDragDrop)
+        {
+            // From FileZilla's server list: only a dummy folder; one shell copy of it tells FileZilla where to download to.
+            _rightDrag = false;
+            e.Effects = DragDropEffects.Copy;
+            var dummies = files;
+            Dispatcher.BeginInvoke(new Action(() => FileZillaDrop.Copy(dummies, folder)), System.Windows.Threading.DispatcherPriority.Background);
+            return;
+        }
 
         if (VM.ActiveTab.IsBookmarksFolder(folder))
         {
