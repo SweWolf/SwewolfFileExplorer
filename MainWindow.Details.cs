@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using SwewolfFileExplorer.Helpers;
@@ -156,8 +156,12 @@ public partial class MainWindow
     /// <summary>A row's tooltip when it should say more than the row (the full product version); filled while the rows are made, used by RenderDetails.</summary>
     private readonly Dictionary<string, string> _detailsTips = new();
 
-    private static string FormatLength(TimeSpan d) =>
-        d.TotalHours >= 1 ? $"{(int)d.TotalHours}:{d.Minutes:00}:{d.Seconds:00}" : $"{d.Minutes}:{d.Seconds:00}";
+    /// <summary>The length with one decimal of a second (cut, not rounded, so 59.96 s never reads 0:60.0): 3:45.2, 1:02:03.5. Only the details pane; the Length column stays whole seconds.</summary>
+    private static string FormatLength(TimeSpan d)
+    {
+        string tenth = System.Globalization.CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator + (d.Milliseconds / 100);
+        return d.TotalHours >= 1 ? $"{(int)d.TotalHours}:{d.Minutes:00}:{d.Seconds:00}{tenth}" : $"{d.Minutes}:{d.Seconds:00}{tenth}";
+    }
 
     /// <summary>The name in bold on top (cut with "..." when long, the whole name as a tooltip), then the rows: a grey label and its value.</summary>
     private void RenderDetails(string title, List<(string Label, string Value)> rows, string? nodePath = null, bool fileForViewer = false)
