@@ -324,6 +324,12 @@
                     </TextBox>
                 </Border>
 
+                <Button x:Name="AddressVarsButton" Click="AddressVarsButton_Click"
+                        ToolTip="Special folders (%APPDATA%, %TEMP% ...)"
+                        Padding="3,4">
+                    <TextBlock Text="&#xE70D;" FontSize="10" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+                </Button>
+
                 <Button Command="{Binding NavigateCommand}"
                         Click="AddressGo_Click"
                         ToolTip="Go (right-click for more)"
