@@ -118,6 +118,11 @@ public partial class MainWindow
         {
             Row("Type", item.TypeName);
             Row("Dimensions", dims);
+            if (tags is { Width: > 0, Height: > 0 })   // megapixels: right under the dimensions they come from
+            {
+                double mp = (double)tags.Width * tags.Height / 1_000_000.0;
+                Row("Megapixels", mp >= 1 ? $"{mp:0.0} MP" : $"{mp:0.00} MP");
+            }
             Row("Size", size);
             Row("Date taken", tags?.DateTaken is { } taken ? Converters.DateTimeConverter.Format(taken) : "");   // the EXIF date, when the picture has one
             Row("Date modified", modified);
