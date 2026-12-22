@@ -22,7 +22,7 @@ public sealed class SearchWindow : Window
     {
         Content = "Approximate matching",
         Margin = new Thickness(0, 8, 0, 0),
-        ToolTip = "Capitals, accents (å = a, ß = s), spaces, dots, underscores and other punctuation are ignored, and a letter written twice counts once (Shuter Island finds Shutter Island). Digits count. " +
+        ToolTip = "Capitals, accents (å = a, ß = s), spaces, dots, underscores and other punctuation are ignored, and a letter written twice counts once (Shuter Island finds Shutter Island). W counts as V, and Z as S. Digits count. " +
                   "A word with * or ? still has to fit the whole name, but *.jpg then also finds .jpeg (and htm / html, tif / tiff, mpg / mpeg and a few more). " +
                   "It works for the Content box too."
     };

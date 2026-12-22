@@ -19,6 +19,7 @@ namespace SwewolfFileExplorer.Helpers;
 //   2026-11-17  StopAfter (the user's limit; SearchSummary.StoppedAtLimit tells that it was that and not the built-in cap).
 //   2026-11-17  ExcludedFolders (full paths or plain names; counted in SearchSummary.ExcludedSkipped).
 //   2026-11-17  A term with * or ? must fit the whole name (anchored): *.ico no longer finds "MainWindow.IconView.cs".
+//   2026-12-22  Approximate matching counts w as v and z as s (SimplifyForSearch; Simplify itself is unchanged for cover lookups).
 //   2026-11-27  NameMatcher(approximateWildcards): approximate matching also for words with * or ? (used by Find Folder; Search leaves it off).
 
 public enum SearchKinds { FilesAndFolders, FilesOnly, FoldersOnly }
@@ -43,7 +44,7 @@ public sealed class SearchCriteria
 
     public bool Subfolders { get; set; } = true;
 
-    /// <summary>Approximate name matching (and approximate content matching): capitals, accents, punctuation and doubled letters do not matter (see <see cref="FileSearch.Simplify"/>).</summary>
+    /// <summary>Approximate name matching (and approximate content matching): capitals, accents, punctuation and doubled letters do not matter, w counts as v and z as s (see <see cref="FileSearch.SimplifyForSearch"/>).</summary>
     public bool Approximate { get; set; }
     public SearchKinds Kinds { get; set; } = SearchKinds.FilesAndFolders;
     public SearchHidden Hidden { get; set; } = SearchHidden.VisibleOnly;
@@ -110,7 +111,7 @@ public static class FileSearch
 
     /// <summary>One name test for a search text (the name, and whether it is a folder); true for an empty text.</summary>
     /// <param name="approximate">
-    /// Approximate matching: the words and the name (without its extension, for a file) are both reduced by <see cref="Simplify"/> (no capitals,
+    /// Approximate matching: the words and the name (without its extension, for a file) are both reduced by <see cref="SimplifyForSearch"/> (no capitals,
     /// accents or punctuation, doubled letters made one) before "is contained in" is asked. A word with * or ? is still exact, except that a
     /// plain <c>*.ext</c> also accepts the other spellings of the extension (jpg / jpeg, htm / html ...: <see cref="SameExtension"/>).
     /// </param>
@@ -161,7 +162,7 @@ public static class FileSearch
                 // Both the name and the letters between the wildcards are simplified; the whole simplified name must fit.
                 var pattern = new StringBuilder("^");
                 var literal = new StringBuilder();
-                void FlushLiteral() { if (literal.Length > 0) { pattern.Append(Regex.Escape(Simplify(literal.ToString()))); literal.Clear(); } }
+                void FlushLiteral() { if (literal.Length > 0) { pattern.Append(Regex.Escape(SimplifyForSearch(literal.ToString()))); literal.Clear(); } }
                 foreach (var ch in term)
                 {
                     if (ch == '*') { FlushLiteral(); pattern.Append(".*"); }
@@ -171,7 +172,7 @@ public static class FileSearch
                 FlushLiteral();
                 pattern.Append('$');
                 var simple = new Regex(pattern.ToString(), RegexOptions.CultureInvariant | RegexOptions.Compiled);
-                return (name, isDir) => simple.IsMatch(Simplify(isDir ? name : Path.GetFileNameWithoutExtension(name)));
+                return (name, isDir) => simple.IsMatch(SimplifyForSearch(isDir ? name : Path.GetFileNameWithoutExtension(name)));
             }
 
             if (term.IndexOfAny(new[] { '*', '?' }) >= 0)
@@ -191,9 +192,9 @@ public static class FileSearch
             }
             if (approximate)
             {
-                var t = Simplify(term);
+                var t = SimplifyForSearch(term);
                 if (t.Length == 0) return null;   // only punctuation: nothing to look for
-                return (name, isDir) => Simplify(isDir ? name : Path.GetFileNameWithoutExtension(name)).Contains(t, StringComparison.Ordinal);
+                return (name, isDir) => SimplifyForSearch(isDir ? name : Path.GetFileNameWithoutExtension(name)).Contains(t, StringComparison.Ordinal);
             }
             return (name, _) => name.Contains(term, StringComparison.OrdinalIgnoreCase);
         }
@@ -205,7 +206,13 @@ public static class FileSearch
     /// a letter that comes twice or more in a row (after the removal) is written once. Digits stay as they are. Letters of other alphabets
     /// are only lower-cased (not handled further).
     /// </summary>
-    public static string Simplify(string name)
+    public static string Simplify(string name) => Simplify(name, similarLetters: false);
+
+    /// <summary><see cref="Simplify(string)"/> for the searches the user makes: letters that are easily mixed up also count as the same
+    /// (w as v, z as s). Not used to match albums and artists on the internet, which has to stay strict.</summary>
+    public static string SimplifyForSearch(string name) => Simplify(name, similarLetters: true);
+
+    private static string Simplify(string name, bool similarLetters)
     {
         var sb = new StringBuilder(name.Length);
         char last = '\0';   // the last letter written ("" after a digit): only letters are made single
@@ -214,6 +221,7 @@ public static class FileSearch
             if (char.IsDigit(c)) { sb.Append(c); last = '\0'; return; }
             if (!char.IsLetter(c)) return;
             c = char.ToLowerInvariant(c);
+            if (similarLetters) c = c == 'w' ? 'v' : c == 'z' ? 's' : c;   // before the doubled letters are made one
             if (c == last) return;
             sb.Append(c);
             last = c;

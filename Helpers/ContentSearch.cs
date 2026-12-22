@@ -61,7 +61,7 @@ public sealed class ContentMatcher
         {
             if (!quoted && term == "OR") { groups.Add(new()); continue; }
             string n = term.Normalize(NormalizationForm.FormC);
-            if (approximate) n = FileSearch.Simplify(n);
+            if (approximate) n = FileSearch.SimplifyForSearch(n);
             if (n.Length == 0) continue;
             int i = needles.IndexOf(n);
             if (i < 0) { needles.Add(n); i = needles.Count - 1; }
@@ -411,7 +411,7 @@ public sealed class ContentMatcher
             {
                 try { w = w.Normalize(NormalizationForm.FormC); } catch (ArgumentException) { }   // a broken surrogate: searched as it is
             }
-            if (_approximate) w = FileSearch.Simplify(w);
+            if (_approximate) w = FileSearch.SimplifyForSearch(w);
 
             for (int i = 0; i < _needles.Length; i++)
                 if (!found[i] && w.Contains(_needles[i], _approximate ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase)) found[i] = true;

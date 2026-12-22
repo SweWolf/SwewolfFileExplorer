@@ -327,8 +327,8 @@ finds either. A word without a star is looked for anywhere in the name;
 <code>lisa*</code> finds names that start with it, <code>*lisa</code>
 names that end with it, and <code>?</code> is any one letter.
 <strong>Approximate matching</strong> ignores capitals, accents and
-punctuation, also with a star (<code>lisato*</code> finds “Lisa
-Tonn”).</li>
+punctuation and counts W as V and Z as S, also with a star
+(<code>lisato*</code> finds “Lisa Tonn”).</li>
 <li><strong>Name / Tags / Name and tags</strong> <em>(new in version
 1.4.0)</em>: the box next to the text box chooses whether you search by
 the name of a folder, by its tags (the tags you set with <strong>Set
@@ -543,8 +543,9 @@ window: <code>cat OR dog</code> shows names with either word, and
 <code>ext:jpg OR ext:png</code> shows those two kinds of files. The
 <strong>≈</strong> box to the right of the text box turns on approximate
 matching, as in the Search window: capitals, accents, spaces and
-punctuation are ignored and a doubled letter counts once, so
-<code>shuter island</code> finds <code>Shutter Island.mkv</code>.</p>
+punctuation are ignored, W counts as V and Z as S, and a doubled letter
+counts once, so <code>shuter island</code> finds
+<code>Shutter Island.mkv</code>.</p>
 <p>The bar also has a <strong>Modified</strong> choice: <strong>Later
 than</strong> or <strong>Earlier than</strong> shows a date box and a
 time box (hours and minutes, written as Windows writes the time, with AM
@@ -624,7 +625,8 @@ video files, and what is inside archives.</p></li>
 <li><p><strong>Approximate matching</strong> (under the Name box, it
 also applies to Content): capitals, accents (å, ä, ö, é become a, a, o,
 e; the German ß becomes s), spaces, dots, underscores and other
-punctuation are ignored, and a letter written twice or more in a row
+punctuation are ignored, W counts as V and Z as S (<code>wolvo</code>
+finds <code>Volvo</code>), and a letter written twice or more in a row
 counts once, so <code>shuter island</code> finds
 <code>Shutter Island (2010).mkv</code> and <code>svenska alvar</code>
 finds <code>Svenska Älvar.txt</code>. Digits count as they are. Only the

@@ -188,7 +188,7 @@ what it reads in memory only, and you can start typing at once.
   must all be in the name, in any order; quotes keep words together, and a capital OR between words
   finds either. A word without a star is looked for anywhere in the name; `lisa*` finds names that
   start with it, `*lisa` names that end with it, and `?` is any one letter. **Approximate matching**
-  ignores capitals, accents and punctuation, also with a star (`lisato*` finds "Lisa Tonn").
+  ignores capitals, accents and punctuation and counts W as V and Z as S, also with a star (`lisato*` finds "Lisa Tonn").
 - **Name / Tags / Name and tags** *(new in version 1.4.0)*: the box next to the text box chooses whether you search by the name of a folder, by
   its tags (the tags you set with **Set tags...**), or by either: **Name and tags** finds a folder when its name or one of its tags fits. **Exclude folders from the search** leaves out the folders of your list from
   **Tools > Settings > Search**.
@@ -324,7 +324,7 @@ A word with `*` or `?` has to fit the whole name, as in Windows: `file*` finds n
 file, `*.txt` names that end in .txt. Quotes keep words together as a phrase. **OR** (in capitals) and **ext:** (new in version 1.2.0) work
 as in the Search window: `cat OR dog` shows names with either word, and `ext:jpg OR ext:png` shows those two kinds of files. The **&asymp;** box to the
 right of the text box turns on approximate matching, as in the Search window: capitals, accents, spaces
-and punctuation are ignored and a doubled letter counts once, so `shuter island` finds `Shutter Island.mkv`.
+and punctuation are ignored, W counts as V and Z as S, and a doubled letter counts once, so `shuter island` finds `Shutter Island.mkv`.
 
 The bar also has a **Modified** choice: **Later than** or **Earlier than** shows a date box and a time box
 (hours and minutes, written as Windows writes the time, with AM or PM if your settings use it). The
@@ -361,7 +361,7 @@ above only works on the folder you are in.) The Search window asks:
   on this computer are not read (the status line says how many). A search by content can take a long time on a big drive, so narrow it with a folder,
   a file type or a date. A PDF that is only scanned pictures has no text to find (there is no text recognition), and a password-protected PDF cannot be read. Not searched yet: the tags and comments of music and video files, and what is inside archives.
 - **Approximate matching** (under the Name box, it also applies to Content): capitals, accents (å, ä, ö, é become a, a, o, e; the German ß becomes s), spaces, dots, underscores and other
-  punctuation are ignored, and a letter written twice or more in a row counts once, so `shuter island` finds `Shutter Island (2010).mkv` and
+  punctuation are ignored, W counts as V and Z as S (`wolvo` finds `Volvo`), and a letter written twice or more in a row counts once, so `shuter island` finds `Shutter Island (2010).mkv` and
   `svenska alvar` finds `Svenska Älvar.txt`. Digits count as they are. Only the name is compared, never the extension. A word with `*` or `?` still has to
   fit the whole name, but `*.jpg` then also finds `.jpeg` (and `htm` / `html`, `tif` / `tiff`, `mpg` / `mpeg`, `mid` / `midi`, `yml` / `yaml`,
   `aif` / `aiff`); so `mis *.jpg` means "approximately mis, and a JPEG". Letters of other alphabets (Japanese, Cyrillic ...) are not handled.

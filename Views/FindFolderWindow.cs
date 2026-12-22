@@ -31,7 +31,7 @@ public sealed class FindFolderWindow : Window
     private readonly CheckBox _approx = new()
     {
         Content = "Approximate matching", Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
-        ToolTip = "Capitals, accents (å = a), spaces, dots, underscores and other punctuation are ignored, and a letter written twice counts once (Shuter Island finds Shutter Island). Digits count."
+        ToolTip = "Capitals, accents (å = a), spaces, dots, underscores and other punctuation are ignored, and a letter written twice counts once (Shuter Island finds Shutter Island). W counts as V, and Z as S. Digits count."
     };
     private readonly ComboBox _searchBy = new() { Width = 130, Margin = new Thickness(0, 10, 14, 0), VerticalAlignment = VerticalAlignment.Center,
                                                   ToolTip = "Search by the name of a folder, by its tags (the tags you set with Set tags), or by either." };

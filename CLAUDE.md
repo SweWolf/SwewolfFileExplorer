@@ -313,6 +313,8 @@ SwewolfFileExplorer/
   - **Still to do from the steps below:** (6) the later items.
   - **Steps:** (1) package, documented schema, path routing main/USB/read-only fallback; (2) file read state: opening marks read, list styling, Mark as Read / Unread; (3) folder state: counters, parent propagation, status label, recursive Mark as Read; (4) Settings checkboxes, sort orders moved from memory into the DB (`FolderSorts`, `TreeSorts`), "jump to last opened file"; (5) Rename / move / delete keep the history; (6) later: percentage-watched column for video (needs resume position and length from the player, see the SwewolfMediaPlayer idea), rating, tag, cover choice, matching moved files (a hash of the whole file fails for MP3s whose tags get edited: use a hash of the audio data, or size + modified date), backup / sync, TeraTool importer as a separate app.
 
+- **Approximate matching counts W as V and Z as S (2026-12-22, asked by the user):** all the user's searches (Search names and content, Search for folders, the filter bar's ≈ box) use `FileSearch.SimplifyForSearch`; `FileSearch.Simplify` stays as before for matching albums and artists online (and for the cover cache keys).
+
 ## Keyboard Shortcuts
 
 | Key | Action |

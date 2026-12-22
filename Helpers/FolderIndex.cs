@@ -135,7 +135,7 @@ public sealed class FolderIndex
     /// <summary>
     /// The tag test for what the user typed: tags separated by ";". A folder fits when <b>any</b> of the typed tags is <b>equal</b> to any tag of the
     /// folder (the whole tag, capitals ignored: "foot" does not find "football"). A typed tag with * or ? is a pattern for the whole tag
-    /// ("foot*" finds football). Approximate matching compares the way <see cref="FileSearch.Simplify"/> does (also around wildcards).
+    /// ("foot*" finds football). Approximate matching compares the way <see cref="FileSearch.SimplifyForSearch"/> does (also around wildcards).
     /// An empty text fits every folder.
     /// </summary>
     public static Func<string[]?, bool> TagMatcher(string text, bool approximate)
@@ -158,8 +158,8 @@ public sealed class FolderIndex
         if (!wild)
         {
             if (!approximate) return tag => string.Equals(tag, wanted, StringComparison.OrdinalIgnoreCase);
-            var simple = FileSearch.Simplify(wanted);
-            return tag => simple.Length > 0 && FileSearch.Simplify(tag) == simple;
+            var simple = FileSearch.SimplifyForSearch(wanted);
+            return tag => simple.Length > 0 && FileSearch.SimplifyForSearch(tag) == simple;
         }
 
         var pattern = new System.Text.StringBuilder("^");
@@ -167,7 +167,7 @@ public sealed class FolderIndex
         void Flush()
         {
             if (literal.Length == 0) return;
-            pattern.Append(System.Text.RegularExpressions.Regex.Escape(approximate ? FileSearch.Simplify(literal.ToString()) : literal.ToString()));
+            pattern.Append(System.Text.RegularExpressions.Regex.Escape(approximate ? FileSearch.SimplifyForSearch(literal.ToString()) : literal.ToString()));
             literal.Clear();
         }
         foreach (var ch in wanted)
@@ -181,7 +181,7 @@ public sealed class FolderIndex
         var options = System.Text.RegularExpressions.RegexOptions.CultureInvariant | System.Text.RegularExpressions.RegexOptions.Compiled;
         if (!approximate) options |= System.Text.RegularExpressions.RegexOptions.IgnoreCase;
         var regex = new System.Text.RegularExpressions.Regex(pattern.ToString(), options);
-        return approximate ? tag => regex.IsMatch(FileSearch.Simplify(tag)) : tag => regex.IsMatch(tag);
+        return approximate ? tag => regex.IsMatch(FileSearch.SimplifyForSearch(tag)) : tag => regex.IsMatch(tag);
     }
 
     /// <summary>
