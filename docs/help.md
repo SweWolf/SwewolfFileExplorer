@@ -60,6 +60,7 @@ archives like folders, and shows a preview, a plot or the prompt of an AI pictur
 |---|---|
 | Browsing RAR, 7z, cab, gz and tar files | [7-Zip](https://www.7-zip.org) |
 | JPEG XL pictures (`.jxl`) | [ImageMagick](https://imagemagick.org) (or Windows' own JPEG XL Image Extension) |
+| HEIC and AVIF pictures (new in version 1.6.0) | **HEIF Image Extensions** and **HEVC Video Extensions** (for AVIF: **AV1 Video Extension**) from the Microsoft Store, if Windows does not have them already |
 | Preview pictures of videos Windows cannot show | [FFmpeg](https://ffmpeg.org) (`ffmpeg.exe` next to the program or on the PATH) |
 | Playing music and video, and the Play bar for them | SweWolf Media Player (a sibling program) |
 | **File Info Viewer** in the right-click menus, which shows everything about a file | File Info Viewer (a sibling program) |
@@ -105,6 +106,9 @@ path copied from Windows Explorer as it is. You can also type:
 - Names like `shell:startup`, `shell:sendto`, `shell:downloads` or `shell:fonts`.
 - A path inside an archive: `D:\Photos\Trip.zip\Day 1`.
 
+The arrow button of the address bar *(new in version 1.6.0)* lists the special folders (`%APPDATA%`, `%TEMP%`, Start Menu, Startup,
+SendTo and more), so you do not have to remember their names.
+
 **Esc** in the address bar puts the folder shown back in the box and moves the focus to the list.
 **F6** moves the focus to the address bar and selects its text.
 
@@ -135,6 +139,9 @@ separate sizes, and both are remembered.
   **Close tabs to the right** and **Duplicate tab**. The tab you clicked stays and becomes the active one;
   **Ctrl+Shift+T** brings the closed tabs back, one at a time. **Duplicate tab** opens the same folder (with the
   same tree root and tab name) in a new tab next to it.
+- *(New in version 1.6.0.)* The same menu has **Move tab to new window**, which moves the tab to a window of its own, and
+  **Select color for this tab...** / **Reset color for this tab**. The whole tab takes the color, and the text turns black or white
+  to stay readable. The color is saved in workspaces and sessions.
 - Right-click the **+** button (new in version 1.2.0) to see your bookmarked folders, listed by their full path in alphabetical order.
   Click one to open it in a new tab. A folder that is not available (for example a disk that is not connected) is grey.
   The last item, **Bookmark the current folder**, adds the folder of the active tab to your bookmarks (**Ctrl+D** does the same).
@@ -189,7 +196,7 @@ what it reads in memory only, and you can start typing at once.
   finds either. A word without a star is looked for anywhere in the name; `lisa*` finds names that
   start with it, `*lisa` names that end with it, and `?` is any one letter. **Approximate matching**
   ignores capitals, accents and punctuation and counts W as V and Z as S, also with a star (`lisato*` finds "Lisa Tonn").
-- **Name / Tags / Name and tags** *(new in version 1.4.0)*: the box next to the text box chooses whether you search by the name of a folder, by
+- **Name / Tags** *(new in version 1.4.0)* **/ Name and tags** *(new in version 1.6.0)*: the box next to the text box chooses whether you search by the name of a folder, by
   its tags (the tags you set with **Set tags...**), or by either: **Name and tags** finds a folder when its name or one of its tags fits. **Exclude folders from the search** leaves out the folders of your list from
   **Tools > Settings > Search**.
 - **Look in:** the folder to look in. Type a folder and press Enter, or use the three dots. The
@@ -511,6 +518,10 @@ yourself, a picture inside the file, a picture file next to it (`name-poster.jpg
 Right-click the preview to **Choose preview picture...**, to choose **No preview picture**, to
 **Use automatic preview picture** again, or to **Save preview picture as...**.
 
+*(New in version 1.6.0.)* A video whose name has a dash with a space on each side can share a picture with others: when
+`Holiday - part 1.mp4` has no picture file of its own (and no poster in a `.nfo` file of its own), `Holiday.jpg` or
+`Holiday-poster.jpg` is used, and the same picture then serves `Holiday - part 2.mp4`.
+
 *(New in version 1.3.0.)* For a music file, **Scrape for pictures...** (just below **Choose preview picture...**) asks every online source
 (Cover Art Archive, iTunes and, with your token, Discogs) for all the pictures it has for the song's single and its
 album. The artist and title come from the tags; what the tags lack is taken from the file name when it reads
@@ -675,6 +686,8 @@ Point at the button to see the names.
 - Nothing is overwritten and nothing is guessed. If something cannot be undone (it is gone, its old name is taken
   again, the Recycle Bin has been emptied) it is left as it is and listed afterwards.
 - A paste where a name was taken (Replace, Keep both) or that included a folder merge cannot be undone.
+- Right-click the button and choose **Dismiss** *(new in version 1.6.0)* to remove the offer. **Ctrl+Z** then does nothing until the
+  next file operation.
 
 ### Folders That Need Administrator permission
 
@@ -900,8 +913,8 @@ A picture you delete or move to the Trash folder in the viewer can also be taken
 At the end of the list you can **Go to next folder**, **Start from beginning** or **Close**. After 10
 seconds the first choice is made for you; move the mouse or press a key to stop the count.
 
-The viewer shows many kinds of pictures: JPEG, PNG, GIF (animated), BMP, WebP (animated too, new in version 1.2.0), TIFF, icons, SVG, JPEG XL, Photoshop (`.psd`) and
-the pictures inside RAW files (NEF, DNG).
+The viewer shows many kinds of pictures: JPEG, PNG, GIF (animated), BMP, WebP (animated too, new in version 1.2.0), TIFF, icons, SVG, JPEG XL, Photoshop (`.psd`),
+HEIC, HEIF and AVIF (new in version 1.6.0; see [What You Need](#what-you-need)) and the pictures inside RAW files (NEF, DNG).
 
 ## The Play Bar
 
@@ -915,7 +928,7 @@ gets the keys itself).
 
 - **Previous**, **Play** (it becomes **Pause** while something plays) and **Next**.
 - **Play mode:** Continuous play (also called Slide Show), Single play, Repeat, Demo play, Intro play or Random order.
-- **Include subfolders:** shown only when the play mode is Random order. The files of all the subfolders of the folder shown are played too, each once, until all are done. Right-click the check box and choose **Settings** (or go to **Tools > Settings > General > Play**) to choose how the next file is picked: a folder first and then a file in it (the default; a file in a small folder is more likely), or every file equally likely (a folder with many files comes up more often).
+- **Include subfolders** *(new in version 1.6.0)*: shown only when the play mode is Random order. The files of all the subfolders of the folder shown are played too, each once, until all are done. Right-click the check box and choose **Settings** (or go to **Tools > Settings > General > Play**) to choose how the next file is picked: a folder first and then a file in it (the default; a file in a small folder is more likely), or every file equally likely (a folder with many files comes up more often).
 - **Time per file (s)**, **End of list action** (Go to next folder, Start from beginning or Close),
   **Ask first** and **Time-out (s)** (shown only when **Ask first** is checked). These four are hidden in **Single play** and **Repeat**, which have no time per file and no end of the list.
 - **Stop** (the square button) closes SweWolf Media Player and ends the list. **Show Media Player**, at the right (shown only while the player runs), brings the player
@@ -934,7 +947,7 @@ with the drive. Any other drive can be told to do the same (see
 [Where the Tracking Data Is Kept](#where-the-tracking-data-is-kept)).
 
 - **Read marks:** a file counts as read once you open it. Unread files are shown in bold (you can
-  choose bold, italic or both, and in which folders, in **Tools > Settings > Tracking data**). Whether a file has been
+  choose bold, italic or both, and *(new in version 1.6.0)* in which folders, in **Tools > Settings > Tracking data**). Whether a file has been
   read is remembered in every folder, also where unread files are not shown differently. A folder is **Unread**, **Partly read** or **Read**, and the
   status is shown under the tree. **Mark as read** and **Mark as unread** in the menus change it, also for whole folders. The status under the tree has the same two items in its own right-click menu.
 - **The N and J buttons** *(new in version 1.2.0)* at the right end of the info line: **J** goes to the file you opened last in the folder, and **N** goes to the next new file, the unread file created right after the newest
@@ -953,6 +966,8 @@ Renaming, moving and deleting in this program keeps all of this correct. Changes
 - **Drop files in** from Windows Explorer onto the list or onto a folder in the tree: they are
   copied or moved, as in Explorer (**Ctrl** copies, **Shift** moves; by default a move on the same drive and a copy to another). With the **right
   mouse button** a menu asks: **Copy here**, **Move here**, **Create shortcut Here** or **Cancel**.
+- **Drag from the server list of FileZilla** *(new in version 1.6.0)* onto the list or a folder in the tree, and FileZilla downloads the
+  files to that folder.
 - **Drop a picture** from a web browser onto the list or a folder in the tree to save it there.
 - Dropping files into the Bookmarks folder makes bookmarks.
 - **Drop files on a program** (`.exe`, `.com`, `.bat`, `.cmd` or `.scr`) in the list to start it with the dropped files as arguments, as Windows Explorer does.
@@ -986,7 +1001,7 @@ Windows' own **More options** menu is not covered: Windows asks for itself there
 
 Open **Tools > Settings**. The window has the tabs **General**, **Tracking data**, **Files**, **Menus**, **Search**, **Security**, **Picture viewer**, **Scrapers** and **Troubleshooting**, and a **Media Player** tab when the player is found. Among other things you can choose:
 
-- **Appearance, Style:** Light, Dark, System (follows Windows), Cyber Cyan or Custom. Custom is Light or Dark (**Based on**) with a **Text color** of your own; the backgrounds stay as they are, and a color that is hard to read on the background is made lighter or darker.
+- **Appearance, Style:** Light, Dark, System (follows Windows), Cyber Cyan or Custom. Custom is Light or Dark (**Based on**) with a **Text color** of your own *(new in version 1.6.0)*; the backgrounds stay as they are, and a color that is hard to read on the background is made lighter or darker.
 - **Font:** the font of the file list and the folder tree (the size is set with Ctrl + mouse wheel).
 - **Progress bars:** **Square** or **Rounded**.
 - **Unread files** (Tracking data tab): how unread files look (bold, italic) and where. **Show unread files with a different font style** has
@@ -994,6 +1009,8 @@ Open **Tools > Settings**. The window has the tabs **General**, **Tracking data*
   their subfolders, and every drive that keeps its tracking data on the drive itself); and **Only for volumes with locally stored tracking
   data**. With the second choice, right-click the status line under the folder tree (for example **Status: unread**) and choose **Show unread files with a different font style for this folder** to add the folder you are in (and its subfolders) to the list. The same menu has **Mark as read** and **Mark as unread** for the folder you are in (and its subfolders). The font style item is not there when the folder is covered already. To take a folder off the list, remove its line in the Settings window. A drive that keeps its tracking data locally always shows unread files with the font style; to turn it off everywhere, uncheck both **Bold** and **Italic**.
 - **Drag and drop:** turn off dropping files into the program.
+- **File list** (new in version 1.6.0): **Auto scroll the list to show new files**, for files that other programs make in the folder
+  shown. The list never scrolls so far that a selected file leaves the screen.
 - **Hidden files** (Files tab): the extensions that count as hidden, extra extensions to hide inside archives, and the warning when
   all files are selected but hidden items are not.
 - **File names** (Files tab): hide extensions of known file types, always show extensions for files in the folder tree, show the registered name of file types in the Type column, the
@@ -1086,7 +1103,7 @@ The program's own switch:- `--open-last-picture` (with a folder): the picture in
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous tab |
 | Ctrl+F | Filter bar |
 | Ctrl+Shift+F | Search |
-| Ctrl+H | Show or hide hidden items (the hidden folders when the folder tree has the focus, else the hidden files and folders of the list) |
+| Ctrl+H | Show or hide hidden items (new in version 1.6.0; the hidden folders when the folder tree has the focus, else the hidden files and folders of the list) |
 | Esc | Close the filter bar |
 | Ctrl+D | Add to Bookmarks |
 | Ctrl+Shift+O | Go to the Bookmarks |
@@ -1117,7 +1134,7 @@ Errors are written to `errors.log` in
 ## Troubleshooting
 
 **The colors or the font are unreadable and I cannot change them in Settings.**
-Start the program with `--safe-appearance` (add it at the end of the Target of a shortcut), or hold **Shift** while it starts: that run uses the System style and the usual font, and nothing is saved, so you can open **Tools > Settings** and fix it. `--reset-appearance` does the same and also puts the default style, text color and font back for good. Either way the program opens in a window of its own.
+*(New in version 1.6.0.)* Start the program with `--safe-appearance` (add it at the end of the Target of a shortcut), or hold **Shift** while it starts: that run uses the System style and the usual font, and nothing is saved, so you can open **Tools > Settings** and fix it. `--reset-appearance` does the same and also puts the default style, text color and font back for good. Either way the program opens in a window of its own.
 
 **The file list does not show a folder I made in another program.**
 Press **F5**. The list follows changes by itself, but a few places (some network drives) cannot be watched.

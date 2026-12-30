@@ -119,6 +119,12 @@ are installed:</li>
 JPEG XL Image Extension)</td>
 </tr>
 <tr>
+<td>HEIC and AVIF pictures (new in version 1.6.0)</td>
+<td><strong>HEIF Image Extensions</strong> and <strong>HEVC Video
+Extensions</strong> (for AVIF: <strong>AV1 Video Extension</strong>)
+from the Microsoft Store, if Windows does not have them already</td>
+</tr>
+<tr>
 <td>Preview pictures of videos Windows cannot show</td>
 <td><a href="https://ffmpeg.org">FFmpeg</a> (<code>ffmpeg.exe</code>
 next to the program or on the PATH)</td>
@@ -194,6 +200,10 @@ after them.</li>
 <li>A path inside an archive:
 <code>D:\Photos\Trip.zip\Day 1</code>.</li>
 </ul>
+<p>The arrow button of the address bar <em>(new in version 1.6.0)</em>
+lists the special folders (<code>%APPDATA%</code>, <code>%TEMP%</code>,
+Start Menu, Startup, SendTo and more), so you do not have to remember
+their names.</p>
 <p><strong>Esc</strong> in the address bar puts the folder shown back in
 the box and moves the focus to the list. <strong>F6</strong> moves the
 focus to the address bar and selects its text.</p>
@@ -240,6 +250,12 @@ the active one; <strong>Ctrl+Shift+T</strong> brings the closed tabs
 back, one at a time. <strong>Duplicate tab</strong> opens the same
 folder (with the same tree root and tab name) in a new tab next to
 it.</li>
+<li><em>(New in version 1.6.0.)</em> The same menu has <strong>Move tab
+to new window</strong>, which moves the tab to a window of its own, and
+<strong>Select color for this tab…</strong> / <strong>Reset color for
+this tab</strong>. The whole tab takes the color, and the text turns
+black or white to stay readable. The color is saved in workspaces and
+sessions.</li>
 <li>Right-click the <strong>+</strong> button (new in version 1.2.0) to
 see your bookmarked folders, listed by their full path in alphabetical
 order. Click one to open it in a new tab. A folder that is not available
@@ -329,13 +345,14 @@ names that end with it, and <code>?</code> is any one letter.
 <strong>Approximate matching</strong> ignores capitals, accents and
 punctuation and counts W as V and Z as S, also with a star
 (<code>lisato*</code> finds “Lisa Tonn”).</li>
-<li><strong>Name / Tags / Name and tags</strong> <em>(new in version
-1.4.0)</em>: the box next to the text box chooses whether you search by
-the name of a folder, by its tags (the tags you set with <strong>Set
-tags…</strong>), or by either: <strong>Name and tags</strong> finds a
-folder when its name or one of its tags fits. <strong>Exclude folders
-from the search</strong> leaves out the folders of your list from
-<strong>Tools &gt; Settings &gt; Search</strong>.</li>
+<li><strong>Name / Tags</strong> <em>(new in version 1.4.0)</em>
+<strong>/ Name and tags</strong> <em>(new in version 1.6.0)</em>: the
+box next to the text box chooses whether you search by the name of a
+folder, by its tags (the tags you set with <strong>Set tags…</strong>),
+or by either: <strong>Name and tags</strong> finds a folder when its
+name or one of its tags fits. <strong>Exclude folders from the
+search</strong> leaves out the folders of your list from <strong>Tools
+&gt; Settings &gt; Search</strong>.</li>
 <li><strong>Look in:</strong> the folder to look in. Type a folder and
 press Enter, or use the three dots. The button next to it reads the
 folders again (F5).</li>
@@ -857,6 +874,12 @@ preview to <strong>Choose preview picture…</strong>, to choose
 <strong>No preview picture</strong>, to <strong>Use automatic preview
 picture</strong> again, or to <strong>Save preview picture
 as…</strong>.</p>
+<p><em>(New in version 1.6.0.)</em> A video whose name has a dash with a
+space on each side can share a picture with others: when
+<code>Holiday - part 1.mp4</code> has no picture file of its own (and no
+poster in a <code>.nfo</code> file of its own), <code>Holiday.jpg</code>
+or <code>Holiday-poster.jpg</code> is used, and the same picture then
+serves <code>Holiday - part 2.mp4</code>.</p>
 <p><em>(New in version 1.3.0.)</em> For a music file, <strong>Scrape for
 pictures…</strong> (just below <strong>Choose preview picture…</strong>)
 asks every online source (Cover Art Archive, iTunes and, with your
@@ -1115,6 +1138,9 @@ be undone (it is gone, its old name is taken again, the Recycle Bin has
 been emptied) it is left as it is and listed afterwards.</li>
 <li>A paste where a name was taken (Replace, Keep both) or that included
 a folder merge cannot be undone.</li>
+<li>Right-click the button and choose <strong>Dismiss</strong> <em>(new
+in version 1.6.0)</em> to remove the offer. <strong>Ctrl+Z</strong> then
+does nothing until the next file operation.</li>
 </ul>
 <h3 id="folders-that-need-administrator-permission">Folders That Need
 Administrator permission</h3>
@@ -1529,8 +1555,9 @@ afterwards.</p>
 key to stop the count.</p>
 <p>The viewer shows many kinds of pictures: JPEG, PNG, GIF (animated),
 BMP, WebP (animated too, new in version 1.2.0), TIFF, icons, SVG, JPEG
-XL, Photoshop (<code>.psd</code>) and the pictures inside RAW files
-(NEF, DNG).</p>
+XL, Photoshop (<code>.psd</code>), HEIC, HEIF and AVIF (new in version
+1.6.0; see <a href="#what-you-need">What You Need</a>) and the pictures
+inside RAW files (NEF, DNG).</p>
 <h2 id="the-play-bar">The Play Bar</h2>
 <p>Click <strong>Play</strong> in the toolbar, or press
 <strong>Ctrl+P</strong>, to show the Play bar under the info line. It
@@ -1548,14 +1575,14 @@ in front gets the keys itself).</p>
 <strong>Next</strong>.</li>
 <li><strong>Play mode:</strong> Continuous play (also called Slide
 Show), Single play, Repeat, Demo play, Intro play or Random order.</li>
-<li><strong>Include subfolders:</strong> shown only when the play mode
-is Random order. The files of all the subfolders of the folder shown are
-played too, each once, until all are done. Right-click the check box and
-choose <strong>Settings</strong> (or go to <strong>Tools &gt; Settings
-&gt; General &gt; Play</strong>) to choose how the next file is picked:
-a folder first and then a file in it (the default; a file in a small
-folder is more likely), or every file equally likely (a folder with many
-files comes up more often).</li>
+<li><strong>Include subfolders</strong> <em>(new in version 1.6.0)</em>:
+shown only when the play mode is Random order. The files of all the
+subfolders of the folder shown are played too, each once, until all are
+done. Right-click the check box and choose <strong>Settings</strong> (or
+go to <strong>Tools &gt; Settings &gt; General &gt; Play</strong>) to
+choose how the next file is picked: a folder first and then a file in it
+(the default; a file in a small folder is more likely), or every file
+equally likely (a folder with many files comes up more often).</li>
 <li><strong>Time per file (s)</strong>, <strong>End of list
 action</strong> (Go to next folder, Start from beginning or Close),
 <strong>Ask first</strong> and <strong>Time-out (s)</strong> (shown only
@@ -1586,14 +1613,15 @@ Kept</a>).</p>
 <ul>
 <li><strong>Read marks:</strong> a file counts as read once you open it.
 Unread files are shown in bold (you can choose bold, italic or both, and
-in which folders, in <strong>Tools &gt; Settings &gt; Tracking
-data</strong>). Whether a file has been read is remembered in every
-folder, also where unread files are not shown differently. A folder is
-<strong>Unread</strong>, <strong>Partly read</strong> or
-<strong>Read</strong>, and the status is shown under the tree.
-<strong>Mark as read</strong> and <strong>Mark as unread</strong> in the
-menus change it, also for whole folders. The status under the tree has
-the same two items in its own right-click menu.</li>
+<em>(new in version 1.6.0)</em> in which folders, in <strong>Tools &gt;
+Settings &gt; Tracking data</strong>). Whether a file has been read is
+remembered in every folder, also where unread files are not shown
+differently. A folder is <strong>Unread</strong>, <strong>Partly
+read</strong> or <strong>Read</strong>, and the status is shown under
+the tree. <strong>Mark as read</strong> and <strong>Mark as
+unread</strong> in the menus change it, also for whole folders. The
+status under the tree has the same two items in its own right-click
+menu.</li>
 <li><strong>The N and J buttons</strong> <em>(new in version 1.2.0)</em>
 at the right end of the info line: <strong>J</strong> goes to the file
 you opened last in the folder, and <strong>N</strong> goes to the next
@@ -1623,6 +1651,9 @@ a move on the same drive and a copy to another). With the <strong>right
 mouse button</strong> a menu asks: <strong>Copy here</strong>,
 <strong>Move here</strong>, <strong>Create shortcut Here</strong> or
 <strong>Cancel</strong>.</li>
+<li><strong>Drag from the server list of FileZilla</strong> <em>(new in
+version 1.6.0)</em> onto the list or a folder in the tree, and FileZilla
+downloads the files to that folder.</li>
 <li><strong>Drop a picture</strong> from a web browser onto the list or
 a folder in the tree to save it there.</li>
 <li>Dropping files into the Bookmarks folder makes bookmarks.</li>
@@ -1701,9 +1732,9 @@ things you can choose:</p>
 <ul>
 <li><strong>Appearance, Style:</strong> Light, Dark, System (follows
 Windows), Cyber Cyan or Custom. Custom is Light or Dark (<strong>Based
-on</strong>) with a <strong>Text color</strong> of your own; the
-backgrounds stay as they are, and a color that is hard to read on the
-background is made lighter or darker.</li>
+on</strong>) with a <strong>Text color</strong> of your own <em>(new in
+version 1.6.0)</em>; the backgrounds stay as they are, and a color that
+is hard to read on the background is made lighter or darker.</li>
 <li><strong>Font:</strong> the font of the file list and the folder tree
 (the size is set with Ctrl + mouse wheel).</li>
 <li><strong>Progress bars:</strong> <strong>Square</strong> or
@@ -1728,6 +1759,10 @@ font style; to turn it off everywhere, uncheck both
 <strong>Bold</strong> and <strong>Italic</strong>.</li>
 <li><strong>Drag and drop:</strong> turn off dropping files into the
 program.</li>
+<li><strong>File list</strong> (new in version 1.6.0): <strong>Auto
+scroll the list to show new files</strong>, for files that other
+programs make in the folder shown. The list never scrolls so far that a
+selected file leaves the screen.</li>
 <li><strong>Hidden files</strong> (Files tab): the extensions that count
 as hidden, extra extensions to hide inside archives, and the warning
 when all files are selected but hidden items are not.</li>
@@ -2004,8 +2039,9 @@ in version 1.5.0.)</em></li>
 </tr>
 <tr>
 <td>Ctrl+H</td>
-<td>Show or hide hidden items (the hidden folders when the folder tree
-has the focus, else the hidden files and folders of the list)</td>
+<td>Show or hide hidden items (new in version 1.6.0; the hidden folders
+when the folder tree has the focus, else the hidden files and folders of
+the list)</td>
 </tr>
 <tr>
 <td>Esc</td>
@@ -2078,11 +2114,11 @@ on).</li>
 </ul>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <p><strong>The colors or the font are unreadable and I cannot change
-them in Settings.</strong> Start the program with
-<code>--safe-appearance</code> (add it at the end of the Target of a
-shortcut), or hold <strong>Shift</strong> while it starts: that run uses
-the System style and the usual font, and nothing is saved, so you can
-open <strong>Tools &gt; Settings</strong> and fix it.
+them in Settings.</strong> <em>(New in version 1.6.0.)</em> Start the
+program with <code>--safe-appearance</code> (add it at the end of the
+Target of a shortcut), or hold <strong>Shift</strong> while it starts:
+that run uses the System style and the usual font, and nothing is saved,
+so you can open <strong>Tools &gt; Settings</strong> and fix it.
 <code>--reset-appearance</code> does the same and also puts the default
 style, text color and font back for good. Either way the program opens
 in a window of its own.</p>

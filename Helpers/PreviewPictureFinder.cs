@@ -17,6 +17,7 @@ public sealed record PreviewPicture(BitmapSource Image, string? File, byte[]? By
 ///   3. a picture file in the same folder: &lt;name&gt;-poster.png / .jpg / .jpeg, then &lt;name&gt;.png / .jpg / .jpeg,
 ///      then &lt;name&gt;-poster.webp, &lt;name&gt;.webp, and last &lt;name&gt;-poster.gif, &lt;name&gt;.gif
 ///      (TeraTool looked for the same names), and the poster named in its .nfo file;
+///      a VIDEO named "Title - part 1" with none of these then takes the picture of its title: &lt;title&gt;-poster.png, &lt;title&gt;.jpg ...,
 ///      for a VIDEO steps 3 comes before step 2 (the picture inside a downloaded video is often an advertisement),
 ///   4. for a video: the thumbnail Windows makes (<see cref="ShellThumbnail"/>); where Windows has none, a frame made with
 ///      ffmpeg at 10 % of the length (<see cref="FfmpegFrame"/>, kept in a cache folder, never beside the video).
@@ -35,6 +36,25 @@ public static class PreviewPictureFinder
         var baseName = Path.GetFileNameWithoutExtension(path);
         foreach (var suffix in SideNames)
             yield return Path.Combine(folder, baseName + suffix);
+    }
+
+    /// <summary>
+    /// The picture files of the title of a video named "Title - something" (a part, an episode ...): the same names as
+    /// <see cref="SideFiles"/> with what comes before " - ". With several " - " the longest title is tried first.
+    /// </summary>
+    public static IEnumerable<string> TitleSideFiles(string path)
+    {
+        var folder = Path.GetDirectoryName(path);
+        if (string.IsNullOrEmpty(folder)) yield break;
+
+        var title = Path.GetFileNameWithoutExtension(path);
+        for (int dash = title.LastIndexOf(" - ", StringComparison.Ordinal); dash > 0; dash = title.LastIndexOf(" - ", StringComparison.Ordinal))
+        {
+            title = title[..dash].TrimEnd();
+            if (title.Length == 0) yield break;
+            foreach (var suffix in SideNames)
+                yield return Path.Combine(folder, title + suffix);
+        }
     }
 
     private const long PosterMaxBytes = 30 * 1024 * 1024;
@@ -132,6 +152,11 @@ public static class PreviewPictureFinder
         // of the site the file came from (found with Bula (2022).mkv: a "MKVKING.COM" logo inside the mkv hid the poster of its .nfo).
         // For a song the cover inside the file comes first, as before.
         if (isVideo && Beside(path, decodeWidth) is { } wanted) return wanted;
+        // Nothing of its own: a video named "Title - part 1" shares the picture of "Title".
+        if (isVideo)
+            foreach (var side in TitleSideFiles(path))
+                if (File.Exists(side) && ThumbnailLoader.Load(side, decodeWidth) is { } shared)
+                    return new PreviewPicture(shared, side, null, false);
         if (isDisc) return null;
 
         // 2. A picture inside the file.
