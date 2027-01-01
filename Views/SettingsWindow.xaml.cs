@@ -145,6 +145,7 @@ public partial class SettingsWindow : Window
         StartWithFullTreeBox.IsChecked = current.StartWithFullTree;
         DisableDragDropBox.IsChecked       = current.DisableInternalDragDrop;
         TabSuggestsFoldersBox.IsChecked    = current.TabSuggestsFolders;
+        UseGamepadBox.IsChecked            = current.UseGamepad;
         ScrollToNewFilesBox.IsChecked      = current.ScrollToNewFiles;
         (current.PlayRandomPick == 1 ? PickFolderFirstBox : PickEqualBox).IsChecked = true;
         ShowFileButtonsBox.IsChecked       = current.ShowFileButtons;
@@ -474,6 +475,7 @@ public partial class SettingsWindow : Window
         settings.StartWithFullTree = StartWithFullTreeBox.IsChecked == true;
         settings.DisableInternalDragDrop = DisableDragDropBox.IsChecked == true;
         settings.TabSuggestsFolders = TabSuggestsFoldersBox.IsChecked == true;
+        settings.UseGamepad = UseGamepadBox.IsChecked == true;
         settings.ScrollToNewFiles = ScrollToNewFilesBox.IsChecked == true;
         settings.PlayRandomPick   = PickFolderFirstBox.IsChecked == true ? 1 : 0;
         settings.ShowFileButtons = ShowFileButtonsBox.IsChecked == true;

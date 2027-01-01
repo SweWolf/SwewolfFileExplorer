@@ -147,6 +147,9 @@ public class AppSettings
     /// <summary>Tools > Settings > General > Address bar (on by default): the Tab key in the address bar suggests a folder, as in the Command Prompt. Off: Tab moves to the next control.</summary>
     public bool TabSuggestsFolders { get; set; } = true;
 
+    /// <summary>Tools > Settings > General > Game controller (on by default): an Xbox-style controller moves around and opens things while the program is in front.</summary>
+    public bool UseGamepad { get; set; } = true;
+
     /// <summary>Play bar: Random order also takes the files of the subfolders of the folder shown (the check box "Include subfolders").</summary>
     public bool PlayIncludeSubfolders { get; set; }
 

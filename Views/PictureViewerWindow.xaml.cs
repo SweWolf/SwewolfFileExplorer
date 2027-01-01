@@ -1180,6 +1180,18 @@ public partial class PictureViewerWindow : Window
 
     // ── Context menu ─────────────────────────────────────────────────────────
 
+    /// <summary>The menu key (also the X button of a game controller) opens the right-click menu: the focus is on the window,
+    /// not on the picture that has the menu, so WPF would not do it. On the release, or the menu would close again.</summary>
+    protected override void OnPreviewKeyUp(KeyEventArgs e)
+    {
+        base.OnPreviewKeyUp(e);
+        if (e.Key != Key.Apps || Viewport.ContextMenu.IsOpen) return;
+        Viewport.ContextMenu.PlacementTarget = Viewport;
+        Viewport.ContextMenu.Placement = System.Windows.Controls.Primitives.PlacementMode.Center;
+        Viewport.ContextMenu.IsOpen = true;
+        e.Handled = true;
+    }
+
     private void Menu_Opened(object sender, RoutedEventArgs e)
     {
         _menuOpen = true;

@@ -46,6 +46,7 @@ archives like folders, and shows a preview, a plot or the prompt of an AI pictur
   - [Your Own File type Names and Icons](#your-own-file-type-names-and-icons)
 - [Starting from the Command Line](#starting-from-the-command-line)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
+- [Game Controller](#game-controller)
 - [Log Files](#log-files)
 - [Troubleshooting](#troubleshooting)
 
@@ -1009,6 +1010,7 @@ Open **Tools > Settings**. The window has the tabs **General**, **Tracking data*
   their subfolders, and every drive that keeps its tracking data on the drive itself); and **Only for volumes with locally stored tracking
   data**. With the second choice, right-click the status line under the folder tree (for example **Status: unread**) and choose **Show unread files with a different font style for this folder** to add the folder you are in (and its subfolders) to the list. The same menu has **Mark as read** and **Mark as unread** for the folder you are in (and its subfolders). The font style item is not there when the folder is covered already. To take a folder off the list, remove its line in the Settings window. A drive that keeps its tracking data locally always shows unread files with the font style; to turn it off everywhere, uncheck both **Bold** and **Italic**.
 - **Drag and drop:** turn off dropping files into the program.
+- **Game controller** (new in version 1.7.0): use a game controller or not (see [Game Controller](#game-controller)).
 - **File list** (new in version 1.6.0): **Auto scroll the list to show new files**, for files that other programs make in the folder
   shown. The list never scrolls so far that a selected file leaves the screen.
 - **Hidden files** (Files tab): the extensions that count as hidden, extra extensions to hide inside archives, and the warning when
@@ -1116,6 +1118,28 @@ The program's own switch:- `--open-last-picture` (with a folder): the picture in
 | Ctrl + mouse wheel | Bigger or smaller text |
 | Alt+Enter | Properties |
 | Shift + right-click | The Windows menu |
+
+## Game Controller
+
+*(New in version 1.7.0.)* An Xbox controller, or one that works like it (XInput), can be used while the program is in front.
+
+| Button | Does |
+|---|---|
+| D-pad or left stick | Arrow keys |
+| A | Enter: open a file, start a program, press the chosen button. In the folder tree: go to the files of the folder |
+| B | Up one folder. In menus, dialogs, the Picture viewer and the filter bar: cancel or close |
+| X | The right-click menu |
+| Y | Switch between the folder tree and the file list. In dialogs: the next button or box |
+| LB / RB | Page Up / Page Down |
+| View (the small left button) | Back |
+
+The file list shows files only (unless **Folders** is on), so move between folders in the tree: press **Y** to get there, use up
+and down to choose a folder and right to open its subfolders, then press **A** to go to its files.
+
+The controller can't type text, can't answer the permission question Windows asks before running something as administrator, and
+does nothing in other programs, also not in one you have just started. Controllers that don't use XInput, such as a PlayStation
+controller, need a program that makes them act like an Xbox controller, for example Steam. **Tools > Settings > General > Use a
+game controller** turns it off.
 
 ## Log Files
 

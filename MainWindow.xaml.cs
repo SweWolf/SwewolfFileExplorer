@@ -37,6 +37,8 @@ public partial class MainWindow : Window
         StartProgramDialog.VirusTotalCheck = (path, owner) => SendToVirusTotalAsync(path, owner);   // the button of the question before a program starts
         InitPlayBar();
         InitDragOut();
+        StartGamepad();
+        DrivesListView.KeyUp += DrivesListView_KeyUp;
         InputBindings.Add(new KeyBinding(new SwewolfFileExplorer.Commands.RelayCommand(_ => TogglePlayBar()), Key.P, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(new SwewolfFileExplorer.Commands.RelayCommand(_ => { if (VM.InPlaylist) VM.ActiveTab.SavePlaylist(); }), Key.S, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(new SwewolfFileExplorer.Commands.RelayCommand(_ => ToggleFilterBar()), Key.F, ModifierKeys.Control));
@@ -3891,7 +3893,21 @@ public partial class MainWindow : Window
     private void DrivesListView_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e)
     {
         if (ItemUnder(e.OriginalSource as DependencyObject)?.DataContext is not DriveRow drive) return;
+        ShowDriveMenu(drive, null);
+        e.Handled = true;
+    }
 
+    /// <summary>The menu key on a drive (also the X button of a game controller). On the release: the menu would close again otherwise.</summary>
+    private void DrivesListView_KeyUp(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Apps || DrivesListView.SelectedItem is not DriveRow drive) return;
+        ShowDriveMenu(drive, DrivesListView.ItemContainerGenerator.ContainerFromItem(drive) as ListViewItem);
+        e.Handled = true;
+    }
+
+    /// <param name="row">The row the menu opens below (from the keyboard); null opens it at the mouse.</param>
+    private void ShowDriveMenu(DriveRow drive, ListViewItem? row)
+    {
         var menu = new ContextMenu();
         MenuItem Add(string header, Action action)
         {
@@ -3920,8 +3936,12 @@ public partial class MainWindow : Window
         Add("More options", () => Dispatcher.BeginInvoke(() => ShowWindowsMenuForFolder(drive.Root), DispatcherPriority.Background));
 
         menu.PlacementTarget = DrivesListView;
+        if (row != null)
+        {
+            menu.PlacementTarget = row;
+            menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+        }
         menu.IsOpen = true;
-        e.Handled = true;
     }
 
     private void FileListView_MouseDoubleClick(object sender, MouseButtonEventArgs e)

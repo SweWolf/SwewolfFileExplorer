@@ -87,6 +87,7 @@ Names and Icons</a></li>
 <li><a href="#starting-from-the-command-line">Starting from the Command
 Line</a></li>
 <li><a href="#keyboard-shortcuts">Keyboard Shortcuts</a></li>
+<li><a href="#game-controller">Game Controller</a></li>
 <li><a href="#log-files">Log Files</a></li>
 <li><a href="#troubleshooting">Troubleshooting</a></li>
 </ul>
@@ -1759,6 +1760,9 @@ font style; to turn it off everywhere, uncheck both
 <strong>Bold</strong> and <strong>Italic</strong>.</li>
 <li><strong>Drag and drop:</strong> turn off dropping files into the
 program.</li>
+<li><strong>Game controller</strong> (new in version 1.7.0): use a game
+controller or not (see <a href="#game-controller">Game
+Controller</a>).</li>
 <li><strong>File list</strong> (new in version 1.6.0): <strong>Auto
 scroll the list to show new files</strong>, for files that other
 programs make in the folder shown. The list never scrolls so far that a
@@ -2093,6 +2097,65 @@ the list)</td>
 </tr>
 </tbody>
 </table>
+<h2 id="game-controller">Game Controller</h2>
+<p><em>(New in version 1.7.0.)</em> An Xbox controller, or one that
+works like it (XInput), can be used while the program is in front.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Button</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-pad or left stick</td>
+<td>Arrow keys</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Enter: open a file, start a program, press the chosen button. In the
+folder tree: go to the files of the folder</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Up one folder. In menus, dialogs, the Picture viewer and the filter
+bar: cancel or close</td>
+</tr>
+<tr>
+<td>X</td>
+<td>The right-click menu</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Switch between the folder tree and the file list. In dialogs: the
+next button or box</td>
+</tr>
+<tr>
+<td>LB / RB</td>
+<td>Page Up / Page Down</td>
+</tr>
+<tr>
+<td>View (the small left button)</td>
+<td>Back</td>
+</tr>
+</tbody>
+</table>
+<p>The file list shows files only (unless <strong>Folders</strong> is
+on), so move between folders in the tree: press <strong>Y</strong> to
+get there, use up and down to choose a folder and right to open its
+subfolders, then press <strong>A</strong> to go to its files.</p>
+<p>The controller can’t type text, can’t answer the permission question
+Windows asks before running something as administrator, and does nothing
+in other programs, also not in one you have just started. Controllers
+that don’t use XInput, such as a PlayStation controller, need a program
+that makes them act like an Xbox controller, for example Steam.
+<strong>Tools &gt; Settings &gt; General &gt; Use a game
+controller</strong> turns it off.</p>
 <h2 id="log-files">Log Files</h2>
 <p>Errors are written to <code>errors.log</code> in
 <code>%AppData%\SweWolfSoftware\SwewolfFileExplorer\Logs</code>.

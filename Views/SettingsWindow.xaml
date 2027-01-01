@@ -101,6 +101,10 @@
             <CheckBox x:Name="TabSuggestsFoldersBox" Content="Use the tab key in the address bar to suggest folders"
                       ToolTip="On: type the first letters of a folder name and press Tab to get the first folder that starts with them; press Tab again for the next one (Shift+Tab goes back), as in the Command Prompt. Only folders are suggested. Press Enter to go to the folder.&#10;Off: Tab moves to the next control, as everywhere in Windows."/>
         </GroupBox>
+        <GroupBox Header="Game controller" Padding="8" Margin="0,8,0,0">
+            <CheckBox x:Name="UseGamepadBox" Content="Use a game controller"
+                      ToolTip="On: an Xbox controller, or one that works like it, can move around and open things while this program is in front.&#10;Off: the controller is ignored, for example when another program already turns its buttons into key presses."/>
+        </GroupBox>
         <GroupBox x:Name="PlayGroup" Header="Play" Padding="8" Margin="0,8,0,0"
                   ToolTip="How Random order picks the next file when Include subfolders is checked on the Play bar">
             <StackPanel>
