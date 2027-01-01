@@ -152,10 +152,7 @@ public static class VirusTotal
         }
 
         await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete, 1 << 20, useAsync: true);
-        using var content = new MultipartFormDataContent();
-        var file = new StreamContent(stream);
-        file.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
-        content.Add(file, "file", Path.GetFileName(path));
+        using var content = UploadBody(stream, Path.GetFileName(path));
         using var post = new HttpRequestMessage(HttpMethod.Post, url) { Content = content };
         post.Headers.Add("x-apikey", apiKey);
         using var response = await SendAsync(post, ct);
@@ -164,6 +161,25 @@ public static class VirusTotal
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
         return json.RootElement.GetProperty("data").GetProperty("id").GetString()
                ?? throw new VirusTotalException("VirusTotal gave no analysis number.");
+    }
+
+    /// <summary>
+    /// The multipart body, with its headers written the way browsers and curl write them: the boundary without quotes,
+    /// name="file" quoted, and the file name once, in UTF-8. .NET's own form (boundary="...", name=file, a second
+    /// filename*=, å ä ö as =?utf-8?B?...?=) is what some servers answer with 400 Bad Request.
+    /// </summary>
+    private static MultipartContent UploadBody(Stream stream, string fileName)
+    {
+        string boundary = "----SweWolf" + Guid.NewGuid().ToString("N");
+        var content = new MultipartContent("form-data", boundary) { HeaderEncodingSelector = (_, _) => Encoding.UTF8 };
+        content.Headers.Remove("Content-Type");
+        content.Headers.TryAddWithoutValidation("Content-Type", "multipart/form-data; boundary=" + boundary);
+
+        var file = new StreamContent(stream);
+        file.Headers.TryAddWithoutValidation("Content-Disposition", $"form-data; name=\"file\"; filename=\"{fileName.Replace("\"", "_")}\"");
+        file.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+        content.Add(file);
+        return content;
     }
 
     /// <summary>Waits until the analysis is done (asking every <paramref name="pollSeconds"/> seconds) and returns its result.</summary>
@@ -208,13 +224,21 @@ public static class VirusTotal
     private static async Task CheckAsync(HttpResponseMessage response, CancellationToken ct)
     {
         if (response.IsSuccessStatusCode) return;
-        string detail = "";
+        string detail = "", body = "";
         try
         {
-            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+            body = await response.Content.ReadAsStringAsync(ct);
+            using var json = JsonDocument.Parse(body);
             if (json.RootElement.TryGetProperty("error", out var err) && err.TryGetProperty("message", out var m)) detail = m.GetString() ?? "";
         }
         catch { }
+
+        // Which call failed and what came back, for errors.log (never the key; only the host and the first part of the path).
+        var request = response.RequestMessage;
+        string call = request?.RequestUri is { } uri ? $"{request.Method} {uri.Host}{string.Concat(uri.Segments.Take(4))}" : "?";
+        LogFiles.AppendError($"VirusTotal: {call} answered {(int)response.StatusCode} {response.ReasonPhrase}" +
+                             (request?.Content?.Headers.ContentLength is { } sent ? $" (sent {sent} bytes)" : "") +
+                             $". Answer: {(body.Length > 500 ? body[..500] : body)}");
 
         switch ((int)response.StatusCode)
         {
