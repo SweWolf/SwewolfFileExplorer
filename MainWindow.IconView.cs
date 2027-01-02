@@ -71,6 +71,24 @@ public partial class MainWindow
             foreach (var item in VM.ActiveTab.CurrentItems.Where(i => i.ThumbWanted)) ThumbnailService.Unwanted(item);
             QueueAutoFit();
         }
+
+        ScrollToSelectionInNewView();
+    }
+
+    /// <summary>
+    /// The other view starts at its own scroll position, so a selected item further down would be out of sight. Done when the new layout
+    /// is in place: before that the panel knows neither its size nor where the item is.
+    /// </summary>
+    private void ScrollToSelectionInNewView()
+    {
+        if (FileListView.SelectedItem is not { } selected) return;
+
+        Dispatcher.BeginInvoke(() =>
+        {
+            if (!ReferenceEquals(FileListView.SelectedItem, selected)) return;
+            FileListView.UpdateLayout();
+            FileListView.ScrollIntoView(selected);
+        }, System.Windows.Threading.DispatcherPriority.Loaded);   // not ContextIdle: the first pictures can keep the program busy for seconds
     }
 
     /// <summary>The tile size changed: the layout follows by itself; the pictures are made again only when the size crosses a step of 64 pixels.</summary>
